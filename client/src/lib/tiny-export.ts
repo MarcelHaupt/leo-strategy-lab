@@ -14,6 +14,8 @@ import {
   crispDrafts,
   next72Draft,
   topicOf,
+  whyChain,
+  hmwDraft,
 } from './tiny-engine';
 
 /** Was im Paper landet: eigener Text, sonst Leos Entwurf */
@@ -52,7 +54,18 @@ export function tinyToMarkdown(s: SessionState): string {
   L.push('## Problem');
   L.push(problemSentence(t) || '—');
   if (t.problemType) L.push(`_${tr('Problemtyp', 'Problem type')}: ${t.problemType}_`);
+  const chain = whyChain(t);
+  if (chain.length) {
+    L.push('');
+    chain.forEach((w, i) => L.push(`${i + 2}. ${tr('Warum', 'Why')}: ${w}  `));
+  }
   L.push('');
+  const hmw = t.hmw.trim() || hmwDraft(t, s.projectName);
+  if (hmw) {
+    L.push(tr('## Auftrag', '## The brief'));
+    L.push(hmw);
+    L.push('');
+  }
   if (t.shiftNow.trim() || t.shiftNext.trim()) {
     L.push('## Shift');
     L.push(`**${tr('Heute glauben sie', 'Today they believe')}:** ${t.shiftNow.trim() || '—'}  `);

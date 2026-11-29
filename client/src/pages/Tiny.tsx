@@ -23,6 +23,8 @@ import {
   next72Draft,
   tinyChecks,
   tinySteps,
+  whyChain,
+  hmwDraft,
 } from '@/lib/tiny-engine';
 import { resolvedCrisp, paperHooks, exportTinyMarkdown, exportTinyJSON } from '@/lib/tiny-export';
 import { tinyTrends } from '@/lib/trend-context';
@@ -257,6 +259,50 @@ export default function Tiny() {
               </div>
             </div>
 
+            {t.problemBecause.trim() && (
+              <div className="space-y-3 border-l-2 border-border pl-4" data-testid="block-tiny-whys">
+                <div>
+                  <div className="text-tag text-foreground">{tr('Warum-Kette', 'Why chain')}</div>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    {tr(
+                      'Optional. Die erste Antwort ist selten die ganze Geschichte. Frag bis zu dreimal nach, bis du bei etwas landest, das ihr ändern könnt.',
+                      'Optional. The first answer is rarely the whole story. Ask up to three more times until you reach something you can change.',
+                    )}
+                  </p>
+                </div>
+                {[0, 1, 2].map((i) => {
+                  const prev = i === 0 ? t.problemBecause : t.whys[i - 1] ?? '';
+                  if (!prev.trim()) return null;
+                  return (
+                    <div key={i}>
+                      <FieldLabel htmlFor={`tiny-why-${i}`}>
+                        {`${String(i + 2).padStart(2, '0')} · ${tr('Und warum ist das so?', 'And why is that?')}`}
+                      </FieldLabel>
+                      <Input
+                        id={`tiny-why-${i}`}
+                        value={t.whys[i] ?? ''}
+                        onChange={(e) => {
+                          const next = [...t.whys];
+                          next[i] = e.target.value;
+                          // Kette bleibt lückenlos: leert jemand eine Stufe, fallen die darunter weg
+                          set({ whys: e.target.value.trim() ? next.slice(0, 3) : next.slice(0, i) });
+                        }}
+                        placeholder={
+                          i === 0
+                            ? tr('z.B. weil wir nur fertige Ergebnisse posten', 'e.g. because we only post finished results')
+                            : i === 1
+                              ? tr('z.B. weil niemand im Team Zeit für Drehs im Training hat', 'e.g. because nobody on the team has time to film during training')
+                              : tr('z.B. weil Social bei uns keine feste Rolle hat', 'e.g. because social has no fixed owner here')
+                        }
+                        className={fieldCls}
+                        data-testid={`input-tiny-why-${i}`}
+                      />
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
             <div>
               <FieldLabel>{tr('Problemtyp', 'Problem type')}</FieldLabel>
               <div className="flex flex-wrap gap-2">
@@ -318,6 +364,45 @@ export default function Tiny() {
                 ))}
               </div>
             </div>
+
+            {(() => {
+              const draft = hmwDraft(t, state.projectName);
+              if (!draft && !t.hmw) return null;
+              return (
+                <div className="space-y-2 pt-2" data-testid="block-tiny-hmw">
+                  <div className="flex items-baseline justify-between gap-4 flex-wrap">
+                    <label htmlFor="tiny-hmw" className="text-tag text-foreground">
+                      {tr('Wie könnten wir …?', 'How might we …?')}
+                    </label>
+                    {draft && t.hmw !== draft && (
+                      <button
+                        type="button"
+                        onClick={() => set({ hmw: draft })}
+                        className="font-mono text-tag text-muted-foreground hover:text-primary"
+                        data-testid="button-tiny-hmw-draft"
+                      >
+                        {tr('Leo-Entwurf einsetzen', 'Use Leo\'s draft')}
+                      </button>
+                    )}
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    {tr(
+                      'Der Auftrag als Frage. „Wie“ setzt voraus, dass es eine Lösung gibt, „könnten“ erlaubt unfertige Ideen, „wir“ macht es zur gemeinsamen Aufgabe.',
+                      'The brief as a question. “How” assumes there is a solution, “might” allows unfinished ideas, “we” makes it a shared task.',
+                    )}
+                  </p>
+                  <Textarea
+                    id="tiny-hmw"
+                    value={t.hmw}
+                    onChange={(e) => set({ hmw: e.target.value })}
+                    placeholder={draft}
+                    rows={2}
+                    className={fieldCls}
+                    data-testid="input-tiny-hmw"
+                  />
+                </div>
+              );
+            })()}
           </Step>
 
           {/* 03 Playbook */}
@@ -620,6 +705,23 @@ function StrategyPaper() {
           <div>
             <div className="text-tag text-muted-foreground mb-2">Problem{t.problemType ? ` · ${t.problemType}` : ''}</div>
             <p className="font-serif text-2xl leading-snug">{sentence}</p>
+            {whyChain(t).length > 0 && (
+              <ol className="mt-3 space-y-1 text-sm" data-testid="paper-tiny-whys">
+                {whyChain(t).map((w, i) => (
+                  <li key={i}>
+                    <span className="font-mono text-xs text-muted-foreground mr-2">{tr('Warum', 'Why')} {i + 2}</span>
+                    {w}
+                  </li>
+                ))}
+              </ol>
+            )}
+          </div>
+        )}
+
+        {(t.hmw.trim() || hmwDraft(t, state.projectName)) && (
+          <div data-testid="paper-tiny-hmw">
+            <div className="text-tag text-muted-foreground mb-2">{tr('Auftrag', 'The brief')}</div>
+            <p className="font-serif text-xl leading-snug">{t.hmw.trim() || hmwDraft(t, state.projectName)}</p>
           </div>
         )}
 

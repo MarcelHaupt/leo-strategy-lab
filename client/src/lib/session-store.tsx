@@ -22,6 +22,8 @@ export const emptyTiny = (): TinyState => ({
   shiftNext: '',
   shiftAction: '',
   shiftOneThing: '',
+  whys: [],
+  hmw: '',
   passedHooks: [],
   crisp: { c: '', r: '', i: '', s: '', p: '' },
   next72: '',

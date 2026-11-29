@@ -10,6 +10,7 @@ import { MadLibsBlock } from '@/components/MadLibsBlock';
 import { CaseStudyList } from '@/components/CaseStudyList';
 import { StyleAttributePicker } from '@/components/StyleAttributePicker';
 import { Button } from '@/components/ui/button';
+import { Textarea } from '@/components/ui/textarea';
 import { LeoComment } from '@/components/LeoComment';
 import { provocations } from '@/lib/leo-provocations';
 import { tr } from '@/lib/i18n';
@@ -154,6 +155,32 @@ export default function Module() {
                 </div>
               </section>
             ))}
+
+          {/* Columbo: eine Frage noch, bevor das Modul zu ist */}
+          <section className="border-t border-border pt-8 space-y-3" data-testid="section-columbo">
+            <div className="flex items-baseline gap-3">
+              <span className="font-mono text-tag text-primary">{tr('EINE FRAGE NOCH', 'ONE MORE THING')}</span>
+              <span className="font-mono text-tag text-muted-foreground">{tr('optional', 'optional')}</span>
+            </div>
+            <label htmlFor={`columbo-${id}`} className="font-serif text-2xl leading-snug block">
+              {tr(
+                'Gibt es etwas, das ich wissen sollte und nach dem ich nicht gefragt habe?',
+                'Is there anything I should know that I have not asked about?',
+              )}
+            </label>
+            <Textarea
+              id={`columbo-${id}`}
+              value={(mod.answers.columbo as string) ?? ''}
+              onChange={(e) => dispatch({ type: 'setAnswer', moduleId: id!, questionId: 'columbo', value: e.target.value })}
+              placeholder={tr(
+                'Das, was dir gerade noch einfällt. Oft ist es das Wichtigste.',
+                'Whatever comes to mind right now. Often it is the most important thing.',
+              )}
+              rows={3}
+              className="font-sans border-border bg-card focus-visible:ring-1"
+              data-testid="input-columbo"
+            />
+          </section>
 
           {/* Footer nav */}
           <div className="border-t border-border pt-8 flex items-center justify-between gap-4 flex-wrap">

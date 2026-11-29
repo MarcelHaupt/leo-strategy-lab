@@ -112,6 +112,9 @@ export default function Report() {
             <Block label="AUDIENCE" value={persona.audience} />
             <Block label="PROMISE" value={persona.promise} />
           </div>
+          {persona.job && (
+            <Block label={tr('WOFÜR LEUTE EUCH HOLEN', 'WHAT PEOPLE HIRE YOU FOR')} value={persona.job} />
+          )}
           {(persona.shift.now || persona.shift.next) && (
             <div className="border-l-2 border-primary pl-5 space-y-4" data-testid="block-shift">
               <div className="text-tag text-muted-foreground">SHIFT</div>
@@ -128,6 +131,22 @@ export default function Report() {
               )}
             </div>
           )}
+          {(() => {
+            const notes = MODULE_ORDER.filter((mid) => isModuleVisible(state.track, mid))
+              .map((mid) => ({ mid, text: ((state.modules[mid]?.answers.columbo as string) ?? '').trim() }))
+              .filter((n) => n.text);
+            return notes.length > 0 ? (
+              <div className="border-l-2 border-border pl-5 space-y-3" data-testid="block-columbo">
+                <div className="text-tag text-muted-foreground">{tr('EINE FRAGE NOCH', 'ONE MORE THING')}</div>
+                {notes.map((n) => (
+                  <p key={n.mid} className="text-sm leading-relaxed">
+                    <span className="font-mono text-tag text-primary mr-2">{MODULE_META[n.mid].number}</span>
+                    {n.text}
+                  </p>
+                ))}
+              </div>
+            ) : null;
+          })()}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
             <Block label="VOICE" value={persona.voice.join(', ') || '—'} />
             <Block label={tr('VERMEIDEN', 'AVOID')} value={persona.avoid.join(', ') || '—'} />
@@ -331,6 +350,12 @@ export default function Report() {
                       <span className="text-tag text-muted-foreground">{tr('ABSTOSSEN', 'REPEL')}: </span>
                       {((mod.answers.style_avoid as string[]) ?? []).map(styleLabel).join(', ') || '—'}
                     </div>
+                  </div>
+                )}
+                {typeof mod.answers.columbo === 'string' && mod.answers.columbo.trim() && (
+                  <div className="space-y-1">
+                    <div className="text-tag text-muted-foreground">{tr('Eine Frage noch', 'One more thing')}</div>
+                    <p className="text-sm leading-relaxed">{mod.answers.columbo}</p>
                   </div>
                 )}
                 {mid !== 'casestudy' && mid !== 'style' &&

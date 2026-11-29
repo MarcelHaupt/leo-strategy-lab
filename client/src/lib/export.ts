@@ -41,6 +41,7 @@ export function toMarkdown(s: SessionState): string {
   lines.push('');
   lines.push(`**Audience:** ${persona.audience}`);
   lines.push(`**Promise:** ${persona.promise}`);
+  if (persona.job) lines.push(`**${tr('Wofür Leute euch holen', 'What people hire you for')}:** ${persona.job}`);
   lines.push(`**Voice:** ${persona.voice.join(', ') || '—'}`);
   lines.push(`**${tr('Vermeiden', 'Avoid')}:** ${persona.avoid.join(', ') || '—'}`);
   lines.push('');
@@ -50,6 +51,12 @@ export function toMarkdown(s: SessionState): string {
     lines.push(`**${tr('Danach sollen sie glauben', 'Afterwards they should believe')}:** ${persona.shift.next || '—'}  `);
     if (persona.shift.action) lines.push(`**${tr('Handlung', 'Action')}:** ${persona.shift.action}  `);
     if (persona.shift.oneThing) lines.push(`**${tr('Der eine Satz', 'The one sentence')}:** ${persona.shift.oneThing}`);
+    lines.push('');
+  }
+  const notes = MODULE_ORDER.map((mid) => ({ mid, text: ((s.modules[mid]?.answers.columbo as string) ?? '').trim() })).filter((n) => n.text);
+  if (notes.length) {
+    lines.push(tr('## Eine Frage noch', '## One More Thing'));
+    notes.forEach((n) => lines.push(`- ${MODULE_META[n.mid].title}: ${n.text}`));
     lines.push('');
   }
   lines.push('---');
@@ -158,6 +165,12 @@ export function toMarkdown(s: SessionState): string {
           lines.push('');
         }
       });
+    }
+    const col = ((mod.answers.columbo as string) ?? '').trim();
+    if (col) {
+      lines.push(`**${tr('Eine Frage noch', 'One more thing')}**`);
+      lines.push(col);
+      lines.push('');
     }
     lines.push('');
   }

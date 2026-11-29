@@ -14,7 +14,7 @@ export const QUESTION_VISIBILITY: Record<TrackId, Record<ModuleId, string[] | 'A
     starter: [
       'work_what','work_favorite',
       'mission_why','mission_matter','mission_goals','mission_world','mission_top3',
-      'audience_know','audience_why','audience_findyou','audience_friend','audience_core',
+      'audience_know','audience_why','audience_job','audience_findyou','audience_friend','audience_core',
       'brand_competition','brand_person','brand_inspires','brand_avoid',
     ],
     madlibs: 'ALL',
@@ -35,7 +35,7 @@ export const QUESTION_VISIBILITY: Record<TrackId, Record<ModuleId, string[] | 'A
     starter: [
       'work_what','work_favorite','work_industry',
       'mission_why','mission_matter','mission_goals','mission_world','mission_top3',
-      'audience_know','audience_why','audience_findyou','audience_sensitive','audience_friend','audience_core',
+      'audience_know','audience_why','audience_job','audience_findyou','audience_sensitive','audience_friend','audience_core',
       'brand_competition','brand_person','brand_inspires','brand_avoid',
       'workflow_tools','workflow_feedback','workflow_schedule',
     ],
@@ -51,7 +51,7 @@ export const QUESTION_VISIBILITY: Record<TrackId, Record<ModuleId, string[] | 'A
     starter: [
       'work_what','work_favorite','work_industry',
       'mission_why','mission_matter','mission_goals','mission_world','mission_top3',
-      'audience_know','audience_why','audience_findyou','audience_sensitive','audience_friend','audience_core',
+      'audience_know','audience_why','audience_job','audience_findyou','audience_sensitive','audience_friend','audience_core',
       'brand_competition','brand_person','brand_inspires','brand_avoid',
       'workflow_tools','workflow_feedback',
     ],

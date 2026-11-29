@@ -15,6 +15,8 @@ type Ctx = {
 type Provocation = {
   id: string;
   text: string;
+  /** Text mit den Worten der Person (Nachhaken). Liefert null, wenn nichts Passendes gefunden wurde. */
+  echo?: (c: Ctx) => { de: string; en: string } | null;
   principleId?: string;
   scopes: (ModuleId | 'tiny' | 'overview')[];
   when: (c: Ctx) => boolean;
@@ -30,7 +32,65 @@ const SYMPTOM = ['reichweite', 'algorithmus', 'sichtbarkeit', 'zu wenig', 'nicht
 const TREND = ['trend', 'viral', 'algorithmus', 'hashtag', 'challenge', 'algorithm'];
 const OFFLINE = ['offline', 'vor ort', 'event', 'laden', 'halle', 'training', 'verein', 'live', 'store', 'on site', 'in person', 'shop', 'club', 'venue'];
 
+// Wörter, hinter denen oft keine Beobachtung steckt. Leo zitiert sie zurück und fragt nach.
+const VAGUE = [...BUZZ, 'echt', 'nähe', 'emotional', 'besonder', 'hochwertig', 'wertig', 'modern', 'familiär', 'persönlich', 'professionell', 'kreativ', 'spannend', 'inspirier', 'begeister',
+  'real', 'genuine', 'emotional', 'special', 'high-end', 'modern', 'personal', 'professional', 'creative', 'exciting', 'inspiring'];
+
+const STOP = ['und', 'oder', 'mit', 'für', 'der', 'die', 'das', 'den', 'dem', 'ist', 'sind', 'ein', 'eine', 'zu', 'von', 'auf', 'im', 'in', 'an', 'sehr', 'wir', 'ich',
+  'and', 'or', 'with', 'for', 'the', 'a', 'an', 'is', 'are', 'to', 'of', 'on', 'at', 'very', 'we', 'our', 'i'];
+
+/** Findet eine vage Formulierung in den Antworten und gibt sie mit dem Wort davor zurück, z. B. „echte Nähe“ */
+function vaguePhrase(c: Ctx, fields: string[]): string | null {
+  for (const f of fields) {
+    const text = c.get(f);
+    if (!text) continue;
+    const tokens = text.split(/\s+/);
+    for (let i = 0; i < tokens.length; i++) {
+      const w = tokens[i].toLowerCase().replace(/[^a-zäöüß-]/g, '');
+      if (w.length < 4 || !VAGUE.some((v) => w.startsWith(v))) continue;
+      // Adjektiv + folgendes Wort („echte Nähe“, „real closeness“), sonst das Wort davor mitnehmen
+      const rawNext = tokens[i + 1] ?? '';
+      const next = /[.,;:!?]$/.test(tokens[i]) ? '' : rawNext.replace(/[.,;:!?„“"”)]+$/, '');
+      const prev = tokens[i - 1]?.replace(/^[„“"(]+/, '');
+      const phrase =
+        next && !STOP.includes(next.toLowerCase())
+          ? `${tokens[i]} ${next}`
+          : prev && !STOP.includes(prev.toLowerCase())
+            ? `${prev} ${tokens[i]}`
+            : tokens[i];
+      return phrase.replace(/[.,;:!?„“"”()]+/g, '').trim();
+    }
+  }
+  return null;
+}
+
+/** Erster Satz einer Antwort, höchstens zwölf Wörter, für das Zitat in der Warum-Frage */
+function shortQuote(text: string): string {
+  const first = text.trim().split(/(?<=[.!?])\s|\n/)[0].replace(/[.!?…]+$/, '');
+  const t = first.split(/\s+/);
+  return t.length > 12 ? t.slice(0, 12).join(' ') + ' …' : first;
+}
+
+// Antworten, auf die ein „Und warum?“ passt: Ursachen, Abbrüche, Auslöser
+const WHY_FIELDS = ['dd_dropout', 'brief_purpose', 'mission_why', 'audience_why', 'dd_vulnerability'];
+
 const PROVOCATIONS: Provocation[] = [
+  {
+    id: 'why_chain',
+    text: 'Und warum ist das so? Die erste Antwort ist selten die ganze Geschichte.',
+    principleId: 'P05',
+    scopes: ['starter', 'brief', 'deepdive', 'overview'],
+    when: (c) => WHY_FIELDS.some((f) => words(c.get(f)) > 0 && words(c.get(f)) < 25),
+    echo: (c) => {
+      const f = WHY_FIELDS.find((x) => words(c.get(x)) > 0 && words(c.get(x)) < 25);
+      if (!f) return null;
+      const q = shortQuote(c.get(f));
+      return {
+        de: `Du schreibst: „${q}“. Und warum ist das so? Frag dich das ruhig noch zweimal. Meist liegt der eigentliche Konflikt beim dritten Warum.`,
+        en: `You write: “${q}”. And why is that? Ask yourself twice more. The real conflict usually sits at the third why.`,
+      };
+    },
+  },
   {
     id: 'symptom',
     text: 'Löst du gerade ein Symptom oder die Ursache?',
@@ -66,7 +126,13 @@ const PROVOCATIONS: Provocation[] = [
     id: 'what_mean',
     text: 'Was genau meinst du damit? Sag es ohne Adjektive.',
     scopes: ['starter', 'brief', 'product', 'overview'],
-    when: (c) => hasAny(c.all, BUZZ),
+    when: (c) => hasAny(c.all, VAGUE),
+    echo: (c) => {
+      const p = vaguePhrase(c, ECHO_FIELDS[c.scope] ?? ECHO_FIELDS.overview ?? []);
+      return p
+        ? { de: `Du schreibst „${p}“. Woran würde man das sehen, ohne dass du es sagst?`, en: `You write “${p}”. How would people see that without you saying it?` }
+        : null;
+    },
   },
   {
     id: 'not_selling',
@@ -207,7 +273,16 @@ const TEXT_EN: Record<string, string> = {
   mood_buy: 'What mood are people in when they buy or book?',
   investigative: 'Imagine you are an investigative journalist researching your audience. Where do you start?',
   ugly_first: 'Did you write it ugly first, before you made it pretty?',
+  why_chain: 'And why is that? The first answer is rarely the whole story.',
   now_what: 'And now? What happens first thing tomorrow morning?',
+};
+
+// Wo Leo nach vagen Formulierungen sucht, je Modul
+const ECHO_FIELDS: Partial<Record<Ctx['scope'], string[]>> = {
+  starter: ['work_what', 'mission_matter', 'audience_core', 'audience_friend', 'brand_person', 'mission_world', 'audience_job'],
+  brief: ['brief_say', 'brief_narrative', 'brief_improve', 'brief_traits', 'brief_voice', 'brief_tone', 'brief_values'],
+  product: ['pq_what', 'pq_purpose', 'pq_reputation', 'pq_can'],
+  overview: ['work_what', 'audience_core', 'brief_say', 'brief_narrative', 'pq_what', 'mission_matter'],
 };
 
 const ofValue = (v: unknown): string =>
@@ -262,7 +337,16 @@ function pick(c: Ctx, max: number): LeoCommentItem[] {
       }
     })
     .slice(0, max)
-    .map((p) => ({ tone: 'question' as const, text: tr(p.text, TEXT_EN[p.id] ?? p.text), principleId: p.principleId }));
+    .map((p) => {
+      let e: { de: string; en: string } | null = null;
+      try {
+        e = p.echo ? p.echo(c) : null;
+      } catch {
+        e = null;
+      }
+      const text = e ? tr(e.de, e.en) : tr(p.text, TEXT_EN[p.id] ?? p.text);
+      return { tone: 'question' as const, text, principleId: p.principleId };
+    });
 }
 
 /** Für die lange Session: Übersicht/Report ('overview') oder ein einzelnes Modul */

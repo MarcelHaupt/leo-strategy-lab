@@ -38,6 +38,7 @@ export const QUESTIONS_EN: Record<string, QEn> = {
   mission_top3: { label: 'What are the three most important goals here? What should people do?' },
   audience_know: { label: 'What do you know about your customers? What matters to them?' },
   audience_why: { label: 'Why do people use your website or product? Why should they?' },
+  audience_job: { label: 'What do people actually hire you for? What job is done once they have bought from you or booked you?', placeholder: 'e.g. Not “learning judo”, but feeling safe in their own body again after 20 years.' },
   audience_findyou: { label: 'How do most people find you?' },
   audience_sensitive: { label: 'Are there topics your audience is sensitive about?' },
   audience_friend: { label: 'When someone tells a friend about you, what should they say?' },

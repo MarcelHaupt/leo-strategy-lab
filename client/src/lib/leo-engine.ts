@@ -214,6 +214,8 @@ export function compressPersona(s: SessionState): Persona {
     starter.mission_why as string,
   ]);
 
+  const job = firstSentence((starter.audience_job as string) ?? '');
+
   const brief = s.modules.brief?.answers ?? {};
   const shift = {
     now: firstSentence((brief.brief_believe_now as string) ?? ''),
@@ -222,7 +224,7 @@ export function compressPersona(s: SessionState): Persona {
     oneThing: firstSentence((brief.brief_one_thing as string) ?? ''),
   };
 
-  return { oneLiner, voice, avoid, audience, promise, shift };
+  return { oneLiner, voice, avoid, audience, promise, job, shift };
 }
 
 function compress(parts: (string | undefined)[]): string {
@@ -446,10 +448,10 @@ export function deriveHooks(s: SessionState): Hook[] {
   }
 
   // Hooks aus Shift und Deep-Dive kommen zuerst — sie stammen aus echten Antworten
-  return [...insightHooks(s, persona.shift, clientName), ...base].slice(0, 5);
+  return [...insightHooks(s, persona.shift, clientName, persona.job), ...base].slice(0, 5);
 }
 
-function insightHooks(s: SessionState, shift: Persona['shift'], clientName: string): Hook[] {
+function insightHooks(s: SessionState, shift: Persona['shift'], clientName: string, job = ''): Hook[] {
   const dd = s.modules.deepdive?.answers ?? {};
   const misperception = firstSentence((dd.dd_misperception as string) ?? '');
   const folklore = firstSentence((dd.dd_folklore as string) ?? '');
@@ -484,6 +486,18 @@ function insightHooks(s: SessionState, shift: Persona['shift'], clientName: stri
       ),
     });
   }
+  if (job) {
+    out.push({
+      hook: tr(`Wofür Leute ${clientName} wirklich holen: ${lowerFirstWord(stripEnd(job))}.`, `What people really come to ${clientName} for: ${lowerFirstWord(stripEnd(job))}.`),
+      format: 'Reel',
+      platform: ['Instagram Reels', 'TikTok', 'LinkedIn'],
+      principleId: 'P05',
+      reason: tr(
+        'Jobs to be done: Erzähl die Aufgabe, die erledigt ist, nicht das Produkt, das sie erledigt.',
+        'Jobs to be done: tell the job that gets done, not the product that does it.',
+      ),
+    });
+  }
   if (folklore) {
     out.push({
       hook: tr(`Die Geschichte, die man sich bei ${clientName} intern erzählt.`, `The story people tell each other inside ${clientName}.`),
@@ -506,6 +520,12 @@ function insightHooks(s: SessionState, shift: Persona['shift'], clientName: stri
     });
   }
   return out.slice(0, 3);
+}
+
+/** Ersten Buchstaben klein, außer bei Eigennamen-Verdacht (zweites Zeichen groß, z. B. „KI“) */
+function lowerFirstWord(t: string): string {
+  if (t.length > 1 && t[1] === t[1].toUpperCase() && t[1] !== t[1].toLowerCase()) return t;
+  return getLang() === 'de' ? t : t.charAt(0).toLowerCase() + t.slice(1);
 }
 
 function stripEnd(t: string): string {

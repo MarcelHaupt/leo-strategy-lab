@@ -81,6 +81,47 @@ export function problemSentence(t: TinyState): string {
   return tr(`${issue}, weil ${b}.`, `${issue}, because ${b}.`);
 }
 
+/** Warum-Kette: ausgefüllte Nachfragen auf das BECAUSE, in Reihenfolge */
+export function whyChain(t: TinyState): string[] {
+  const out: string[] = [];
+  for (const w of t.whys ?? []) {
+    if (!w || !w.trim()) break;
+    out.push(clean(w));
+  }
+  return out;
+}
+
+/** Die tiefste Ursache, die bisher benannt ist */
+export function deepestCause(t: TinyState): string {
+  const chain = whyChain(t);
+  return chain.length ? chain[chain.length - 1] : clean(t.problemBecause);
+}
+
+/** Leos Vorschlag für die „Wie könnten wir …?“-Frage. Eigene Fassung in t.hmw hat Vorrang. */
+export function hmwDraft(t: TinyState, projectName = ''): string {
+  const aud = clean(t.audience);
+  const next = clean(t.shiftNext);
+  const action = clean(t.shiftAction);
+  const cause = deepestCause(t);
+  const topic = topicOf(t, projectName);
+  if (aud && next) {
+    return tr(
+      `Wie könnten wir erreichen, dass ${aud}${aud.includes(',') ? ',' : ''} danach glauben: „${next}“${action ? `, und dann ${action}` : ''}?`,
+      `How might we get ${aud} to believe afterwards: “${next}”${action ? `, and then ${lowerFirst(action)}` : ''}?`,
+    );
+  }
+  if (cause) {
+    return tr(
+      `Wie könnten wir ${topic} so zeigen, dass „${cause}“ nicht mehr stimmt?`,
+      `How might we show ${topic} so that “${cause}” is no longer true?`,
+    );
+  }
+  if (aud) {
+    return tr(`Wie könnten wir ${topic} so zeigen, dass ${aud} es weitererzählen?`, `How might we show ${topic} so that ${aud} pass it on?`);
+  }
+  return '';
+}
+
 // ---------- Step 3: Playbook-Scan ----------
 
 const GOAL_PRINCIPLES: Record<TinyGoal, string[]> = {
@@ -405,8 +446,11 @@ export function crispDrafts(t: TinyState, projectName = ''): Record<CrispKey, st
   const [f1] = tinyFormats(t);
   const hooks = tinyHooks(t, projectName);
 
+  const chain = whyChain(t);
+  const deeper = chain.length ? ` ${tr('Tiefer liegt:', 'Underneath:')} ${chain[chain.length - 1]}.` : '';
+
   return {
-    c: `${sentence} ${relevance}`,
+    c: `${sentence}${deeper} ${relevance}`,
     r: [
       `- ${tr('Plattform', 'Platform')}: ${t.platforms.length ? t.platforms.join(', ') : tr('offen', 'open')}${isShortForm(t) ? ', 9:16' : ''}`,
       `- ${tr('Zielgruppe', 'Audience')}: ${clean(t.audience) || tr('offen', 'open')}`,
@@ -488,8 +532,26 @@ export function tinyChecks(t: TinyState): LeoCommentItem[] {
   if (t.goal === 'conversion' && t.platforms.includes('TikTok') && !t.principles.includes('P23')) {
     out.push({ tone: 'idea', principleId: 'P23', text: tr('Conversion auf TikTok läuft über Beweise, nicht über Claims. P23 mitnehmen.', 'Conversion on TikTok runs on proof, not claims. Take P23 along.') });
   }
-  if (t.problemIssue.trim() && t.problemBecause.trim() && out.every((c) => c.tone !== 'flag')) {
-    out.push({ tone: 'praise', text: tr('Problem mit BECAUSE steht. Damit kann man arbeiten.', 'Problem with a BECAUSE is in place. You can work with that.') });
+  const issue = t.problemIssue.trim().toLowerCase();
+  if (issue && (/^(warum|wieso|why)\b/.test(issue) || /schon wieder|immer noch|schuld|again|still not|fault/.test(issue))) {
+    out.push({
+      tone: 'flag',
+      text: tr(
+        'So gestellt, erzählt die Frage von Schuld. Dreh sie um: Wie könnten wir …? Dann sucht das Team Lösungen statt Verantwortliche.',
+        'Framed like this, the question is about blame. Turn it around: How might we …? Then the team looks for solutions, not culprits.',
+      ),
+    });
+  }
+  const depth = whyChain(t).length;
+  if (depth >= 2) {
+    out.push({ tone: 'praise', text: tr(`${depth + 1} Ebenen tief gefragt. Da liegt meist der eigentliche Konflikt.`, `${depth + 1} levels deep. That is usually where the real conflict sits.`) });
+  } else if (t.problemIssue.trim() && t.problemBecause.trim() && out.every((c) => c.tone !== 'flag')) {
+    out.push({
+      tone: 'praise',
+      text: depth === 0
+        ? tr('Problem mit BECAUSE steht. Frag noch einmal: Und warum ist das so?', 'Problem with a BECAUSE is in place. Ask once more: and why is that?')
+        : tr('Problem mit BECAUSE steht, eine Ebene tiefer gefragt. Einmal geht noch.', 'Problem with a BECAUSE is in place, one level deeper. You can go once more.'),
+    });
   }
   return [...out, ...tinyProvocations(t, 2)];
 }

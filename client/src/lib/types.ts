@@ -238,6 +238,10 @@ export type TinyState = {
   shiftNext: string;
   shiftAction: string;
   shiftOneThing: string;
+  /** Warum-Kette: bis zu drei Nachfragen auf das BECAUSE (5 Whys) */
+  whys: string[];
+  /** „Wie könnten wir …?“-Frage als Auftrag fürs Team */
+  hmw: string;
   passedHooks: string[]; // principleIds der Hooks, die den Group-Chat-Test bestehen
   crisp: Record<CrispKey, string>;
   next72: string;
@@ -294,6 +298,8 @@ export type Persona = {
   avoid: string[];
   audience: string;
   promise: string;
+  /** Jobs to be done: wofür Leute die Marke „anheuern“ */
+  job: string;
   shift: Shift;
 };
 
