@@ -14,7 +14,7 @@ export const QUESTION_VISIBILITY: Record<TrackId, Record<ModuleId, string[] | 'A
     starter: [
       'work_what','work_favorite',
       'mission_why','mission_matter','mission_goals','mission_world','mission_top3',
-      'audience_know','audience_why','audience_job','audience_findyou','audience_friend','audience_core',
+      'audience_know','audience_why','audience_job_self','audience_follow','audience_findyou','audience_friend','audience_core',
       'brand_competition','brand_person','brand_inspires','brand_avoid',
     ],
     madlibs: 'ALL',
@@ -78,7 +78,13 @@ export const QUESTION_VISIBILITY: Record<TrackId, Record<ModuleId, string[] | 'A
   },
 };
 
+// Fragen, die nur zur Person als Marke passen, und ihr Gegenstück für Firmen
+const FOUNDER_ONLY = ['audience_job_self', 'audience_follow'];
+const NOT_FOUNDER = ['audience_job'];
+
 export function isQuestionVisible(track: TrackId | null, module: ModuleId, questionId: string): boolean {
+  if (FOUNDER_ONLY.includes(questionId) && track !== 'founder') return false;
+  if (NOT_FOUNDER.includes(questionId) && track === 'founder') return false;
   if (!track) return true;
   const moduleSpec = QUESTION_VISIBILITY[track][module];
   if (moduleSpec === 'ALL') return true;

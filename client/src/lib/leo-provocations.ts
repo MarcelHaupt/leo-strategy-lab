@@ -74,7 +74,30 @@ function shortQuote(text: string): string {
 // Antworten, auf die ein „Und warum?“ passt: Ursachen, Abbrüche, Auslöser
 const WHY_FIELDS = ['dd_dropout', 'brief_purpose', 'mission_why', 'audience_why', 'dd_vulnerability'];
 
+// Personal Brand: Antwort kreist um die Person statt um das Ergebnis
+const ABOUT_ME_STRONG = /persönlichkeit|meine art|meinen stil|meine energie|wie ich bin|ich ich bin|mich als person|personality|who i am|because i am me|because i'm me|my style|my energy|my vibe/i;
+/** Antwort beschreibt die Person statt das Ergebnis („wegen meiner Persönlichkeit“) */
+export const isAboutMe = (t: string): boolean => ABOUT_ME_STRONG.test(t);
+const FIRST_PERSON = /(^|[^a-zäöüß])(ich|mich|mir|meine?[nrsm]?|me|my|myself)([^a-zäöüß]|$)/i;
+
 const PROVOCATIONS: Provocation[] = [
+  {
+    id: 'job_is_me',
+    text: 'Das ist das Wie. Was ist für die Leute danach erledigt?',
+    principleId: 'P05',
+    scopes: ['starter', 'overview'],
+    when: (c) => {
+      const a = c.get('audience_job_self');
+      return ABOUT_ME_STRONG.test(a) || (FIRST_PERSON.test(a) && words(a) < 12);
+    },
+    echo: (c) => {
+      const q = shortQuote(c.get('audience_job_self'));
+      return {
+        de: `Du schreibst: „${q}“. Das ist das Wie. Was ist für die Leute danach erledigt, wenn sie dich gebucht haben?`,
+        en: `You write: “${q}”. That is the how. What is done for people afterwards, once they have booked you?`,
+      };
+    },
+  },
   {
     id: 'why_chain',
     text: 'Und warum ist das so? Die erste Antwort ist selten die ganze Geschichte.',
@@ -274,6 +297,7 @@ const TEXT_EN: Record<string, string> = {
   investigative: 'Imagine you are an investigative journalist researching your audience. Where do you start?',
   ugly_first: 'Did you write it ugly first, before you made it pretty?',
   why_chain: 'And why is that? The first answer is rarely the whole story.',
+  job_is_me: 'That is the how. What is done for people afterwards?',
   now_what: 'And now? What happens first thing tomorrow morning?',
 };
 

@@ -1,6 +1,6 @@
 import type { SessionState, LeoCommentItem, Hook, FormatRecommendation, Persona, TrackId } from './types';
 import { PRINCIPLES } from './playbook';
-import { provocations } from './leo-provocations';
+import { provocations, isAboutMe } from './leo-provocations';
 import { tr, getLang } from './i18n';
 import { styleLabel } from './questions';
 
@@ -214,7 +214,10 @@ export function compressPersona(s: SessionState): Persona {
     starter.mission_why as string,
   ]);
 
-  const job = firstSentence((starter.audience_job as string) ?? '');
+  // Eine Antwort, die nur die Person beschreibt („wegen meiner Art“), ist kein Job. Leo fragt dazu im Starter nach.
+  const jobRaw = ((starter.audience_job as string) || (starter.audience_job_self as string)) ?? '';
+  const job = isAboutMe(jobRaw) ? '' : firstSentence(jobRaw);
+  const follow = firstSentence((starter.audience_follow as string) ?? '');
 
   const brief = s.modules.brief?.answers ?? {};
   const shift = {
@@ -224,7 +227,7 @@ export function compressPersona(s: SessionState): Persona {
     oneThing: firstSentence((brief.brief_one_thing as string) ?? ''),
   };
 
-  return { oneLiner, voice, avoid, audience, promise, job, shift };
+  return { oneLiner, voice, avoid, audience, promise, job, follow, shift };
 }
 
 function compress(parts: (string | undefined)[]): string {
@@ -448,10 +451,10 @@ export function deriveHooks(s: SessionState): Hook[] {
   }
 
   // Hooks aus Shift und Deep-Dive kommen zuerst — sie stammen aus echten Antworten
-  return [...insightHooks(s, persona.shift, clientName, persona.job), ...base].slice(0, 5);
+  return [...insightHooks(s, persona.shift, clientName, persona.job, persona.follow), ...base].slice(0, 5);
 }
 
-function insightHooks(s: SessionState, shift: Persona['shift'], clientName: string, job = ''): Hook[] {
+function insightHooks(s: SessionState, shift: Persona['shift'], clientName: string, job = '', follow = ''): Hook[] {
   const dd = s.modules.deepdive?.answers ?? {};
   const misperception = firstSentence((dd.dd_misperception as string) ?? '');
   const folklore = firstSentence((dd.dd_folklore as string) ?? '');
@@ -488,13 +491,28 @@ function insightHooks(s: SessionState, shift: Persona['shift'], clientName: stri
   }
   if (job) {
     out.push({
-      hook: tr(`Wofür Leute ${clientName} wirklich holen: ${lowerFirstWord(stripEnd(job))}.`, `What people really come to ${clientName} for: ${lowerFirstWord(stripEnd(job))}.`),
+      hook:
+        s.track === 'founder'
+          ? tr(`Wofür Leute ${clientName} wirklich buchen: ${stripEnd(job)}.`, `What people really book ${clientName} for: ${lowerFirstWord(stripEnd(job))}.`)
+          : tr(`Wofür Leute ${clientName} wirklich holen: ${stripEnd(job)}.`, `What people really come to ${clientName} for: ${lowerFirstWord(stripEnd(job))}.`),
       format: 'Reel',
       platform: ['Instagram Reels', 'TikTok', 'LinkedIn'],
       principleId: 'P05',
       reason: tr(
         'Jobs to be done: Erzähl die Aufgabe, die erledigt ist, nicht das Produkt, das sie erledigt.',
         'Jobs to be done: tell the job that gets done, not the product that does it.',
+      ),
+    });
+  }
+  if (follow) {
+    out.push({
+      hook: tr(`Warum Leute ${clientName} folgen, ohne je zu buchen: ${lowerFirstWeil(stripEnd(follow))}.`, `Why people follow ${clientName} without ever booking: ${lowerFirstWord(stripEnd(follow))}.`),
+      format: tr('Reihe', 'Series'),
+      platform: ['Instagram', 'TikTok', 'YouTube'],
+      principleId: 'P08',
+      reason: tr(
+        'Der Grund zu folgen ist dein Reason to Return. Bau daraus eine feste Reihe, nicht einen einzelnen Post.',
+        'The reason to follow is your reason to return. Build a fixed series from it, not a single post.',
       ),
     });
   }
@@ -520,6 +538,11 @@ function insightHooks(s: SessionState, shift: Persona['shift'], clientName: stri
     });
   }
   return out.slice(0, 3);
+}
+
+/** „Weil …“ nach Doppelpunkt klein schreiben, Nomen bleiben groß */
+function lowerFirstWeil(t: string): string {
+  return /^(Weil|Um|Damit|Dass)\b/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t;
 }
 
 /** Ersten Buchstaben klein, außer bei Eigennamen-Verdacht (zweites Zeichen groß, z. B. „KI“) */

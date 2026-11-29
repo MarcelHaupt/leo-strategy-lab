@@ -39,6 +39,8 @@ export const QUESTIONS_EN: Record<string, QEn> = {
   audience_know: { label: 'What do you know about your customers? What matters to them?' },
   audience_why: { label: 'Why do people use your website or product? Why should they?' },
   audience_job: { label: 'What do people actually hire you for? What job is done once they have bought from you or booked you?', placeholder: 'e.g. Not “learning judo”, but feeling safe in their own body again after 20 years.' },
+  audience_job_self: { label: 'What do people really book you for? Not “because I am me”, but: what is done for them afterwards?', placeholder: 'e.g. The agency knows the one picture from the final will be there, and does not have to worry about it any more.' },
+  audience_follow: { label: 'What do people follow you for, even if they never book you?', placeholder: 'e.g. Because they want to see what a competition day looks like from the inside.' },
   audience_findyou: { label: 'How do most people find you?' },
   audience_sensitive: { label: 'Are there topics your audience is sensitive about?' },
   audience_friend: { label: 'When someone tells a friend about you, what should they say?' },

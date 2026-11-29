@@ -112,8 +112,16 @@ export default function Report() {
             <Block label="AUDIENCE" value={persona.audience} />
             <Block label="PROMISE" value={persona.promise} />
           </div>
-          {persona.job && (
-            <Block label={tr('WOFÜR LEUTE EUCH HOLEN', 'WHAT PEOPLE HIRE YOU FOR')} value={persona.job} />
+          {(persona.job || persona.follow) && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+              {persona.job && (
+                <Block
+                  label={state.track === 'founder' ? tr('WOFÜR LEUTE DICH BUCHEN', 'WHAT PEOPLE BOOK YOU FOR') : tr('WOFÜR LEUTE EUCH HOLEN', 'WHAT PEOPLE HIRE YOU FOR')}
+                  value={persona.job}
+                />
+              )}
+              {persona.follow && <Block label={tr('WOFÜR LEUTE DIR FOLGEN', 'WHAT PEOPLE FOLLOW YOU FOR')} value={persona.follow} />}
+            </div>
           )}
           {(persona.shift.now || persona.shift.next) && (
             <div className="border-l-2 border-primary pl-5 space-y-4" data-testid="block-shift">

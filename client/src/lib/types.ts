@@ -300,6 +300,8 @@ export type Persona = {
   promise: string;
   /** Jobs to be done: wofür Leute die Marke „anheuern“ */
   job: string;
+  /** Personal Brand: wofür Leute folgen, auch ohne zu buchen */
+  follow: string;
   shift: Shift;
 };
 

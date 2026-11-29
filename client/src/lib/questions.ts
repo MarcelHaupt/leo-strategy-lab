@@ -18,6 +18,8 @@ const QUESTIONS_DE: Record<ModuleId, Question[]> = {
     { id: 'audience_know', label: 'Was weißt du über deine Kundinnen und Kunden? Was ist ihnen wichtig?', type: 'textarea', section: 'Audience' },
     { id: 'audience_why', label: 'Warum nutzen Menschen deine Website oder dein Produkt? Warum sollten sie es?', type: 'textarea', section: 'Audience' },
     { id: 'audience_job', label: 'Wofür holen Leute euch eigentlich? Welche Aufgabe ist erledigt, wenn sie bei euch gekauft oder gebucht haben?', type: 'textarea', section: 'Audience', placeholder: 'z.B. Nicht „Judo lernen“, sondern nach 20 Jahren wieder sicher im eigenen Körper sein.' },
+    { id: 'audience_job_self', label: 'Wofür buchen dich Leute wirklich? Nicht „weil ich ich bin“, sondern: Was ist für sie danach erledigt?', type: 'textarea', section: 'Audience', placeholder: 'z.B. Die Agentur weiß, dass beim Finale das eine Bild sitzt, und muss sich darum nicht mehr kümmern.' },
+    { id: 'audience_follow', label: 'Wofür folgen dir Leute, auch wenn sie dich nie buchen?', type: 'textarea', section: 'Audience', placeholder: 'z.B. Weil sie sehen wollen, wie ein Wettkampftag von innen aussieht.' },
     { id: 'audience_findyou', label: 'Wie finden die meisten Menschen zu dir?', type: 'textarea', section: 'Audience' },
     { id: 'audience_sensitive', label: 'Gibt es Themen, auf die deine Zielgruppe sensibel reagiert?', type: 'textarea', section: 'Audience' },
     { id: 'audience_friend', label: 'Wenn jemand einer Freundin von dir erzählt — was soll diese Person sagen?', type: 'textarea', section: 'Audience' },

@@ -41,7 +41,9 @@ export function toMarkdown(s: SessionState): string {
   lines.push('');
   lines.push(`**Audience:** ${persona.audience}`);
   lines.push(`**Promise:** ${persona.promise}`);
-  if (persona.job) lines.push(`**${tr('Wofür Leute euch holen', 'What people hire you for')}:** ${persona.job}`);
+  if (persona.job)
+    lines.push(`**${s.track === 'founder' ? tr('Wofür Leute dich buchen', 'What people book you for') : tr('Wofür Leute euch holen', 'What people hire you for')}:** ${persona.job}`);
+  if (persona.follow) lines.push(`**${tr('Wofür Leute dir folgen', 'What people follow you for')}:** ${persona.follow}`);
   lines.push(`**Voice:** ${persona.voice.join(', ') || '—'}`);
   lines.push(`**${tr('Vermeiden', 'Avoid')}:** ${persona.avoid.join(', ') || '—'}`);
   lines.push('');
