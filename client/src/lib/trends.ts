@@ -1,5 +1,5 @@
 // LEO Trend-Radar — kuratierte Trend-Signale mit Quelle und Ablaufdatum.
-// Recherche-Stand: November 2026 (Update 26.11.2026 mit The Trend File 2027, zusammengeführt mit Signalstärke). Jedes Signal stützt sich auf eine veröffentlichte Quelle.
+// Recherche-Stand: Dezember 2026 (Monats-Update 01.12.2026: The Trend File 2027 mit BoF–McKinsey State of Fashion 2027, SEEN Studios Peak Man, Dieline Trend Report 2027). Jedes Signal stützt sich auf eine veröffentlichte Quelle.
 // Pflege: monatlich per geplanter Aufgabe (1. des Monats) – abgelaufene Signale raus, neue Signale rein, Quellen prüfen.
 // Abgelaufene Signale (expires < heute) werden automatisch ignoriert.
 // Jedes Signal trägt ein Feld `en` (Titel, Insight, Move, Skip, zusätzliche englische Stichworte) für den Sprach-Switch.
@@ -1342,23 +1342,27 @@ export const TREND_SIGNALS: TrendSignal[] = [
     domain: 'design',
     title: 'Typo ist die Marke',
     insight:
-      'Creative Bloq Trends 2026: Schrift trägt Identität und Ton, statt nur zu begleiten (Spotify Wrapped, Whitney Museum, Burberrys Serif-Refresh, Oatly).',
+      'Creative Bloq Trends 2026: Schrift trägt Identität und Ton, statt nur zu begleiten (Spotify Wrapped, Whitney Museum, Burberrys Serif-Refresh, Oatly). Dieline Trend Report 2027: Dicke, runde Wortmarken müssen die ganze Identität in zwei Sekunden Social-Video tragen.',
     move: 'Ein Satz in eigener Schrift als wiedererkennbares Asset in Frame 1. Typo kann ohne Bild stoppen.',
     skip: 'Wenn es keine eigene Typo-Haltung gibt und nur Standardschrift groß gesetzt wird.',
     principles: ['P03', 'P16', 'P15'],
     platforms: SHORT,
     goals: ['positioning', 'reach'],
     keywords: ['typo', 'schrift', 'font', 'claim', 'satz', 'logo', 'wortmarke', 'branding'],
-    sources: [{ label: 'Creative Bloq: Graphic design trends 2026', url: 'https://www.creativebloq.com/design/graphic-design/texture-warmth-and-tactile-rebellion-the-big-graphic-design-trends-for-2026', date: '2026' }],
+    sources: [
+      { label: 'Creative Bloq: Graphic design trends 2026', url: 'https://www.creativebloq.com/design/graphic-design/texture-warmth-and-tactile-rebellion-the-big-graphic-design-trends-for-2026', date: '2026' },
+      viaTF('Dieline Annual 2026, Trend Report 2027', '1-004OuJKHcKVkYzzClAOBhk2Dz0B1_vX', '2026'),
+    ],
     expires: '2027-03-31',
     en: {
       title: 'Type is the brand',
       insight:
-        'Creative Bloq Trends 2026: type carries identity and tone instead of just accompanying (Spotify Wrapped, Whitney Museum, Burberry\'s serif refresh, Oatly).',
+        'Creative Bloq Trends 2026: type carries identity and tone instead of just accompanying (Spotify Wrapped, Whitney Museum, Burberry\'s serif refresh, Oatly). Dieline Trend Report 2027: chunky, rounded wordmarks have to carry the whole identity in two seconds of social video.',
       move: 'One sentence in your own typeface as a recognisable asset in frame 1. Type can stop the scroll without an image.',
       skip: 'When there is no typographic stance and a standard font is just set large.',
       keywords: ['type', 'typography', 'typeface', 'sentence', 'wordmark'],
     },
+    strength: 2,
   },
   {
     id: 'd-characters',
@@ -2610,7 +2614,7 @@ export const TREND_SIGNALS: TrendSignal[] = [
     domain: 'design',
     title: '„Made by humans“ wird Gütesiegel',
     insight:
-      'Accenture Life Trends 2027: Menschengemacht wird zum Statussignal, Posts mit „AI could never“ oder „Made by humans“ sammeln Hunderttausende Likes. SENSE zitiert Gartner: 57 % der Gen Z und Millennials finden, GenAI hat Content schlechter gemacht. IA Retail zitiert DoubleVerify: 92 % sagen, KI-Content macht es schwerer, Infos online zu trauen. Foresight Factory („Conditional Authenticity“) und Trendone („The Human Touch“) beschreiben dasselbe Muster.',
+      'Accenture Life Trends 2027: Menschengemacht wird zum Statussignal, Posts mit „AI could never“ oder „Made by humans“ sammeln Hunderttausende Likes. SENSE zitiert Gartner: 57 % der Gen Z und Millennials finden, GenAI hat Content schlechter gemacht. IA Retail zitiert DoubleVerify: 92 % sagen, KI-Content macht es schwerer, Infos online zu trauen. Foresight Factory („Conditional Authenticity“) und Trendone („The Human Touch“) beschreiben dasselbe Muster. BoF–McKinsey State of Fashion 2027 (USA, UK, China): 32 % zählen Handwerkskunst zu ihren drei wichtigsten Kaufgründen.',
     move: 'Den Herstellungsweg zeigen, nicht nur das Ergebnis. Wer hat es gemacht, wo, wie lange. In der Tischlerei die Hände am Holz, in der Kanzlei die Person, die den Vertrag wirklich liest, im Fotostudio das Warten auf das Licht. Eine Zeile wie „Fotografiert, nicht generiert“ reicht, wenn sie stimmt.',
     skip: 'Wenn ihr selbst KI-Bilder nutzt und es nur behauptet. Das fliegt auf und kostet mehr als jede KI-Optik.',
     principles: ['P25', 'P06', 'P23', 'P35'],
@@ -2623,12 +2627,13 @@ export const TREND_SIGNALS: TrendSignal[] = [
       viaTF('IA Retail Futures 2027', '1hQIPu6MuMgNi4LqfecRidb0iI0cd3zCJ', '2026'),
       viaTF('Foresight Factory Control Shift 2027', '1oeAfKC2lKHTnpqyLh2zI5JC1W2bGUe60', '2026'),
       viaTF('Trendone Trenduniversum 2027', '1lIMneyjo-qDJ31yTjfsTlIow542O-9Ev', '2026'),
+      viaTF('BoF–McKinsey The State of Fashion 2027', '1SAFQf0XT0SYTwZBxZRzPoe9J8Pm7V3rf', '2026'),
     ],
     expires: '2028-01-31',
     en: {
       title: '“Made by humans” becomes a seal of quality',
       insight:
-        'Accenture Life Trends 2027: human-made becomes a status signal, posts saying “AI could never” or “Made by humans” collect hundreds of thousands of likes. SENSE quotes Gartner: 57% of Gen Z and millennials think GenAI has made content worse. IA Retail quotes DoubleVerify: 92% say AI content makes it harder to trust information online. Foresight Factory (“Conditional Authenticity”) and Trendone (“The Human Touch”) describe the same pattern.',
+        'Accenture Life Trends 2027: human-made becomes a status signal, posts saying “AI could never” or “Made by humans” collect hundreds of thousands of likes. SENSE quotes Gartner: 57% of Gen Z and millennials think GenAI has made content worse. IA Retail quotes DoubleVerify: 92% say AI content makes it harder to trust information online. Foresight Factory (“Conditional Authenticity”) and Trendone (“The Human Touch”) describe the same pattern. BoF–McKinsey State of Fashion 2027 (US, UK, China): 32% rank craftsmanship among their top three reasons to buy.',
       move: 'Show how it was made, not just the result. Who made it, where, how long. At the joinery the hands on the wood, at the law firm the person who really reads the contract, at the photo studio the wait for the light. A line like “Photographed, not generated” is enough if it is true.',
       skip: 'When you use AI images yourself and only claim otherwise. That gets found out and costs more than any AI look.',
       keywords: ['handmade', 'craft', 'workshop', 'making', 'real', 'generated', 'process', 'manufactory', 'production'],
@@ -2722,7 +2727,7 @@ export const TREND_SIGNALS: TrendSignal[] = [
     domain: 'kultur',
     title: 'Selbstoptimierung erschöpft',
     insight:
-      'Accenture 2027: 83 % folgen einer Gesundheits- oder Optimierungsroutine, mehr als die Hälfte davon findet sie anstrengend. Online-Erwähnungen von „-maxxing“ (looksmaxxing, sleepmaxxing) stiegen um 270 %. Euromonitor 2027: 42 % ist wichtig, wie erfolgreich sie auf andere wirken. IA Retail zitiert Forbes: 81 % fühlen sich in mindestens einem Lebensbereich hinter Gleichaltrigen. WGSN Future Consumer 2028 beschreibt mit „The Restorers“ die Gegenbewegung.',
+      'Accenture 2027: 83 % folgen einer Gesundheits- oder Optimierungsroutine, mehr als die Hälfte davon findet sie anstrengend. Online-Erwähnungen von „-maxxing“ (looksmaxxing, sleepmaxxing) stiegen um 270 %. Euromonitor 2027: 42 % ist wichtig, wie erfolgreich sie auf andere wirken. IA Retail zitiert Forbes: 81 % fühlen sich in mindestens einem Lebensbereich hinter Gleichaltrigen. WGSN Future Consumer 2028 beschreibt mit „The Restorers“ die Gegenbewegung. SEEN Studios („Peak Man“, Gespräche mit Männern in fünf Städten): Wer bewusst etwas nicht optimiert, gewinnt Kontrolle zurück.',
     move: 'Fortschritt zeigen, der nicht in Zahlen passt: die Stimmung nach dem Kurs, der erste Kunde, der wiederkommt, der Abend ohne Laptop. Keine 30-Tage-Challenge, kein „Werde die beste Version deiner selbst“. Gilt für Fitnessstudio, Coaching, Finanz-App und Weiterbildung gleichermaßen.',
     skip: 'Bei Wettkampf, Prüfung und Leistung, wo Messbarkeit der Kern ist. Dann die Zahl menschlich erzählen.',
     principles: ['P25', 'P22', 'P07'],
@@ -2734,12 +2739,13 @@ export const TREND_SIGNALS: TrendSignal[] = [
       viaTF('Euromonitor Top Global Consumer Trends 2027', '18Aq9a5hg2eS7dQgrPpraArij6R_YPtBe', '2026'),
       viaTF('IA Retail Futures 2027', '1hQIPu6MuMgNi4LqfecRidb0iI0cd3zCJ', '2026'),
       viaTF('WGSN Future Consumer 2028', '1J0JXnucuJrnrOzrr7HluMtI8O5ElcU7M', '2026'),
+      viaTF('SEEN Studios Peak Man', '1OhlRBOVUHR8pFZ1-wkYEAycg3QRHNBHG', '2026'),
     ],
     expires: '2028-01-31',
     en: {
       title: 'Self-optimisation is exhausting',
       insight:
-        'Accenture 2027: 83% follow a health or optimisation routine, more than half of them find it exhausting. Online mentions of “-maxxing” (looksmaxxing, sleepmaxxing) rose 270%. Euromonitor 2027: 42% care about how successful they appear to others. IA Retail quotes Forbes: 81% feel behind their peers in at least one area of life. WGSN Future Consumer 2028 describes the counter-movement as “The Restorers”.',
+        'Accenture 2027: 83% follow a health or optimisation routine, more than half of them find it exhausting. Online mentions of “-maxxing” (looksmaxxing, sleepmaxxing) rose 270%. Euromonitor 2027: 42% care about how successful they appear to others. IA Retail quotes Forbes: 81% feel behind their peers in at least one area of life. WGSN Future Consumer 2028 describes the counter-movement as “The Restorers”. SEEN Studios (“Peak Man”, conversations with men in five cities): choosing not to optimise something gives back a sense of control.',
       move: 'Show progress that does not fit into numbers: the mood after the class, the first client who comes back, the evening without a laptop. No 30-day challenge, no “Become the best version of yourself”. Applies to gyms, coaching, finance apps and further education alike.',
       skip: 'For competition, exams and performance, where measurability is the core. Then tell the number in a human way.',
       keywords: ['optimisation', 'optimization', 'self-optimisation', 'productivity', 'performance', 'pressure', 'success', 'self-care'],
@@ -2780,7 +2786,7 @@ export const TREND_SIGNALS: TrendSignal[] = [
     domain: 'marketing',
     title: 'KI streicht dich, bevor du es merkst',
     insight:
-      'Attest 2027 (USA/UK): Bei 37 % der Erstkäufe war ein KI-Assistent beteiligt. 56 % haben ein Produkt nur auf das Wort der KI gestrichen, ohne woanders nachzusehen. KI hilft vor allem Marken, die man schon kennt, aber noch nie gekauft hat: deren Anteil steigt von 24 % auf 36 %. Wer im Laden startet, fragt nur in 15 % der Fälle eine KI. NIQ 2027: 55 % wurden bei Alltagskäufen schon von KI-Empfehlungen beeinflusst. Ipsos 2026: 77 % trauen einem neuen Produkt eher, wenn es von einer bekannten Marke kommt.',
+      'Attest 2027 (USA/UK): Bei 37 % der Erstkäufe war ein KI-Assistent beteiligt. 56 % haben ein Produkt nur auf das Wort der KI gestrichen, ohne woanders nachzusehen. KI hilft vor allem Marken, die man schon kennt, aber noch nie gekauft hat: deren Anteil steigt von 24 % auf 36 %. Wer im Laden startet, fragt nur in 15 % der Fälle eine KI. NIQ 2027: 55 % wurden bei Alltagskäufen schon von KI-Empfehlungen beeinflusst. Ipsos 2026: 77 % trauen einem neuen Produkt eher, wenn es von einer bekannten Marke kommt. BoF–McKinsey State of Fashion 2027: Besuche über KI-Assistenten auf Modeseiten haben sich 2025 verneunfacht, machen aber erst 0,1 % des Traffics der 500 größten Shops aus (SEMrush u. a., zitiert von BoF–McKinsey).',
     move: 'Erst bekannt werden, dann über KI-Sichtbarkeit nachdenken: KI verwertet Bekanntheit, sie baut keine auf. Die Fragen beantworten, an denen Käufe hängen bleiben (Passt das zu meinem Gerät? Was kostet die Anfahrt? Gibt es Parkplätze?), auf der eigenen Seite, in einem Satz.',
     skip: 'Wenn fast alle Käufe vor Ort entstehen, im Laden, auf dem Markt, in der Halle. Dort spielt KI kaum mit.',
     principles: ['P23', 'P10', 'P05'],
@@ -2791,17 +2797,18 @@ export const TREND_SIGNALS: TrendSignal[] = [
       viaTF('Attest 2027 Consumer Trends: The Mediated Consumer', '1E6igKIm9QtXxWU2-3hCi_GKtdI2kdg5X', '2026'),
       viaTF('NIQ Consumer Outlook Guide to 2027', '1BbDJbPy8EzTh2yQmWLEUSpbjWtZCERPz', '2026'),
       viaTF('Ipsos Global Trends, 10th Edition', '1qIZdyVrGjCo7N9xchn3StKc1XupAZB_s', '2026-09'),
+      viaTF('BoF–McKinsey The State of Fashion 2027', '1SAFQf0XT0SYTwZBxZRzPoe9J8Pm7V3rf', '2026'),
     ],
     expires: '2028-01-31',
     en: {
       title: 'AI drops you before you notice',
       insight:
-        'Attest 2027 (US/UK): an AI assistant was involved in 37% of first purchases. 56% have dropped a product solely on the AI\'s word without checking elsewhere. AI mainly helps brands people already know but have never bought: their share rises from 24% to 36%. Those who start in a shop ask an AI in only 15% of cases. NIQ 2027: 55% have already been influenced by AI recommendations on everyday purchases. Ipsos 2026: 77% are more likely to trust a new product from a well-known brand.',
+        'Attest 2027 (US/UK): an AI assistant was involved in 37% of first purchases. 56% have dropped a product solely on the AI\'s word without checking elsewhere. AI mainly helps brands people already know but have never bought: their share rises from 24% to 36%. Those who start in a shop ask an AI in only 15% of cases. NIQ 2027: 55% have already been influenced by AI recommendations on everyday purchases. Ipsos 2026: 77% are more likely to trust a new product from a well-known brand. BoF–McKinsey State of Fashion 2027: visits to fashion sites via AI assistants grew ninefold in 2025 but are still only 0.1% of traffic to the 500 largest shops (SEMrush and others, quoted by BoF–McKinsey).',
       move: 'Get known first, then think about AI visibility: AI uses awareness, it does not build it. Answer the questions purchases get stuck on (Does this fit my device? What does the call-out cost? Is there parking?) on your own site, in one sentence.',
       skip: 'When almost all purchases happen in person, in the shop, at the market, in the hall. AI hardly plays a part there.',
       keywords: ['purchase', 'purchase decision', 'online shop', 'product', 'comparison', 'awareness'],
     },
-    strength: 3,
+    strength: 4,
   },
   {
     id: 'm-small-near',
@@ -3214,6 +3221,128 @@ export const TREND_SIGNALS: TrendSignal[] = [
     },
     strength: 1,
   },
+
+  // ───────────── Nachtrag 01.12.2026 (The Trend File 2027) ─────────────
+  {
+    id: 'l-reshaped',
+    domain: 'lifestyle',
+    title: 'Neuer Körper, neue Garderobe',
+    insight:
+      'BoF–McKinsey State of Fashion 2027 (Befragung USA, UK, China): Von den Menschen, die GLP-1-Medikamente nehmen, geben 58 % mehr für Mode aus, 61 % kaufen ganz andere Marken, 47 % gehen öfter ins Gym und 41 % öfter aus. 67 % ist körperpositive Ansprache seitdem wichtiger. In den USA sollen es laut Evaluate Pharma bis 2030 rund 39 Mio. Nutzer:innen sein (zitiert von BoF–McKinsey).',
+    move: 'Den Neustart erzählen, nicht das Gewicht. Erstes Shooting nach der Veränderung, erster Lauf im neuen Shirt, erster Abend aus. Passform, Stil und Selbstvertrauen zeigen, keine Vorher-nachher-Bilder.',
+    skip: 'Bei allem, was nach Abnehm-Werbung aussieht oder Körper bewertet. Und: Die Zahlen stammen aus USA, UK und China, nicht aus Deutschland.',
+    principles: ['P07', 'P25', 'P22'],
+    platforms: ['Instagram', 'TikTok'],
+    goals: ['positioning', 'conversion'],
+    keywords: ['mode', 'fashion', 'kleidung', 'outfit', 'abnehmen', 'körper', 'glp-1', 'abnehmspritze', 'selbstbewusstsein', 'sportbekleidung', 'activewear', 'neustart'],
+    sources: [viaTF('BoF–McKinsey The State of Fashion 2027', '1SAFQf0XT0SYTwZBxZRzPoe9J8Pm7V3rf', '2026')],
+    expires: '2028-02-29',
+    strength: 1,
+    en: {
+      title: 'New body, new wardrobe',
+      insight:
+        'BoF–McKinsey State of Fashion 2027 (survey in the US, UK and China): of people taking GLP-1 medication, 58% spend more on fashion, 61% buy completely different brands, 47% go to the gym more often and 41% go out more. 67% now care more about body-positive messaging. In the US, Evaluate Pharma expects around 39 million users by 2030 (quoted by BoF–McKinsey).',
+      move: 'Tell the fresh start, not the weight. The first shoot after the change, the first run in a new shirt, the first night out. Show fit, style and confidence, no before-and-after pictures.',
+      skip: 'Anything that looks like weight-loss advertising or judges bodies. Also: the numbers are from the US, UK and China, not Germany.',
+      keywords: ['clothing', 'weight loss', 'body', 'confidence', 'sportswear', 'fresh start', 'wardrobe'],
+    },
+  },
+  {
+    id: 'd-image-cost',
+    domain: 'design',
+    title: 'Produktbilder per KI: schnell und fast gratis',
+    insight:
+      'BoF–McKinsey State of Fashion 2027: Ein klassisches Produktbild kostete rund 80 € und eine Kampagne sechs bis acht Wochen. Mit KI sinken die Kosten pro Bild um bis zu 90 %, die Produktion dauert drei bis vier Tage, vom Trend zur Kampagne vergehen unter 24 Stunden (Analyse von McKinsey mit Branchendaten).',
+    move: 'Fotograf:innen und Studios: nicht über Preis pro Bild konkurrieren. Verkaufen, was KI nicht liefert: echte Menschen, echte Orte, echte Ereignisse, klare Bildrechte. Im Angebot sagen, welche Bilder echt sind.',
+    skip: 'Bei reinen Freisteller- und Katalogbildern ohne Menschen. Da gewinnt KI auf Preis und Tempo.',
+    principles: ['P25', 'P23', 'P35'],
+    platforms: ['Instagram', 'LinkedIn'],
+    goals: ['positioning', 'conversion'],
+    keywords: ['produktfoto', 'fotografie', 'fotograf', 'shooting', 'kampagne', 'bildproduktion', 'ki', 'ai', 'generiert', 'onlineshop', 'katalog', 'bildrechte'],
+    sources: [viaTF('BoF–McKinsey The State of Fashion 2027', '1SAFQf0XT0SYTwZBxZRzPoe9J8Pm7V3rf', '2026')],
+    expires: '2028-02-29',
+    strength: 1,
+    en: {
+      title: 'Product images by AI: fast and almost free',
+      insight:
+        'BoF–McKinsey State of Fashion 2027: a classic product image cost around €80 and a campaign took six to eight weeks. With AI, the cost per image drops by up to 90%, production takes three to four days, and trend to campaign takes under 24 hours (McKinsey analysis with industry data).',
+      move: 'Photographers and studios: do not compete on price per image. Sell what AI cannot deliver: real people, real places, real events, clear image rights. Say in the offer which images are real.',
+      skip: 'For pure cut-out and catalogue images without people. There AI wins on price and speed.',
+      keywords: ['product photo', 'photography', 'photographer', 'photo shoot', 'campaign', 'image production', 'generated', 'online shop', 'catalogue', 'image rights'],
+    },
+  },
+  {
+    id: 'd-non-clinical',
+    domain: 'design',
+    title: 'Gesundheit ohne Klinik-Look',
+    insight:
+      'Dieline Trend Report 2027 („Non-Clinical Function“): Protein- und Funktionsprodukte verlassen Weiß, Blau und Laborästhetik. Sie werden bunt und verspielt, die Nährwerte bleiben trotzdem groß auf der Packung. Eine Designerin bringt es auf den Punkt: Klinisch auszusehen ist nicht mehr der einzige Weg zu Glaubwürdigkeit.',
+    move: 'Bei Fitness, Physio, Supplements und Gesundheitsangeboten Farbe und Humor zulassen, aber die harten Fakten (Inhalt, Wirkung, Preis) klar und lesbar lassen. Spaß im Look, Beleg im Text.',
+    skip: 'Bei Medizin, Therapie und allem, wo Patient:innen Seriosität erwarten. Und wenn die Fakten fehlen: Dann ist Neon nur Verpackung.',
+    principles: ['P15', 'P23', 'P03'],
+    platforms: ['Instagram', 'TikTok'],
+    goals: ['positioning'],
+    keywords: ['verpackung', 'packaging', 'protein', 'supplement', 'gesundheit', 'fitness', 'physio', 'farbe', 'bunt', 'humor', 'branding', 'functional'],
+    sources: [viaTF('Dieline Annual 2026, Trend Report 2027', '1-004OuJKHcKVkYzzClAOBhk2Dz0B1_vX', '2026')],
+    expires: '2028-02-29',
+    strength: 1,
+    en: {
+      title: 'Health without the clinic look',
+      insight:
+        'Dieline Trend Report 2027 (“Non-Clinical Function”): protein and functional products are leaving white, blue and lab aesthetics behind. They become colourful and playful, while the nutrition facts stay large on the pack. One designer sums it up: looking clinical is no longer the only way to be credible.',
+      move: 'For fitness, physio, supplements and health offers, allow colour and humour, but keep the hard facts (content, effect, price) clear and readable. Fun in the look, proof in the text.',
+      skip: 'For medicine, therapy and anything where patients expect seriousness. And when the facts are missing: then neon is just wrapping.',
+      keywords: ['health', 'colour', 'colourful', 'humour', 'nutrition', 'wellness brand'],
+    },
+  },
+  {
+    id: 'h-side-by-side',
+    domain: 'gesundheit',
+    title: 'Nebeneinander statt gegenüber: Männer reden beim Tun',
+    insight:
+      'SEEN Studios „Peak Man“ (qualitative Gespräche mit Männern zwischen Anfang 20 und Ende 30 in London, Paris, New York, Tokio, Accra): Sport ist für viele Männer der Weg in Freundschaft, ohne über Einsamkeit reden zu müssen. Laut Greene King und Macmillan sprechen 52 % der Männer in Großbritannien persönliche Sorgen lieber nebeneinander an, etwa beim Gehen oder Fahren (zitiert von SEEN Studios).',
+    move: 'Formate bauen, bei denen die Aktivität das Gespräch trägt: Lauf- oder Walk-Treff, gemeinsames Training, Werkstattabend. Im Content zwei Menschen von der Seite filmen, in Bewegung, nicht frontal im Interview.',
+    skip: 'Wenn das Format nur ein getarntes Verkaufsgespräch ist. Und: UK-Zahl, für Deutschland als Richtung lesen.',
+    principles: ['P07', 'P22', 'P09'],
+    platforms: ['Instagram', 'YouTube'],
+    goals: ['community'],
+    keywords: ['männer', 'freundschaft', 'einsamkeit', 'mental', 'laufen', 'walk', 'lauftreff', 'gruppe', 'gespräch', 'männergesundheit', 'verein', 'gemeinschaft'],
+    sources: [viaTF('SEEN Studios Peak Man', '1OhlRBOVUHR8pFZ1-wkYEAycg3QRHNBHG', '2026')],
+    expires: '2028-02-29',
+    strength: 1,
+    en: {
+      title: 'Side by side, not face to face: men talk while doing',
+      insight:
+        'SEEN Studios “Peak Man” (qualitative conversations with men from their early 20s to late 30s in London, Paris, New York, Tokyo, Accra): for many men, sport is the way into friendship without having to talk about loneliness. According to Greene King and Macmillan, 52% of men in the UK prefer to raise personal worries side by side, for example while walking or driving (quoted by SEEN Studios).',
+      move: 'Build formats where the activity carries the conversation: a run or walk club, training together, a workshop evening. In content, film two people from the side, in motion, not face to face in an interview.',
+      skip: 'When the format is only a disguised sales pitch. Also: UK figure, read it as a direction for Germany.',
+      keywords: ['masculinity', 'friendship', 'loneliness', 'mental health', 'running', 'walking', 'run club', 'conversation', 'mens health'],
+    },
+  },
+  {
+    id: 'm-genz-small-luxe',
+    domain: 'marketing',
+    title: 'Gen Z kauft oft, klein und über Social',
+    insight:
+      'BoF–McKinsey State of Fashion 2027 (Befragung USA, UK, China): Gen Z gibt pro Teil 14 bis 44 % weniger aus als Millennials, kauft in USA und UK aber 34 % öfter Schmuck und 12 % öfter Kleidung. Für 55 % ist der Preis ein Hauptgrund (Millennials 44 %), 51 % nutzen beim Shoppen Social-Plattformen (Millennials 44 %).',
+    move: 'Einen kleinen, bezahlbaren Einstieg anbieten (Print, Mini-Paket, Einzelstunde, Merch) und ihn dort zeigen, wo Gen Z entdeckt: im Feed, über Creator, über Secondhand. Das große Angebot kommt später.',
+    skip: 'Wenn es keinen sinnvollen kleinen Einstieg gibt oder die Zielgruppe deutlich älter ist. Und: keine deutschen Daten.',
+    principles: ['P12', 'P18', 'P04'],
+    platforms: ['TikTok', 'Instagram'],
+    goals: ['conversion', 'reach'],
+    keywords: ['gen z', 'generation z', 'preis', 'einstieg', 'kleine belohnung', 'schmuck', 'merch', 'secondhand', 'social shopping', 'zielgruppe jung'],
+    sources: [viaTF('BoF–McKinsey The State of Fashion 2027', '1SAFQf0XT0SYTwZBxZRzPoe9J8Pm7V3rf', '2026')],
+    expires: '2028-02-29',
+    strength: 1,
+    en: {
+      title: 'Gen Z buys often, small and via social',
+      insight:
+        'BoF–McKinsey State of Fashion 2027 (survey in the US, UK and China): Gen Z spends 14 to 44% less per item than millennials, but in the US and UK buys jewellery 34% more often and clothing 12% more often. For 55% price is a main reason (millennials 44%), 51% use social platforms when shopping (millennials 44%).',
+      move: 'Offer a small, affordable way in (a print, a mini package, a single session, merch) and show it where Gen Z discovers: in the feed, through creators, through second-hand. The bigger offer comes later.',
+      skip: 'When there is no sensible small entry point or the audience is clearly older. Also: no German data.',
+      keywords: ['price', 'entry offer', 'jewellery', 'second-hand', 'little luxuries', 'affordable'],
+    },
+  },
 ];
 
 // ───────────── RADAR-QUELLEN zum Nachlegen ─────────────
@@ -3272,6 +3401,9 @@ const RADAR_SOURCES_DE: RadarSource[] = [
   { name: 'The Trend File 2027 (Google-Drive-Ordner)', url: TREND_FILE_FOLDER, domains: ['kommunikation', 'design', 'kultur', 'marketing', 'musik', 'gesundheit', 'lifestyle'], cadence: 'jährlich (Herbst), laufend ergänzt', use: 'Der Ordner mit allen Reports des Jahrgangs. Die monatliche Aufgabe prüft hier neue Dateien.' },
   { name: 'Ipsos Global Trends (via The Trend File)', url: 'https://drive.google.com/file/d/1qIZdyVrGjCo7N9xchn3StKc1XupAZB_s/view', domains: ['kultur', 'marketing'], cadence: 'alle ein bis zwei Jahre (September)', use: 'Werte und Einstellungen in über 35 Ländern, Zeitreihen seit 2013, auch für Deutschland.' },
   { name: 'McKinsey Future of Wellness', url: 'https://www.mckinsey.com/industries/consumer-packaged-goods/our-insights', domains: ['gesundheit', 'lifestyle'], cadence: 'jährlich (November)', use: 'Wellness-Verhalten in vier Märkten, mit eigenen Zahlen für Deutschland.' },
+  // Nachtrag 01.12.2026
+  { name: 'BoF–McKinsey The State of Fashion', url: 'https://www.businessoffashion.com', domains: ['lifestyle', 'marketing', 'design'], cadence: 'jährlich (November/Dezember)', use: 'Mode als Frühsignal für Konsum: Körperbild, Gen Z, KI im Marketing, mit Befragungen in USA, UK und China.' },
+  { name: 'Dieline Trend Report', url: 'https://thedieline.com', domains: ['design', 'marketing'], cadence: 'jährlich (Herbst)', use: 'Verpackungs- und Markendesign-Trends mit vielen Beispielen aus dem Regal.' },
 ];
 
 const RADAR_EN: Record<string, { use: string; name?: string }> = {
@@ -3317,6 +3449,8 @@ const RADAR_EN: Record<string, { use: string; name?: string }> = {
   'The Trend File 2027 (Google-Drive-Ordner)': { use: 'The folder with all reports of the year. The monthly task checks it for new files.', name: 'The Trend File 2027 (Google Drive folder)' },
   'Ipsos Global Trends (via The Trend File)': { use: 'Values and attitudes in more than 35 countries, time series since 2013, including Germany.' },
   'McKinsey Future of Wellness': { use: 'Wellness behaviour in four markets, with separate numbers for Germany.' },
+  'BoF–McKinsey The State of Fashion': { use: 'Fashion as an early signal for consumption: body image, Gen Z, AI in marketing, with surveys in the US, UK and China.' },
+  'Dieline Trend Report': { use: 'Packaging and brand design trends with many examples from the shelf.' },
 };
 
 const CADENCE_EN: [RegExp, string][] = [
