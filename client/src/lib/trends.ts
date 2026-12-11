@@ -103,7 +103,7 @@ export const TREND_SIGNALS: TrendSignal[] = [
     title: 'Curiosity Detours: Entdeckt wird auf Umwegen',
     insight:
       'Laut TikTok finden zwei von drei Suchenden etwas Nützliches jenseits ihrer ursprünglichen Suche. Jede:r Vierte sucht innerhalb von 30 Sekunden nach App-Start. Duracell wuchs, indem es der K-Pop-Community folgte, die Batterien für Lightsticks braucht.',
-    move: 'Fragen: In welcher Nachbar-Nische wird euer Produkt schon benutzt, ohne dass ihr es wisst? Dorthin Content bauen.',
+    move: 'Fragen: In welcher Nachbar-Nische wird euer Produkt schon benutzt, ohne dass ihr es wisst? Genau dort posten.',
     skip: 'Wenn die Nische nicht zur Marke passt und nur Reichweite geborgt wird.',
     principles: ['P04', 'P12', 'P16'],
     platforms: ['TikTok', 'YouTube Shorts'],
@@ -115,7 +115,7 @@ export const TREND_SIGNALS: TrendSignal[] = [
       title: 'Curiosity detours: discovery happens on the side',
       insight:
         'According to TikTok, two in three searchers find something useful beyond their original search. One in four searches within 30 seconds of opening the app. Duracell grew by following the K-pop community, which needs batteries for light sticks.',
-      move: 'Ask: in which neighbouring niche is your product already being used without you knowing? Build content there.',
+      move: 'Ask: in which neighbouring niche is your product already being used without you knowing? Post exactly there.',
       skip: 'When the niche does not fit the brand and you are only borrowing reach.',
       keywords: ['niche', 'scene', 'search', 'discover', 'subculture', 'repurpose'],
     },
@@ -311,7 +311,7 @@ export const TREND_SIGNALS: TrendSignal[] = [
   {
     id: 'd-imperfect',
     domain: 'design',
-    title: 'Imperfect by Design',
+    title: 'Imperfect by Design: Der Prozess ist das Bild',
     insight:
       'Canva Design Trends 2026: Suchen nach Lo-fi-Ästhetik +527 %, DIY und Collage +90 %, Zine- und Substack-Layouts +85 %. 80 % der befragten Creator sagen, 2026 holen sie sich die kreative Kontrolle zurück.',
     move: 'Scrapbook, Notizen-App-Screens, Handschrift, sichtbare Skizzen. Der Prozess als Gestaltung.',
@@ -323,7 +323,7 @@ export const TREND_SIGNALS: TrendSignal[] = [
     sources: [{ label: 'Canva 2026 Design Trends', url: 'https://ecommercenews.com.au/story/canva-backs-imperfect-by-design-trend-in-2026-report', date: '2026-01-12' }],
     expires: '2027-03-31',
     en: {
-      title: 'Imperfect by design',
+      title: 'Imperfect by design: the process is the picture',
       insight:
         'Canva Design Trends 2026: searches for lo-fi aesthetics +527%, DIY and collage +90%, zine and Substack layouts +85%. 80% of creators surveyed say that in 2026 they are taking back creative control.',
       move: 'Scrapbook, notes-app screens, handwriting, visible sketches. The process as design.',
@@ -414,7 +414,7 @@ export const TREND_SIGNALS: TrendSignal[] = [
     title: 'Ruhe als Unterbrechung',
     insight:
       'Pantone wählte „Cloud Dancer“ (11-4201), ein Weiß, zur Farbe 2026, als Gegengewicht zu einer hektischen Gesellschaft. Canva meldet +54 % Suchen nach „clean layout“, „serif“ und „simple branding“.',
-    move: 'Im lauten Feed ist Leere der Pattern Interrupt: viel Weißraum, eine Zeile, ein Bild.',
+    move: 'Im lauten Feed fällt Leere auf: viel Weißraum, eine Zeile, ein Bild.',
     skip: 'Wenn die Zielgruppe Energie und Lautstärke erwartet (Esports, Kampfsport-Events).',
     principles: ['P15', 'P03'],
     platforms: ['Instagram', 'LinkedIn'],
@@ -429,7 +429,7 @@ export const TREND_SIGNALS: TrendSignal[] = [
       title: 'Calm as interruption',
       insight:
         'Pantone chose “Cloud Dancer” (11-4201), a white, as its colour of 2026, as a counterweight to a hectic society. Canva reports +54% searches for “clean layout”, “serif” and “simple branding”.',
-      move: 'In a loud feed, emptiness is the pattern interrupt: lots of white space, one line, one image.',
+      move: 'In a loud feed, emptiness stands out: lots of white space, one line, one image.',
       skip: 'When the audience expects energy and volume (esports, combat sports events).',
       keywords: ['calm', 'clear', 'white', 'reduced', 'quiet', 'mindful'],
     },
@@ -487,9 +487,9 @@ export const TREND_SIGNALS: TrendSignal[] = [
   {
     id: 'c-unfiltered',
     domain: 'kultur',
-    title: 'Fiercely Unfiltered',
+    title: 'Fiercely Unfiltered: Ecken statt Durchschnitt',
     insight: 'Euromonitor 2026: Die Hälfte sucht Produkte, die ihre Identität spiegeln. 65 % fühlen sich von der Gesellschaft akzeptiert, wie sie sind.',
-    move: 'Kantige Typen zeigen statt Durchschnitt. Die Zielgruppe nicht glätten.',
+    move: 'Menschen mit Ecken zeigen, nicht den Durchschnitt. Die Zielgruppe nicht glattbügeln.',
     skip: 'Wenn die Marke in einer konservativen Branche ihr Vertrauen gerade erst aufbaut.',
     principles: ['P24', 'P22', 'P01'],
     platforms: [],
@@ -498,10 +498,10 @@ export const TREND_SIGNALS: TrendSignal[] = [
     sources: [{ label: 'Euromonitor Global Consumer Trends 2026', url: 'https://euromonitor.com/newsroom/press-releases/november-2025/euromonitor-international-unveils-global-consumer-trends-for-2026', date: '2025-11-05' }],
     expires: '2027-03-31',
     en: {
-      title: 'Fiercely unfiltered',
+      title: 'Fiercely unfiltered: edges, not the average',
       insight:
         'Euromonitor 2026: half look for products that reflect their identity. 65% feel accepted by society as they are.',
-      move: 'Show people with edges instead of the average. Do not smooth out the audience.',
+      move: 'Show people with edges, not the average. Don’t iron out your audience.',
       skip: 'When the brand is only just building trust in a conservative industry.',
       keywords: ['identity', 'self-expression', 'individual', 'different', 'bold', 'honest', 'edgy', 'stubborn'],
     },
@@ -560,7 +560,7 @@ export const TREND_SIGNALS: TrendSignal[] = [
     title: 'Anti-Algorithmus',
     insight:
       'Mintel 2026: Menschen wehren sich gegen algorithmischen Einfluss und suchen menschlichere, intuitive Erfahrungen. Strava 2025: Mehr als die Hälfte der Gen Z will Strava 2026 mehr nutzen, Instagram und TikTok gleich viel oder weniger.',
-    move: 'Kuratierte, menschliche Auswahl zeigen („Was unser Trainer diese Woche liest“), Newsletter und Community-Räume außerhalb des Feeds.',
+    move: 'Selbst auswählen und zeigen, dass ein Mensch ausgewählt hat: „Was unser Trainer diese Woche liest“. Dazu ein Newsletter oder eine Gruppe außerhalb des Feeds.',
     skip: 'Wenn Reichweite in kurzer Zeit das einzige Ziel ist.',
     principles: ['P21', 'P05', 'P33'],
     platforms: [],
@@ -575,7 +575,7 @@ export const TREND_SIGNALS: TrendSignal[] = [
       title: 'Anti-algorithm',
       insight:
         'Mintel 2026: people push back against algorithmic influence and look for more human, intuitive experiences. Strava 2025: more than half of Gen Z want to use Strava more in 2026, and Instagram and TikTok the same or less.',
-      move: 'Show curated, human selection (“What our coach is reading this week”), newsletters and community spaces outside the feed.',
+      move: 'Pick things yourself and show that a person picked them: “What our coach is reading this week”. Add a newsletter or a group outside the feed.',
       skip: 'When short-term reach is the only goal.',
       keywords: ['algorithm', 'curate', 'recommendation', 'human'],
     },
@@ -683,8 +683,8 @@ export const TREND_SIGNALS: TrendSignal[] = [
     title: 'Creator-Budgets steigen, Markenbezug fehlt',
     insight:
       'WARC Marketer’s Toolkit 2026: 61 % erhöhen ihr Creator-Budget. Laut Kantar verknüpfen nur 27 % der Creator-Inhalte die Marke wirksam, laut CreativeX verpuffen 45 % des Creator-Spends auf Meta durch schwache Umsetzung.',
-    move: 'In jedes Creator-Briefing ein unverwechselbares Marken-Asset (Farbe, Sound, Satz, Objekt), das in den ersten Sekunden sichtbar ist.',
-    skip: 'Wenn der Creator nicht zur Szene gehört. Dann hilft auch kein Asset.',
+    move: 'In jedes Creator-Briefing ein Erkennungszeichen der Marke (Farbe, Sound, Satz, Gegenstand), das in den ersten Sekunden zu sehen ist.',
+    skip: 'Wenn der Creator nicht zur Szene gehört. Dann hilft auch kein Logo.',
     principles: ['P18', 'P16', 'P03'],
     platforms: SHORT,
     goals: ['reach', 'conversion'],
@@ -695,8 +695,8 @@ export const TREND_SIGNALS: TrendSignal[] = [
       title: 'Creator budgets rise, brand link is missing',
       insight:
         'WARC Marketer\'s Toolkit 2026: 61% are increasing their creator budget. According to Kantar, only 27% of creator content links the brand effectively, according to CreativeX 45% of creator spend on Meta fizzles out through weak execution.',
-      move: 'Put one unmistakable brand asset (colour, sound, sentence, object) into every creator briefing, visible in the first seconds.',
-      skip: 'When the creator does not belong to the scene. Then no asset will help.',
+      move: 'Put one unmistakable brand cue (colour, sound, sentence, object) into every creator briefing, visible in the first seconds.',
+      skip: 'When the creator does not belong to the scene. Then no logo will help.',
       keywords: ['partnership', 'collab'],
     },
   },
@@ -705,7 +705,7 @@ export const TREND_SIGNALS: TrendSignal[] = [
     domain: 'marketing',
     title: 'Erlebnisse schlagen Anzeigen',
     insight: 'WARC 2026: 74 % der Marketer investieren in Präsenz-Events, 78 % in digitale Kanäle. Beides wächst zusammen.',
-    move: 'Das Event als Content-Maschine planen: vorher BTS, währenddessen live, danach die Kommentare als nächste Folge.',
+    move: 'Ein Event, drei Folgen: vorher hinter den Kulissen, währenddessen live, danach die Kommentare als nächster Post.',
     skip: 'Wenn niemand das Event filmen und schneiden kann. Dann ist es nur ein Event.',
     principles: ['P06', 'P07', 'P02'],
     platforms: [],
@@ -717,7 +717,7 @@ export const TREND_SIGNALS: TrendSignal[] = [
       title: 'Experiences beat ads',
       insight:
         'WARC 2026: 74% of marketers invest in in-person events, 78% in digital channels. The two grow together.',
-      move: 'Plan the event as a content machine: BTS before, live during, the comments as the next episode afterwards.',
+      move: 'One event, three episodes: behind the scenes before, live during, the comments as the next post afterwards.',
       skip: 'When nobody can film and edit the event. Then it is just an event.',
       keywords: ['tournament', 'trade fair', 'on site'],
     },
@@ -776,7 +776,7 @@ export const TREND_SIGNALS: TrendSignal[] = [
     title: 'Fans statt Zielgruppen',
     insight:
       'Deloitte Digital Media Trends 2026: Fans verbringen rund sechs Stunden täglich mit Medien und suchen zwischen großen Releases nach Companion-Podcasts, Videos und Fan-Communities.',
-    move: 'Content für die Zeit zwischen den Launches: Companion-Formate, BTS, Fan-Fragen.',
+    move: 'Die Zeit zwischen zwei Launches füllen: Begleit-Podcast, Blick hinter die Kulissen, Fragen der Fans.',
     skip: 'Wenn es keinen Release-Rhythmus gibt, den man begleiten kann.',
     principles: ['P20', 'P06', 'P09'],
     platforms: ['YouTube', 'Podcast', 'Instagram Stories'],
@@ -788,7 +788,7 @@ export const TREND_SIGNALS: TrendSignal[] = [
       title: 'Fans instead of target groups',
       insight:
         'Deloitte Digital Media Trends 2026: fans spend around six hours a day with media and look for companion podcasts, videos and fan communities between big releases.',
-      move: 'Content for the time between launches: companion formats, BTS, fan questions.',
+      move: 'Fill the time between two launches: companion podcast, behind the scenes, fan questions.',
       skip: 'When there is no release rhythm to accompany.',
       keywords: ['season'],
     },
@@ -918,7 +918,7 @@ export const TREND_SIGNALS: TrendSignal[] = [
     title: 'KI im Studio, nicht in den Charts',
     insight:
       'Luminate 2026: 54 % der US-Musiker:innen sehen generative KI positiv, aber einzelne KI-Tracks haben das Hörverhalten bisher nicht nachhaltig verändert. IFPI warnt vor Streaming-Betrug und arbeitet an KI-Lizenzmodellen.',
-    move: 'KI für Workflow und Skizzen, die Stimme bleibt menschlich. Das offen sagen ist ein Statement.',
+    move: 'KI für Skizzen und Abläufe, die Stimme bleibt menschlich. Sagt das offen. Die meisten tun es nicht.',
     skip: 'Wenn KI das Kernprodukt ist.',
     principles: ['P25', 'P01'],
     platforms: [],
@@ -933,7 +933,7 @@ export const TREND_SIGNALS: TrendSignal[] = [
       title: 'AI in the studio, not in the charts',
       insight:
         'Luminate 2026: 54% of US musicians see generative AI positively, but individual AI tracks have not changed listening habits in a lasting way so far. IFPI warns of streaming fraud and is working on AI licensing models.',
-      move: 'AI for workflow and sketches, the voice stays human. Saying that openly is a statement.',
+      move: 'AI for sketches and workflow, the voice stays human. Say so openly. Most don’t.',
       skip: 'When AI is the core product.',
       keywords: ['music', 'production', 'creative'],
     },
@@ -969,7 +969,7 @@ export const TREND_SIGNALS: TrendSignal[] = [
     title: 'Bewegung ist das neue Treffen',
     insight:
       'Strava Year in Sport 2025: Neue Clubs haben sich fast vervierfacht, Laufclubs ×3,5. Gen Z nutzt Sport 39 % häufiger als Gen X, um Gleichgesinnte zu treffen. Global Wellness Summit 2026 nennt die „Festivalisierung“ von Wellness.',
-    move: 'Ein offenes, regelmäßiges Gemeinschaftsformat (Lauftreff, offenes Training, Probetag) als Content-Quelle und Einstieg.',
+    move: 'Ein offenes Angebot, jede Woche zur selben Zeit: Lauftreff, offenes Training, Probetag. Für Neue ist es der Einstieg, für den Kanal der Content.',
     skip: 'Wenn niemand jede Woche verlässlich da sein kann.',
     principles: ['P07', 'P09', 'P04'],
     platforms: ['Instagram Stories', 'TikTok'],
@@ -984,7 +984,7 @@ export const TREND_SIGNALS: TrendSignal[] = [
       title: 'Exercise is the new meet-up',
       insight:
         'Strava Year in Sport 2025: new clubs almost quadrupled, running clubs ×3.5. Gen Z is 39% more likely than Gen X to use sport to meet like-minded people. Global Wellness Summit 2026 names the “festivalisation” of wellness.',
-      move: 'An open, regular community format (running meet, open training, trial day) as a content source and entry point.',
+      move: 'One open offer, same time every week: running meet, open training, trial day. For newcomers it’s the way in, for your channel it’s the content.',
       skip: 'When nobody can reliably be there every week.',
       keywords: ['running', 'group', 'community', 'meet-up', 'meet people'],
     },
@@ -992,7 +992,7 @@ export const TREND_SIGNALS: TrendSignal[] = [
   {
     id: 'h-women-sport',
     domain: 'gesundheit',
-    title: 'Frauensport: die Revolution läuft',
+    title: 'Frauensport: Athletinnen in der Hauptrolle',
     insight:
       'Global Wellness Summit 2026: Frauenligen, Fandom und Athletinnen werden wirtschaftliche und kulturelle Kraft, Longevity-Medizin richtet sich stärker auf Frauen aus. Strava: Frauen tracken 21 % häufiger Krafttraining als Männer.',
     move: 'Athletinnen als Hauptfiguren erzählen, nicht als Nebenrolle oder Quote.',
@@ -1007,7 +1007,7 @@ export const TREND_SIGNALS: TrendSignal[] = [
     ],
     expires: '2027-03-31',
     en: {
-      title: 'Women\'s sport: the revolution is on',
+      title: 'Women’s sport: athletes in the lead role',
       insight:
         'Global Wellness Summit 2026: women\'s leagues, fandom and female athletes become an economic and cultural force, longevity medicine focuses more on women. Strava: women track strength training 21% more often than men.',
       move: 'Tell female athletes as the main characters, not as a side role or a quota.',
@@ -1067,7 +1067,7 @@ export const TREND_SIGNALS: TrendSignal[] = [
     title: 'GLP-1 verändert, wie gegessen wird',
     insight:
       'OC&C (Juni 2026, USA): Rund 12 % der US-Erwachsenen nutzen GLP-1-Medikamente. Sie essen kleinere Portionen, snacken weniger, greifen zu Protein und Ballaststoffen, trinken weniger Alkohol. In Deutschland trendeten 2025 laut Google Proteinrezepte.',
-    move: 'Food und Gastro: Qualität vor Menge, kleinere Portionen als Feature, Protein nicht als Gimmick.',
+    move: 'Food und Gastro: Qualität vor Menge, kleine Portionen offen anbieten, Protein nicht als Gimmick.',
     skip: 'Achtung: US-Daten. Für Deutschland nur als Frühsignal lesen.',
     principles: ['P23', 'P12'],
     platforms: [],
@@ -1082,7 +1082,7 @@ export const TREND_SIGNALS: TrendSignal[] = [
       title: 'GLP-1 changes how people eat',
       insight:
         'OC&C (June 2026, USA): around 12% of US adults use GLP-1 medication. They eat smaller portions, snack less, reach for protein and fibre, drink less alcohol. In Germany, protein recipes trended on Google in 2025.',
-      move: 'Food and hospitality: quality over quantity, smaller portions as a feature, protein not as a gimmick.',
+      move: 'Food and hospitality: quality over quantity, offer small portions openly, protein not as a gimmick.',
       skip: 'Caution: US data. For Germany, read it only as an early signal.',
       keywords: ['eating', 'nutrition', 'diet', 'weight loss', 'weight', 'restaurant', 'drink'],
     },
@@ -1121,7 +1121,7 @@ export const TREND_SIGNALS: TrendSignal[] = [
     title: 'Briefe, Spielzeug, Poesie: Nostalgie mit Hand',
     insight:
       'Pinterest Predicts 2026: „Pen Pals“ (Snail-Mail-Geschenke +110 %), „Throwback Kid“ (Nostalgie-Spielzeug +225 %), „Poetcore“ (Poet-Ästhetik +175 %).',
-    move: 'Analoge Rituale als Community-Mechanik: handgeschriebene Karten, Brieffreundschaften, Erinnerungsstücke.',
+    move: 'Analoge Rituale für die Community: handgeschriebene Karten, Brieffreundschaften, Erinnerungsstücke.',
     skip: 'Wenn es nur Retro-Filter ohne echtes Ritual ist.',
     principles: ['P25', 'P07', 'P16'],
     platforms: ['Pinterest', 'Instagram'],
@@ -1133,7 +1133,7 @@ export const TREND_SIGNALS: TrendSignal[] = [
       title: 'Letters, toys, poetry: nostalgia by hand',
       insight:
         'Pinterest Predicts 2026: “Pen Pals” (snail mail gifts +110%), “Throwback Kid” (nostalgic toys +225%), “Poetcore” (poet aesthetic +175%).',
-      move: 'Analogue rituals as community mechanics: handwritten cards, pen pals, keepsakes.',
+      move: 'Analogue rituals for the community: handwritten cards, pen pals, keepsakes.',
       skip: 'When it is only a retro filter without a real ritual.',
       keywords: ['nostalgia', 'letter', 'card', 'childhood', 'memory', 'handwriting', 'poetry'],
     },
@@ -1245,7 +1245,7 @@ export const TREND_SIGNALS: TrendSignal[] = [
     domain: 'kommunikation',
     title: 'Creator sind der letzte Check vor dem Kauf',
     insight:
-      '43 % der Shopper kauften in den letzten drei Monaten etwas, das ein KI-Chatbot empfohlen hat. 83 % sagen „trust but verify“. Wer KI stark vertraut, vertraut Creators sechsmal häufiger. Creator-Content rutscht vom Awareness-Anfang an das Ende des Kaufwegs.',
+      '43 % der Shopper kauften in den letzten drei Monaten etwas, das ein KI-Chatbot empfohlen hat. 83 % sagen „trust but verify“. Wer KI stark vertraut, vertraut Creators sechsmal häufiger. Creator-Content rutscht vom Anfang des Kaufwegs an dessen Ende: Er wird zum letzten Check.',
     move: 'Creator für den Beweis-Moment briefen: Test, Vergleich, ehrliche Schwäche. Nicht für die Reichweite.',
     skip: 'Wenn es kein Produkt gibt, das man prüfen kann.',
     principles: ['P23', 'P18'],
@@ -1257,7 +1257,7 @@ export const TREND_SIGNALS: TrendSignal[] = [
     en: {
       title: 'Creators are the last check before buying',
       insight:
-        '43% of shoppers bought something in the past three months that an AI chatbot recommended. 83% say “trust but verify”. Those who trust AI strongly are six times more likely to trust creators. Creator content slides from the awareness start to the end of the purchase path.',
+        '43% of shoppers bought something in the past three months that an AI chatbot recommended. 83% say “trust but verify”. Those who trust AI strongly are six times more likely to trust creators. Creator content moves from the start of the purchase path to its end: it becomes the final check.',
       move: 'Brief creators for the proof moment: test, comparison, honest weakness. Not for reach.',
       skip: 'When there is no product that can be checked.',
       keywords: ['purchase', 'comparison', 'recommendation', 'ai', 'product'],
@@ -1343,7 +1343,7 @@ export const TREND_SIGNALS: TrendSignal[] = [
     title: 'Typo ist die Marke',
     insight:
       'Creative Bloq Trends 2026: Schrift trägt Identität und Ton, statt nur zu begleiten (Spotify Wrapped, Whitney Museum, Burberrys Serif-Refresh, Oatly). Dieline Trend Report 2027: Dicke, runde Wortmarken müssen die ganze Identität in zwei Sekunden Social-Video tragen.',
-    move: 'Ein Satz in eigener Schrift als wiedererkennbares Asset in Frame 1. Typo kann ohne Bild stoppen.',
+    move: 'Ein Satz in eigener Schrift, gleich im ersten Bild. Typo kann den Daumen stoppen, ganz ohne Foto.',
     skip: 'Wenn es keine eigene Typo-Haltung gibt und nur Standardschrift groß gesetzt wird.',
     principles: ['P03', 'P16', 'P15'],
     platforms: SHORT,
@@ -1358,7 +1358,7 @@ export const TREND_SIGNALS: TrendSignal[] = [
       title: 'Type is the brand',
       insight:
         'Creative Bloq Trends 2026: type carries identity and tone instead of just accompanying (Spotify Wrapped, Whitney Museum, Burberry\'s serif refresh, Oatly). Dieline Trend Report 2027: chunky, rounded wordmarks have to carry the whole identity in two seconds of social video.',
-      move: 'One sentence in your own typeface as a recognisable asset in frame 1. Type can stop the scroll without an image.',
+      move: 'One sentence in your own typeface, right in the first frame. Type can stop the thumb without any photo.',
       skip: 'When there is no typographic stance and a standard font is just set large.',
       keywords: ['type', 'typography', 'typeface', 'sentence', 'wordmark'],
     },
@@ -1470,7 +1470,7 @@ export const TREND_SIGNALS: TrendSignal[] = [
     title: 'Junge Menschen in Deutschland unter Druck',
     insight:
       'Trendstudie „Jugend in Deutschland 2026“ (14 bis 29 Jahre): 29 % sagen, sie brauchen psychologische Unterstützung, 23 % sind verschuldet, oft über Buy-now-pay-later. 41 % denken übers Auswandern nach, 21 % planen es. KI verunsichert beim Blick auf den Job.',
-    move: 'Keine Fake-Leichtigkeit. Echten Nutzwert, Ehrlichkeit über Geld und Druck, Räume ohne Leistungszwang.',
+    move: 'Keine gespielte Leichtigkeit. Etwas anbieten, das wirklich hilft, offen über Geld und Druck reden, Räume ohne Leistungszwang schaffen.',
     skip: 'Nie als Verkaufsargument missbrauchen. Druck nicht ästhetisieren.',
     principles: ['P05', 'P07', 'P24'],
     platforms: ['TikTok', 'Instagram', 'YouTube'],
@@ -1482,7 +1482,7 @@ export const TREND_SIGNALS: TrendSignal[] = [
       title: 'Young people in Germany under pressure',
       insight:
         'Trend study “Jugend in Deutschland 2026” (14 to 29-year-olds): 29% say they need psychological support, 23% are in debt, often through buy now, pay later. 41% are thinking about emigrating, 21% are planning it. AI creates uncertainty when they think about jobs.',
-      move: 'No fake lightness. Real usefulness, honesty about money and pressure, spaces without pressure to perform.',
+      move: 'No fake lightness. Offer something that actually helps, talk openly about money and pressure, create spaces without pressure to perform.',
       skip: 'Never abuse it as a sales argument. Do not aestheticise pressure.',
       keywords: ['youth', 'students', 'apprentice', 'vocational training', 'money', 'pressure', 'future'],
     },
@@ -1494,7 +1494,7 @@ export const TREND_SIGNALS: TrendSignal[] = [
     insight:
       'Vertikale Serien mit 1 bis 2 Minuten pro Folge, 20 bis 100 Folgen, Cliffhanger am Ende jeder Folge. Weltweit geschätzt rund 11 Mrd. USD Umsatz 2025. ReelShort über 370 Mio. Downloads, Fox finanziert über 200 Serien für My Drama.',
     move: 'Markengeschichte als Mini-Serie mit Cliffhanger denken: Folge 1 heute, Auflösung erst in Folge 3.',
-    skip: 'Wenn niemand die Kadenz halten kann. Eine abgebrochene Serie ist schlimmer als ein Einzelpost.',
+    skip: 'Wenn niemand den Rhythmus halten kann. Eine abgebrochene Serie ist schlimmer als ein Einzelpost.',
     principles: ['P08', 'P20', 'P17'],
     platforms: SHORT,
     goals: ['community', 'reach'],
@@ -1506,7 +1506,7 @@ export const TREND_SIGNALS: TrendSignal[] = [
       insight:
         'Vertical series with 1 to 2 minutes per episode, 20 to 100 episodes, a cliffhanger at the end of every episode. Estimated worldwide revenue of around USD 11 billion in 2025. ReelShort has more than 370 million downloads, Fox is financing more than 200 series for My Drama.',
       move: 'Think of the brand story as a mini-series with a cliffhanger: episode 1 today, the resolution only in episode 3.',
-      skip: 'When nobody can keep up the cadence. An abandoned series is worse than a single post.',
+      skip: 'When nobody can keep the rhythm. An abandoned series is worse than a single post.',
       keywords: ['series', 'fiction'],
     },
   },
@@ -1517,7 +1517,7 @@ export const TREND_SIGNALS: TrendSignal[] = [
     insight:
       'Deloitte Media Consumer Trends 2026: Video-Abos stagnieren erstmals, 64 % der Haushalte haben mindestens eins (im Schnitt 2,5). Die Hälfte findet das Angebot unübersichtlich. Social nutzen 78 %, bei unter 25-Jährigen 91 %.',
     move: 'Nicht um Aufmerksamkeit mit Streamern konkurrieren, sondern dort sein, wo sowieso geschaut wird: kurz, kostenlos, sofort.',
-    skip: 'Wenn das Projekt bewusst langes Format ist (Doku, Film). Dann den Trailer social-first bauen.',
+    skip: 'Wenn das Projekt bewusst langes Format ist (Doku, Film). Dann den Trailer zuerst für Social schneiden.',
     principles: ['P10', 'P17'],
     platforms: ['YouTube', 'TikTok', 'Instagram Reels'],
     goals: ['reach'],
@@ -1529,7 +1529,7 @@ export const TREND_SIGNALS: TrendSignal[] = [
       insight:
         'Deloitte Media Consumer Trends 2026: video subscriptions stagnate for the first time, 64% of households have at least one (2.5 on average). Half find the offer confusing. 78% use social, 91% of under-25s.',
       move: 'Do not compete with streamers for attention; be where people are watching anyway: short, free, instant.',
-      skip: 'When the project is deliberately long-form (documentary, film). Then build the trailer social-first.',
+      skip: 'When the project is deliberately long-form (documentary, film). Then cut the trailer for social first.',
       keywords: ['series', 'documentary', 'television'],
     },
   },
@@ -1613,7 +1613,7 @@ export const TREND_SIGNALS: TrendSignal[] = [
     title: 'Social Commerce wird teuer und groß',
     insight:
       '51 % haben schon über 100 USD in einem Kauf auf TikTok Shop ausgegeben, Pools und Spas wuchsen dort um 125 %. YouTube testet Produkt-Tags in Affiliate-Content, Google bringt One-Click-Ads auf YouTube Shorts. Reddit wird zur Kaufberatung.',
-    move: 'Für teure Produkte wenige, passende Creator statt vieler. Fragen aus Reddit-Threads als Content-Briefing nutzen.',
+    move: 'Für teure Produkte wenige, passende Creator statt vieler. Die Fragen aus Reddit-Threads sind die Themenliste.',
     skip: 'Wenn es keinen Shop und keine Logistik gibt, die schnell liefert.',
     principles: ['P23', 'P10'],
     platforms: ['TikTok', 'YouTube Shorts', 'Reddit'],
@@ -1628,7 +1628,7 @@ export const TREND_SIGNALS: TrendSignal[] = [
       title: 'Social commerce gets expensive and big',
       insight:
         '51% have already spent more than USD 100 on a single purchase on TikTok Shop, pools and spas grew 125% there. YouTube is testing product tags in affiliate content, Google is bringing one-click ads to YouTube Shorts. Reddit becomes a buying advisor.',
-      move: 'For expensive products, a few fitting creators instead of many. Use questions from Reddit threads as a content briefing.',
+      move: 'For expensive products, a few fitting creators instead of many. The questions in Reddit threads are your topic list.',
       skip: 'When there is no shop and no logistics that deliver fast.',
       keywords: ['purchase', 'sales', 'product', 'online shop', 'price'],
     },
@@ -1685,7 +1685,7 @@ export const TREND_SIGNALS: TrendSignal[] = [
     title: 'Marke benimmt sich wie ein Creator',
     insight:
       'OMR Festival 2026: Persönlichkeit, Nahbarkeit und Glaubwürdigkeit zählen mehr als Reichweite. Nano- und Micro-Creator gewinnen gegenüber Großaccounts, „Build in Public“ ersetzt Inszenierung. Mittelmäßiger KI-Content drückt laut vielen Unternehmen die Conversion.',
-    move: 'Ein festes Gesicht, ein fester Ton, eine feste Kadenz. Lieber zehn Micro-Creator aus der Szene als ein Star.',
+    move: 'Ein festes Gesicht, ein fester Ton, ein fester Rhythmus. Lieber zehn Micro-Creator aus der Szene als ein Star.',
     skip: 'Wenn intern niemand die Stimme der Marke sein will.',
     principles: ['P22', 'P12', 'P13'],
     platforms: SHORT,
@@ -1697,7 +1697,7 @@ export const TREND_SIGNALS: TrendSignal[] = [
       title: 'The brand behaves like a creator',
       insight:
         'OMR Festival 2026: personality, approachability and credibility count more than reach. Nano and micro creators gain over big accounts, “build in public” replaces staging. According to many companies, mediocre AI content drags down conversion.',
-      move: 'One fixed face, one fixed tone, one fixed cadence. Better ten micro creators from the scene than one star.',
+      move: 'One fixed face, one fixed tone, one fixed rhythm. Better ten micro creators from the scene than one star.',
       skip: 'When nobody inside wants to be the voice of the brand.',
       keywords: ['face', 'personality', 'founder'],
     },
@@ -2035,7 +2035,7 @@ export const TREND_SIGNALS: TrendSignal[] = [
     title: 'Abwählen statt All-inclusive',
     insight:
       'Booking.com Travel Predictions 2027 („The All-Exclusive“): 67 % sagen, eine Veränderung bei Gesundheit, Körper oder Lebensstil beeinflusst ihre Reiseentscheidung. 66 % wollen Pakete, aus denen sie Leistungen streichen können.',
-    move: 'Pakete modular bauen und das Weglassen erlauben: ohne Alkohol, ohne Buffet, ohne Programm am Nachmittag. Das Streichen als Feature zeigen.',
+    move: 'Pakete modular bauen und das Weglassen erlauben: ohne Alkohol, ohne Buffet, ohne Programm am Nachmittag. Und laut sagen, dass man streichen darf.',
     skip: 'Wenn das Paket nur als Ganzes funktioniert (Turnier, Prüfung, Lehrgang).',
     principles: ['P12', 'P24'],
     platforms: [],
@@ -2047,7 +2047,7 @@ export const TREND_SIGNALS: TrendSignal[] = [
       title: 'Opting out instead of all-inclusive',
       insight:
         'Booking.com Travel Predictions 2027 (“The All-Exclusive”): 67% say a change in health, body or lifestyle influences their travel decisions. 66% want packages from which they can remove services.',
-      move: 'Build packages modularly and allow leaving things out: no alcohol, no buffet, no afternoon programme. Show the removing as a feature.',
+      move: 'Build packages modularly and allow leaving things out: no alcohol, no buffet, no afternoon programme. And say out loud that people may leave things out.',
       skip: 'When the package only works as a whole (tournament, grading, course).',
       keywords: ['package', 'offer', 'holiday', 'travel', 'health', 'alcohol-free', 'flexible', 'personalise'],
     },
