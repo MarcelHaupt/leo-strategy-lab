@@ -31,11 +31,20 @@ export default function Welcome() {
     <div className="mx-auto max-w-5xl px-4 sm:px-6 py-16 md:py-24">
       <div className="space-y-12">
         <div className="space-y-6">
-          <div className="flex items-center justify-between gap-4">
+          <div className="flex items-center justify-between gap-x-4 gap-y-2 flex-wrap">
             <div className="font-mono text-tag text-muted-foreground">
               MARCEL HAUPT · CREATIVE ATHLETE
             </div>
-            <LangSwitch />
+            <div className="flex items-center gap-4">
+              <a
+                href="#/about"
+                className="font-mono text-tag text-muted-foreground hover:text-primary"
+                data-testid="link-about-top"
+              >
+                {tr('Worum geht’s? →', 'What is this? →')}
+              </a>
+              <LangSwitch />
+            </div>
           </div>
           <MHMark className="h-24 w-24 text-foreground" />
 
@@ -138,9 +147,18 @@ export default function Welcome() {
             })}
           </div>
 
-          <p className="font-mono text-xs text-muted-foreground">
-            {tr('Dein Track entscheidet, welche Fragen du siehst. Du kannst ihn später wechseln.', 'Your track decides which questions you see. You can switch it later.')}
-          </p>
+          <div className="flex items-baseline justify-between gap-4 flex-wrap">
+            <p className="font-mono text-xs text-muted-foreground">
+              {tr('Dein Track entscheidet, welche Fragen du siehst. Du kannst ihn später wechseln.', 'Your track decides which questions you see. You can switch it later.')}
+            </p>
+            <a
+              href="#/about"
+              className="font-mono text-tag text-muted-foreground hover:text-primary"
+              data-testid="link-about"
+            >
+              {tr('Worum es im Lab geht →', 'What the Lab is about →')}
+            </a>
+          </div>
         </div>
 
         {/* Inputs erscheinen erst nach Track-Auswahl */}
@@ -194,15 +212,6 @@ export default function Welcome() {
             {tr('Loslegen →', 'Get started →')}
           </Button>
 
-          <div className="pt-4">
-            <a
-              href="#/about"
-              className="font-mono text-tag text-muted-foreground hover:text-primary"
-              data-testid="link-about"
-            >
-              {tr('Worum es im Lab geht →', 'What the Lab is about →')}
-            </a>
-          </div>
         </div>
 
         <div className="border-t border-border pt-6">
