@@ -77,7 +77,7 @@ export function leoComments(s: SessionState): LeoCommentItem[] {
   if (totalWords > 200) {
     out.push({
       tone: 'praise',
-      text: tr('Hier steckt Substanz. Du arbeitest, du redest nicht nur. P05 wird sichtbar.', 'There is substance here. You are working, not just talking. P05 shows.'),
+      text: tr('Da steckt Arbeit drin. Man merkt, dass du zugehört hast. Das ist P05.', 'There is real work in this. You can tell you have listened. That is P05.'),
       principleId: 'P05',
     });
   }
@@ -88,10 +88,7 @@ export function leoComments(s: SessionState): LeoCommentItem[] {
   if (flagsHit.length >= 1) {
     out.push({
       tone: 'flag',
-      text: tr(
-        `Wörter wie „${flagsHit[0]}“ sind Pitch-Deck-Möbel. P04 fehlt — das klingt nach Broadcast, nicht nach Subkultur.`,
-        `Words like “${flagsHit[0]}” are pitch-deck furniture. P04 is missing: this sounds like broadcast, not subculture.`,
-      ),
+      text: tr(`„${flagsHit[0]}“ könnte jede Firma über sich schreiben. Sag lieber, was ihr konkret macht. P04.`, `“${flagsHit[0]}” is something any company could write about itself. Say what you actually do instead. P04.`),
       principleId: 'P04',
     });
   }
@@ -114,7 +111,7 @@ export function leoComments(s: SessionState): LeoCommentItem[] {
   if (work.length > 30 || workflow.length > 30) {
     out.push({
       tone: 'idea',
-      text: tr('Aus der Workflow-Antwort: Mach daraus eine BTS-Serie. Drei Folgen, ein Cliffhanger pro Post. P06 lebt.', 'From your workflow answer: turn it into a BTS series. Three episodes, one cliffhanger per post. P06 comes alive.'),
+      text: tr('In deiner Antwort zum Ablauf steckt eine Serie: drei Folgen hinter den Kulissen, jede endet offen. P06.', 'There is a series in your answer about how you work: three behind-the-scenes episodes, each ending open. P06.'),
       principleId: 'P06',
     });
   }
@@ -124,7 +121,7 @@ export function leoComments(s: SessionState): LeoCommentItem[] {
   if (receiptHits >= 3) {
     out.push({
       tone: 'praise',
-      text: tr('Zahlen statt Adjektive. P23 — Receipts and Proof. Genau so.', 'Numbers instead of adjectives. P23, Receipts and Proof. Exactly.'),
+      text: tr('Zahlen statt Adjektive. Genau so. P23.', 'Numbers instead of adjectives. Exactly. P23.'),
       principleId: 'P23',
     });
   }
@@ -134,7 +131,7 @@ export function leoComments(s: SessionState): LeoCommentItem[] {
   if (audienceText.length > 50 && !audienceText.toLowerCase().match(/breit|alle|jeder|massen|everyone|everybody|broad|mass/)) {
     out.push({
       tone: 'idea',
-      text: tr('Die Zielgruppe ist scharf gezeichnet. Bau einen Insider-Code ein — ein Wort, das nur diese Leute sofort erkennen. P16.', 'The audience is sharply drawn. Build in an insider code: a word only these people recognise instantly. P16.'),
+      text: tr('Die Zielgruppe ist klar. Jetzt fehlt ein Wort, das nur diese Leute sofort verstehen. P16.', 'The audience is clear. Now you need one word only these people get straight away. P16.'),
       principleId: 'P16',
     });
   }
@@ -147,7 +144,7 @@ export function leoComments(s: SessionState): LeoCommentItem[] {
     if (csFilled === 0) {
       out.push({
         tone: 'flag',
-        text: tr('Keine Case Studies. Ohne Receipts ist die Position nur behauptet, nicht bewiesen. P23.', 'No case studies. Without receipts the position is only claimed, not proven. P23.'),
+        text: tr('Noch keine Case Studies. Ohne Beleg ist alles nur behauptet. P23.', 'No case studies yet. Without proof, everything is just a claim. P23.'),
         principleId: 'P23',
       });
     }
@@ -158,10 +155,7 @@ export function leoComments(s: SessionState): LeoCommentItem[] {
   if (productName) {
     out.push({
       tone: 'idea',
-      text: tr(
-        `„${productName}“ hat einen Namen — jetzt braucht es ein Format. TV-Logik: Serial mit drei Folgen, ein Reason-to-Return pro Post. P08.`,
-        `“${productName}” has a name. Now it needs a format. TV logic: a three-episode serial, one reason to return per post. P08.`,
-      ),
+      text: tr(`„${productName}“ hat einen Namen. Jetzt fehlt das Format. Denk wie im Fernsehen: drei Folgen, und jede gibt einen Grund, nächste Woche wiederzukommen. P08.`, `“${productName}” has a name. Now it needs a format. Think like TV: three episodes, each giving a reason to come back next week. P08.`),
       principleId: 'P08',
     });
   }
@@ -171,10 +165,7 @@ export function leoComments(s: SessionState): LeoCommentItem[] {
   if (attractCount >= 3) {
     out.push({
       tone: 'praise',
-      text: tr(
-        `${attractCount} Voice-Attribute gewählt. Damit hat dein Content endlich einen Ton, den man wiedererkennt. P14.`,
-        `${attractCount} voice attributes chosen. Now your content finally has a tone people recognise. P14.`,
-      ),
+      text: tr(`${attractCount} Adjektive für den Ton gewählt. Daran kannst du jeden Post messen. P14.`, `${attractCount} adjectives for the tone. You can hold every post against them. P14.`),
       principleId: 'P14',
     });
   }
@@ -183,7 +174,7 @@ export function leoComments(s: SessionState): LeoCommentItem[] {
   if (folklore.trim().split(/\s+/).length >= 8) {
     out.push({
       tone: 'praise',
-      text: tr('Folklore gefunden. Das ist Content, den keine Konkurrenz kopieren kann. P16.', 'Folklore found. That is content no competitor can copy. P16.'),
+      text: tr('Da ist eine Geschichte, die nur ihr habt. Die kann keiner kopieren. P16.', 'That is a story only you have. Nobody can copy it. P16.'),
       principleId: 'P16',
     });
   }
@@ -263,7 +254,7 @@ function buildOneLiner(s: SessionState): string {
   // Fallback: starter work_what
   const work = (s.modules.starter?.answers.work_what as string) ?? '';
   if (work) return firstSentence(work);
-  return tr('Eine Marke, die noch verdichtet werden muss.', 'A brand that still needs boiling down.');
+  return tr('Noch kein Satz, der sagt, was ihr macht.', 'No sentence yet that says what you do.');
 }
 
 // 5. Hooks — track-aware
@@ -276,7 +267,7 @@ export function deriveHooks(s: SessionState): Hook[] {
   const productName = (ml.product_name as string) || s.projectName || tr('das Produkt', 'the product');
   const audience = (ml.audience_noun as string) || tr('sie', 'they');
   const verb1 = (ml.verb1 as string) || tr('arbeiten', 'working');
-  const industry = ((starter.work_industry as string) || tr('der Branche', 'the industry')).split(/[.,\n]/)[0].trim();
+  const industry = ((starter.work_industry as string) || tr('die Branche', 'the industry')).split(/[.,\n]/)[0].trim();
   const workflow = ((starter.workflow_feedback as string) || '').split(/\n/)[0];
   const process = ((product.pq_process as string) || '').split(/\n/)[0];
   const clientName = s.clientName || productName;
@@ -289,37 +280,37 @@ export function deriveHooks(s: SessionState): Hook[] {
         format: 'Reel',
         platform: ['Instagram', 'TikTok'],
         principleId: 'P22',
-        reason: tr('Founder-Voice: Lessons aus erster Hand schlagen jede Theorie.', 'Founder voice: first-hand lessons beat any theory.'),
+        reason: tr('Was du selbst erlebt hast, glaubt man dir eher als jede Theorie.', 'What you have lived through is more believable than any theory.'),
       },
       {
         hook: tr(`Was ich heute meinem 25-jährigen Ich sagen würde — über ${industry}.`, `What I would tell my 25-year-old self today about ${industry}.`),
         format: 'POV-Video',
         platform: ['TikTok', 'Instagram Reels'],
         principleId: 'P07',
-        reason: tr('Real-Life-First. Eine Person, eine Wahrheit, kein Skript.', 'Real life first. One person, one truth, no script.'),
+        reason: tr('Eine Person, ein Gedanke, kein Skript.', 'One person, one thought, no script.'),
       },
       {
         hook: tr(`Die unbequeme Frage, die ${audience} sich nie laut stellen.`, `The uncomfortable question ${audience} never ask out loud.`),
         format: 'Story',
         platform: ['Instagram Stories'],
         principleId: 'P25',
-        reason: tr('Provokation als Einladung. Stories sind dein Beichtstuhl.', 'Provocation as an invitation. Stories are your confessional.'),
+        reason: tr('Die unbequeme Frage holt Antworten. In Stories trauen sich die Leute eher.', 'The uncomfortable question gets answers. People open up more in Stories.'),
       },
       {
         hook: workflow
           ? tr(`Mein Tag, bevor ich verstanden habe, dass ${verb1} der falsche Hebel war.`, `My day before I understood that ${verb1} was the wrong lever.`)
-          : tr(`Ein Tag in 60 Sekunden — ohne den Hochglanz-Filter.`, `A day in 60 seconds, without the glossy filter.`),
+          : tr('Ein Tag in 60 Sekunden. Nichts geschönt.', 'A day in 60 seconds. Nothing polished.'),
         format: 'Reel',
         platform: ['Instagram', 'TikTok'],
         principleId: 'P01',
-        reason: tr('Smartly Unpolished. Lo-fi schlägt Marken-Optik.', 'Smartly unpolished. Lo-fi beats brand gloss.'),
+        reason: tr('Ein Handy reicht. Was zu glatt ist, wirkt wie Werbung.', 'A phone is enough. Anything too polished looks like an ad.'),
       },
       {
         hook: tr(`${clientName} antwortet auf eure DMs — die schwierigen.`, `${clientName} answers your DMs. The difficult ones.`),
         format: tr('Story-Reihe', 'Story series'),
         platform: ['Instagram Stories'],
         principleId: 'P09',
-        reason: tr('Audience als Co-Conspirator. DM-Mining ist kostenlose Content-Pipeline.', 'Audience as co-conspirator. Mining your DMs is a free content pipeline.'),
+        reason: tr('Die Fragen in deinen DMs sind fertige Themen. Du musst sie nur beantworten.', 'The questions in your DMs are ready-made topics. You only have to answer them.'),
       },
     ],
     product: [
@@ -328,21 +319,21 @@ export function deriveHooks(s: SessionState): Hook[] {
         format: 'Carousel',
         platform: ['Instagram', 'LinkedIn'],
         principleId: 'P03',
-        reason: tr('Single-Frame Ambush. Frame 1 ist die ganze Geschichte.', 'Single-frame ambush. Frame 1 is the whole story.'),
+        reason: tr('Das erste Bild muss reichen. Wer weiterwischt, ist schon dabei.', 'The first frame has to do the job. Whoever swipes on is already in.'),
       },
       {
         hook: tr(`Drei Versuche, bevor ${productName} so funktioniert hat, wie wir wollten.`, `Three attempts before ${productName} worked the way we wanted.`),
         format: 'BTS',
         platform: ['Instagram Reels', 'TikTok'],
         principleId: 'P06',
-        reason: tr('BTS-First. Der Build ist spannender als der Launch.', 'BTS first. The build is more exciting than the launch.'),
+        reason: tr('Wie etwas entsteht, interessiert mehr als der fertige Launch.', 'How something gets made is more interesting than the finished launch.'),
       },
       {
         hook: tr(`Der Moment, in dem ${productName} zum ersten Mal richtig lief.`, `The moment ${productName} worked properly for the first time.`),
-        format: 'Reveal',
+        format: tr('Auflösung', 'Reveal'),
         platform: ['TikTok', 'Instagram'],
         principleId: 'P19',
-        reason: tr('Aha-Moment als Format. Catharsis verkauft.', 'The aha moment as a format. Catharsis sells.'),
+        reason: tr('Der Moment, in dem es klappt, ist die Pointe. Den teilen Leute.', 'The moment it works is the punchline. That is what people share.'),
       },
       {
         hook: workflow
@@ -351,85 +342,85 @@ export function deriveHooks(s: SessionState): Hook[] {
         format: tr('Story-Reihe', 'Story series'),
         platform: ['Instagram Stories'],
         principleId: 'P23',
-        reason: tr('Receipts statt Behauptungen. Echte Reaktionen, echte Zahlen.', 'Receipts instead of claims. Real reactions, real numbers.'),
+        reason: tr('Echte Reaktionen, echte Zahlen. Das ersetzt jede Behauptung.', 'Real reactions, real numbers. That replaces any claim.'),
       },
       {
         hook: process
           ? tr(`${productName}: was wir gelernt haben, bevor wir launchen konnten.`, `${productName}: what we learned before we could launch.`)
           : tr(`Eine Frage an euch: Was soll ${productName} als Nächstes können?`, `A question for you: what should ${productName} do next?`),
-        format: 'Vote / Poll',
+        format: tr('Umfrage', 'Poll'),
         platform: ['Instagram', 'TikTok'],
         principleId: 'P09',
-        reason: tr('Co-Creation. Die Roadmap wird zum Content.', 'Co-creation. The roadmap becomes content.'),
+        reason: tr('Wer mitentscheiden darf, schaut nach, was daraus geworden ist.', 'People who get a say come back to see what happened.'),
       },
     ],
     agency: [
       {
         hook: tr(`${clientName} × ${audience}: was wir gemacht haben, was es bewirkt hat.`, `${clientName} × ${audience}: what we did and what it changed.`),
-        format: 'Case Study',
+        format: tr('Fallbeispiel', 'Case study'),
         platform: ['LinkedIn', 'Instagram'],
         principleId: 'P23',
-        reason: tr('Receipts. Ohne Cases ist Expertise nur eine Behauptung.', 'Receipts. Without cases, expertise is just a claim.'),
+        reason: tr('Ohne Fallbeispiel ist Können nur eine Behauptung.', 'Without a case, skill is just a claim.'),
       },
       {
         hook: tr(`Drei Pitches, die wir abgelehnt haben — und warum.`, `Three pitches we turned down, and why.`),
         format: 'Carousel',
         platform: ['LinkedIn'],
         principleId: 'P12',
-        reason: tr('Anti-Selling als Positionierung. Wer Nein sagen kann, hat einen Standpunkt.', 'Anti-selling as positioning. If you can say no, you have a stance.'),
+        reason: tr('Wer Nein sagt, zeigt, wofür er steht.', 'Saying no shows what you stand for.'),
       },
       {
         hook: tr(`Was wir letzte Woche gelernt haben — der ehrliche Recap.`, `What we learned last week: the honest recap.`),
         format: 'Newsletter',
         platform: ['Email', 'LinkedIn'],
         principleId: 'P20',
-        reason: tr('Long-Form für die, die Tiefe wollen. Die Inbox ist ein Vertrauens-Kanal.', 'Long form for those who want depth. The inbox is a channel of trust.'),
+        reason: tr('Für alle, die es genauer wissen wollen. Wer euch ins Postfach lässt, vertraut euch schon.', 'For everyone who wants the detail. People who let you into their inbox already trust you.'),
       },
       {
         hook: tr(`Was niemand über ${industry} laut sagt.`, `What nobody says out loud about ${industry}.`),
         format: 'Carousel',
         platform: ['LinkedIn', 'Instagram'],
         principleId: 'P25',
-        reason: tr('Hot-Take als Hook. Eine klare Meinung schneidet durch.', 'A hot take as the hook. A clear opinion cuts through.'),
+        reason: tr('Eine klare Meinung fällt auf. Ein ausgewogenes Statement nicht.', 'A clear opinion stands out. A balanced statement does not.'),
       },
       {
         hook: workflow
-          ? tr(`Wie wir ${audience} briefen — der echte Workshop, nicht das Deck.`, `How we brief ${audience}: the real workshop, not the deck.`)
+          ? tr(`Wie wir ${audience} briefen: der echte Workshop, nicht die Präsentation.`, `How we brief ${audience}: the real workshop, not the presentation.`)
           : tr(`Drei Methoden, die in jedem unserer Projekte vorkommen.`, `Three methods that show up in every one of our projects.`),
         format: 'BTS',
         platform: ['Instagram Reels', 'TikTok'],
         principleId: 'P06',
-        reason: tr('BTS verkauft Service besser als jeder Pitch.', 'BTS sells a service better than any pitch.'),
+        reason: tr('Wer euch arbeiten sieht, braucht keinen Pitch mehr.', 'Once people have seen you work, you do not need a pitch.'),
       },
     ],
     refresh: [
       {
-        hook: tr(`${clientName} im Jahr X — und warum wir jetzt einen anderen Weg gehen.`, `${clientName} in year X, and why we are taking a different path now.`),
-        format: 'Manifesto',
+        hook: tr(`Was ${clientName} früher war, und warum wir jetzt anders arbeiten.`, `What ${clientName} used to be, and why we work differently now.`),
+        format: tr('Ansage', 'Statement'),
         platform: ['LinkedIn', 'Instagram'],
         principleId: 'P24',
-        reason: tr('Manifesto-Moment. Repositioning braucht eine klare Ansage.', 'Manifesto moment. Repositioning needs a clear statement.'),
+        reason: tr('Wer sich neu aufstellt, muss das einmal klar sagen. Nicht nebenbei.', 'If you change course, say it clearly once. Not in passing.'),
       },
       {
         hook: tr(`Was wir loslassen — und was bleibt.`, `What we let go of, and what stays.`),
-        format: 'Series',
+        format: tr('Reihe', 'Series'),
         platform: ['Instagram', 'LinkedIn'],
         principleId: 'P21',
-        reason: tr('Vorher / Nachher als Content-Architektur.', 'Before and after as content architecture.'),
+        reason: tr('Vorher und nachher nebeneinander. Das erklärt sich selbst.', 'Before and after side by side. It explains itself.'),
       },
       {
-        hook: tr(`Anti-Recap: was bei ${clientName} nicht mehr funktioniert.`, `Anti-recap: what no longer works at ${clientName}.`),
-        format: 'Anti-Recap',
+        hook: tr(`Was bei ${clientName} nicht mehr funktioniert. Ehrlich.`, `What no longer works at ${clientName}. Honestly.`),
+        format: tr('Ehrlicher Rückblick', 'Honest recap'),
         platform: ['LinkedIn'],
         principleId: 'P13',
-        reason: tr('Selbstkritik öffentlich machen. Mut zur Lücke ist Differenzierer.', 'Make self-criticism public. Owning the gaps sets you apart.'),
+        reason: tr('Das traut sich kaum jemand. Genau deshalb hört man hin.', 'Hardly anyone dares to. That is exactly why people listen.'),
       },
       {
         hook: tr(`Drei Annahmen, mit denen wir aufräumen — und was stattdessen gilt.`, `Three assumptions we are clearing out, and what holds instead.`),
         format: 'Carousel',
         platform: ['LinkedIn', 'Instagram'],
         principleId: 'P25',
-        reason: tr('Konfrontation als Refresh-Logik. Nicht renovieren — neu denken.', 'Confrontation as refresh logic. Do not renovate, rethink.'),
+        reason: tr('Nicht neu anstreichen, sondern neu sortieren. Am besten zeigt man das an den alten Annahmen.', 'Do not repaint, rethink. The old assumptions show it best.'),
       },
       {
         hook: process
@@ -438,7 +429,7 @@ export function deriveHooks(s: SessionState): Hook[] {
         format: 'BTS',
         platform: ['Instagram Reels', 'TikTok'],
         principleId: 'P06',
-        reason: tr('BTS-First. Der Refresh selbst ist Content.', 'BTS first. The refresh itself is content.'),
+        reason: tr('Der Umbau selbst ist das Thema. Zeig ihn, solange er läuft.', 'The change itself is the story. Show it while it happens.'),
       },
     ],
   };
@@ -467,11 +458,8 @@ function insightHooks(s: SessionState, shift: Persona['shift'], clientName: stri
       platform: ['Instagram Reels', 'TikTok'],
       principleId: 'P24',
       reason: shift.next
-        ? tr(
-            `Shift statt Claim: erst das Vorurteil aussprechen, dann brechen. Danach soll hängen bleiben: ${stripEnd(shift.next)}.`,
-            `Shift instead of claim: say the prejudice out loud first, then break it. What should stick afterwards: ${stripEnd(shift.next)}.`,
-          )
-        : tr('Shift statt Claim: erst das Vorurteil aussprechen, dann brechen.', 'Shift instead of claim: say the prejudice out loud first, then break it.'),
+        ? tr(`Erst das Vorurteil aussprechen, dann widerlegen. Hängen bleiben soll: ${stripEnd(shift.next)}.`, `Say the prejudice out loud first, then disprove it. What should stick: ${stripEnd(shift.next)}.`)
+        : tr('Erst das Vorurteil aussprechen, dann widerlegen.', 'Say the prejudice out loud first, then disprove it.'),
     });
   }
   if (misperception) {
@@ -510,10 +498,7 @@ function insightHooks(s: SessionState, shift: Persona['shift'], clientName: stri
       format: tr('Reihe', 'Series'),
       platform: ['Instagram', 'TikTok', 'YouTube'],
       principleId: 'P08',
-      reason: tr(
-        'Der Grund zu folgen ist dein Reason to Return. Bau daraus eine feste Reihe, nicht einen einzelnen Post.',
-        'The reason to follow is your reason to return. Build a fixed series from it, not a single post.',
-      ),
+      reason: tr('Das ist der Grund, warum Leute wiederkommen. Mach daraus eine feste Reihe, keinen einzelnen Post.', 'That is the reason people come back. Make it a fixed series, not a single post.'),
     });
   }
   if (folklore) {
@@ -522,10 +507,7 @@ function insightHooks(s: SessionState, shift: Persona['shift'], clientName: stri
       format: tr('Story-Reihe', 'Story series'),
       platform: ['Instagram Stories', 'TikTok'],
       principleId: 'P16',
-      reason: tr(
-        `Insider Codes: Folklore macht aus Followern Eingeweihte. Material: ${stripEnd(folklore)}.`,
-        `Insider codes: folklore turns followers into insiders. Material: ${stripEnd(folklore)}.`,
-      ),
+      reason: tr(`Wer die Geschichte kennt, gehört dazu. Material: ${stripEnd(folklore)}.`, `Whoever knows the story belongs. Material: ${stripEnd(folklore)}.`),
     });
   }
   if (shift.oneThing) {
@@ -567,14 +549,14 @@ export function formatRecommendations(s: SessionState): FormatRecommendation[] {
   const byTrack: Record<TrackId, FormatRecommendation[]> = {
     founder: [
       {
-        name: 'POV-Reels: Lessons from the Field',
+        name: tr('POV-Reels: Was ich gelernt habe', 'POV reels: what I have learned'),
         description: tr(
           `Wöchentliches Reel: ${clientName} teilt eine konkrete Lektion. Eine Kamera, ein Take, kein Skript.`,
           `Weekly reel: ${clientName} shares one concrete lesson. One camera, one take, no script.`,
         ),
         platforms: ['Instagram Reels', 'TikTok'],
         cadence: weekly,
-        reasonToReturn: tr('Jede Woche eine neue Lektion. Keine, die nicht weh tut.', 'A new lesson every week. None that does not sting.'),
+        reasonToReturn: tr('Jede Woche eine Lektion, die etwas gekostet hat.', 'Every week a lesson that cost something.'),
         principles: ['P22', 'P07', 'P01'],
       },
       {
@@ -589,27 +571,18 @@ export function formatRecommendations(s: SessionState): FormatRecommendation[] {
         principles: ['P09', 'P05', 'P14'],
       },
       {
-        name: 'Studio Diary',
-        description: tr(
-          `Kurze, lo-fi Snapshots aus dem Alltag. Schreibtisch, Spaziergang, Trainingseinheit. Kein Inszenierungs-Budget.`,
-          `Short lo-fi snapshots from everyday life. Desk, walk, training session. No staging budget.`,
-        ),
+        name: tr('Studio-Tagebuch', 'Studio diary'),
+        description: tr('Kurze Handy-Clips aus dem Alltag: Schreibtisch, Spaziergang, Training. Nichts gestellt.', 'Short phone clips from everyday life: desk, walk, training. Nothing staged.'),
         platforms: ['Instagram', 'TikTok'],
         cadence: tr('täglich', 'daily'),
-        reasonToReturn: tr(
-          'Nähe als Currency. Die Marke ist eine Person — also zeig die Person.',
-          'Closeness as currency. The brand is a person, so show the person.',
-        ),
+        reasonToReturn: tr('Die Marke bist du. Also zeig dich.', 'You are the brand. So show yourself.'),
         principles: ['P25', 'P01', 'P07'],
       },
     ],
     product: [
       {
-        name: 'Behind-the-Build Serial',
-        description: tr(
-          `Wöchentliche Folge über die Entstehung von ${productName}. Rohmaterial, Sackgassen, Fehlversuche. Erst BTS, dann Reveal.`,
-          `A weekly episode on how ${productName} comes together. Raw footage, dead ends, failed attempts. BTS first, then the reveal.`,
-        ),
+        name: tr('Bau-Tagebuch', 'Build diary'),
+        description: tr(`Jede Woche eine Folge darüber, wie ${productName} entsteht. Rohmaterial, Sackgassen, Fehlversuche. Erst der Weg, dann das Ergebnis.`, `A weekly episode on how ${productName} comes together. Raw footage, dead ends, failed attempts. The path first, then the result.`),
         platforms: ['Instagram Reels', 'TikTok'],
         cadence: weekly,
         reasonToReturn: tr(
@@ -619,11 +592,8 @@ export function formatRecommendations(s: SessionState): FormatRecommendation[] {
         principles: ['P06', 'P08', 'P01'],
       },
       {
-        name: `${audience} Voice Drops`,
-        description: tr(
-          `Kurze Audiogramme aus DMs, Comments und Sprachnachrichten von echten ${audience}. Nicht inszeniert, ungeschnitten.`,
-          `Short audiograms from DMs, comments and voice notes by real ${audience}. Not staged, uncut.`,
-        ),
+        name: tr(`O-Töne: ${audience}`, `${audience} in their own words`),
+        description: tr(`Kurze Clips aus DMs, Kommentaren und Sprachnachrichten von echten ${audience}. Nichts gestellt, nichts geschnitten.`, `Short clips from DMs, comments and voice notes by real ${audience}. Nothing staged, nothing cut.`),
         platforms: ['TikTok', 'Instagram Stories'],
         cadence: twiceWeekly,
         reasonToReturn: tr(
@@ -633,7 +603,7 @@ export function formatRecommendations(s: SessionState): FormatRecommendation[] {
         principles: ['P05', 'P09', 'P14'],
       },
       {
-        name: 'Single-Frame Reveals',
+        name: tr('Ein Bild, alles gesagt', 'One frame says it all'),
         description: tr(
           `Carousel oder Reel, dessen erstes Frame schon alles sagt. ${productName} in einem Bild — der Rest ist Beweis.`,
           `A carousel or reel whose first frame already says it all. ${productName} in one image; the rest is proof.`,
@@ -646,53 +616,41 @@ export function formatRecommendations(s: SessionState): FormatRecommendation[] {
     ],
     agency: [
       {
-        name: 'Case Study Drops',
-        description: tr(
-          `Pro Projekt ein 6-Slide-Carousel: Problem, Insight, Idee, Execution, Ergebnis, Learnings. ${clientName} liefert die Belege.`,
-          `One 6-slide carousel per project: problem, insight, idea, execution, result, learnings. ${clientName} brings the receipts.`,
-        ),
+        name: tr('Fall des Monats', 'Case of the month'),
+        description: tr('Pro Projekt ein Carousel mit sechs Slides: Problem, Erkenntnis, Idee, Umsetzung, Ergebnis, was wir gelernt haben.', 'One carousel per project with six slides: problem, insight, idea, execution, result, what we learned.'),
         platforms: ['LinkedIn', 'Instagram'],
         cadence: tr('monatlich', 'monthly'),
-        reasonToReturn: tr('Echte Receipts. Wer hier folgt, hat Pitch-Material.', 'Real receipts. Whoever follows here gets pitch material.'),
+        reasonToReturn: tr('Echte Ergebnisse. Wer hier folgt, weiß, was er bekommt.', 'Real results. Whoever follows knows what they get.'),
         principles: ['P23', 'P12', 'P20'],
       },
       {
         name: tr('Methoden-Newsletter', 'Methods Newsletter'),
-        description: tr(
-          `Zweiwöchentlicher Newsletter mit einer angewandten Methode aus echten Projekten. Tools, Templates, Frames.`,
-          `A fortnightly newsletter with one applied method from real projects. Tools, templates, frames.`,
-        ),
+        description: tr('Alle zwei Wochen ein Newsletter mit einer Methode aus echten Projekten. Werkzeuge, Vorlagen, Beispiele.', 'A newsletter every two weeks with one method from real projects. Tools, templates, examples.'),
         platforms: ['Email', 'LinkedIn'],
         cadence: tr('zweiwöchentlich', 'every two weeks'),
-        reasonToReturn: tr('Long-Form-Tiefe für Entscheider. Inbox als Vertrauens-Channel.', 'Long-form depth for decision makers. The inbox as a channel of trust.'),
+        reasonToReturn: tr('Für die, die entscheiden und Zeit zum Lesen haben. Wer euch ins Postfach lässt, vertraut euch.', 'For the people who decide and have time to read. Whoever lets you into their inbox trusts you.'),
         principles: ['P20', 'P12', 'P23'],
       },
       {
-        name: 'Pitch BTS',
-        description: tr(
-          `Reels aus dem Maschinenraum: Brainstorm, Wand voller Post-its, Kunden-Calls (anonymisiert). Die Arbeit IST der Content.`,
-          `Reels from the engine room: brainstorms, a wall full of post-its, client calls (anonymised). The work IS the content.`,
-        ),
+        name: tr('Aus der Werkstatt', 'From the workshop'),
+        description: tr('Reels aus dem Arbeitsalltag: Brainstorm, Wand voller Post-its, Kunden-Calls ohne Namen. Die Arbeit ist der Inhalt.', 'Reels from everyday work: brainstorms, a wall full of post-its, client calls without names. The work is the content.'),
         platforms: ['Instagram Reels', 'TikTok'],
         cadence: weekly,
-        reasonToReturn: tr('Wer den Prozess sieht, kauft schneller die Expertise.', 'Whoever sees the process buys the expertise faster.'),
+        reasonToReturn: tr('Wer sieht, wie ihr arbeitet, bucht schneller.', 'People who see how you work book faster.'),
         principles: ['P06', 'P25', 'P01'],
       },
     ],
     refresh: [
       {
-        name: tr('Repositioning-Manifesto', 'Repositioning Manifesto'),
-        description: tr(
-          `Eine zentrale Manifest-Kommunikation in mehreren Episoden: was bleibt, was geht, warum jetzt. ${clientName} setzt einen klaren Pflock.`,
-          `One central manifesto told in several episodes: what stays, what goes, why now. ${clientName} plants a clear stake.`,
-        ),
+        name: tr('Die Ansage', 'The statement'),
+        description: tr('Eine klare Ansage in mehreren Folgen: was bleibt, was geht, warum jetzt.', 'One clear statement in several episodes: what stays, what goes, why now.'),
         platforms: ['LinkedIn', 'Instagram'],
-        cadence: tr('einmalig + Echo', 'once + echo'),
-        reasonToReturn: tr('Repositioning als Story, nicht als Press-Release.', 'Repositioning as a story, not as a press release.'),
+        cadence: tr('einmal, danach Nachfragen beantworten', 'once, then answer the follow-up questions'),
+        reasonToReturn: tr('Wer die erste Folge gesehen hat, will wissen, was bleibt.', 'Whoever saw the first episode wants to know what stays.'),
         principles: ['P24', 'P21', 'P20'],
       },
       {
-        name: tr('Anti-Recap-Serie', 'Anti-Recap Series'),
+        name: tr('Was nicht mehr geht', 'What no longer works'),
         description: tr(
           `Was wir nicht mehr machen. Was wir falsch gesehen haben. Was wir lernen mussten. Wöchentlich, zwei Minuten, kein Hochglanz.`,
           `What we no longer do. What we got wrong. What we had to learn. Weekly, two minutes, no gloss.`,
@@ -703,11 +661,8 @@ export function formatRecommendations(s: SessionState): FormatRecommendation[] {
         principles: ['P13', 'P21', 'P01'],
       },
       {
-        name: 'Refresh Diary',
-        description: tr(
-          `BTS des Refreshes selbst: Mood-Boards, verworfene Versionen, Kund:innen-Reaktionen. Der Wandel als laufende Geschichte.`,
-          `BTS of the refresh itself: mood boards, discarded versions, customer reactions. The change as an ongoing story.`,
-        ),
+        name: tr('Umbau-Tagebuch', 'Refresh diary'),
+        description: tr('Der Umbau hinter den Kulissen: Moodboards, verworfene Entwürfe, Reaktionen von Kund:innen.', 'The change behind the scenes: mood boards, discarded drafts, customer reactions.'),
         platforms: ['Instagram Stories', 'TikTok'],
         cadence: tr('mehrfach pro Woche', 'several times a week'),
         reasonToReturn: tr('Veränderung ist ein Prozess. Wer dranbleibt, fühlt sich beteiligt.', 'Change is a process. Whoever sticks with it feels involved.'),

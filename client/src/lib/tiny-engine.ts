@@ -11,9 +11,9 @@ import { localized, tr, dateLocale, getLang } from './i18n';
 
 export const TINY_GOALS: Record<TinyGoal, { label: string; sub: string }> = {
   reach: localized({ label: 'Reichweite', sub: 'Aufmerksamkeit, neue Leute erreichen' }, { label: 'Reach', sub: 'Attention, reaching new people' }),
-  community: localized({ label: 'Community', sub: 'Engagement, wiederkommen, mitreden' }, { sub: 'Engagement, coming back, joining in' }),
-  positioning: localized({ label: 'Positionierung', sub: 'Brand Meaning, wofür man steht' }, { label: 'Positioning', sub: 'Brand meaning, what you stand for' }),
-  conversion: localized({ label: 'Conversion', sub: 'Performance, Anfragen, Käufe' }, { sub: 'Performance, enquiries, purchases' }),
+  community: localized({ label: 'Community', sub: 'Wiederkommen, mitreden, kommentieren' }, { sub: 'Coming back, joining in, commenting' }),
+  positioning: localized({ label: 'Positionierung', sub: 'Wofür man steht und bekannt ist' }, { label: 'Positioning', sub: 'What you stand for and are known for' }),
+  conversion: localized({ label: 'Conversion', sub: 'Anfragen, Buchungen, Käufe' }, { sub: 'Enquiries, bookings, purchases' }),
 };
 
 export const TINY_PLATFORMS = [
@@ -42,8 +42,8 @@ export const PROBLEM_TYPES = localized(PROBLEM_TYPES_DE, PROBLEM_TYPES_EN);
 export const CRISP_META: Record<CrispKey, { letter: string; name: string; hint: string }> = {
   c: localized({ letter: 'C', name: 'Context', hint: '2 Sätze: Problem und warum es auf Social zählt.' }, { hint: '2 sentences: the problem and why it matters on social.' }),
   r: localized({ letter: 'R', name: 'Requirements', hint: '3 Bullets: Plattform, Zielgruppe, KPIs.' }, { hint: '3 bullets: platform, audience, KPIs.' }),
-  i: localized({ letter: 'I', name: 'Insight', hint: '1 Empfehlung, answer-first, mit Pxx.' }, { hint: '1 recommendation, answer first, with Pxx.' }),
-  s: localized({ letter: 'S', name: 'Solutions', hint: '3 Maßnahmen mit Owner und Timing.' }, { hint: '3 actions with owner and timing.' }),
+  i: localized({ letter: 'I', name: 'Insight', hint: '1 Empfehlung, die Antwort zuerst, mit Pxx.' }, { hint: '1 recommendation, the answer first, with Pxx.' }),
+  s: localized({ letter: 'S', name: 'Solutions', hint: '3 Maßnahmen: wer, was, bis wann.' }, { hint: '3 actions: who, what, by when.' }),
   p: localized({ letter: 'P', name: 'Proof', hint: 'Optional: 1–2 Cases, die ihr wirklich kennt.' }, { hint: 'Optional: 1–2 cases you really know.' }),
 };
 
@@ -212,21 +212,21 @@ const HOOKS: Record<string, HookTemplate> = {
   P01: ({ topic }) => ({ hook: tr(`Ungeschnitten: ${topic}. Kein Licht, kein Skript, ein Take.`, `Uncut: ${topic}. No lights, no script, one take.`), emotion: tr('Neugier', 'Curiosity'), mechanic: 'Stitch' }),
   P02: () => ({ hook: tr(`Schick das der einen Person, die genau so ist.`, `Send this to the one person who is exactly like this.`), emotion: tr('Wiedererkennung', 'Recognition'), mechanic: tr('DM / Markieren', 'DM / tag') }),
   P03: ({ topic }) => ({ hook: tr(`Frame 1 zeigt das Ende. ${topic} — rückwärts erzählt.`, `Frame 1 shows the ending. ${topic}, told backwards.`), emotion: tr('Neugier', 'Curiosity'), mechanic: 'Rewatch' }),
-  P04: ({ audience }) => ({ hook: tr(`Das verstehen nur ${audience}.`, `Only ${audience} get this.`), emotion: tr('Zugehörigkeit', 'Belonging'), mechanic: tr('Group-Chat-Share', 'Group chat share') }),
+  P04: ({ audience }) => ({ hook: tr(`Das verstehen nur ${audience}.`, `Only ${audience} get this.`), emotion: tr('Zugehörigkeit', 'Belonging'), mechanic: tr('Weiterleiten in den Gruppenchat', 'Forward to the group chat') }),
   P05: ({ audience }) => ({ hook: tr(`Die Frage, die ${audience} uns am häufigsten schicken. Ungefiltert beantwortet.`, `The question ${audience} send us most. Answered unfiltered.`), emotion: tr('Anerkennung', 'Recognition'), mechanic: tr('Kommentar-Antwort', 'Comment reply') }),
   P06: ({ topic }) => ({ hook: tr(`Tag 1 von ${topic}. Noch geht alles schief.`, `Day 1 of ${topic}. Everything is still going wrong.`), emotion: tr('Spannung', 'Suspense'), mechanic: tr('Folgen für Teil 2', 'Follow for part 2') }),
   P07: ({ topic, audience }) => ({ hook: tr(`Ohne Skript: ${audience} über ${topic}.`, `No script: ${audience} on ${topic}.`), emotion: tr('Vertrauen', 'Trust'), mechanic: 'Stitch' }),
   P08: ({ topic }) => ({ hook: tr(`Folge 1: ${topic}. Eine Regel pro Woche, ein Ergebnis pro Folge.`, `Episode 1: ${topic}. One rule a week, one result per episode.`), emotion: tr('Serienlust', 'Binge appetite'), mechanic: tr('Folgen / Save', 'Follow / save') }),
   P09: ({ topic }) => ({ hook: tr(`Ihr entscheidet den nächsten Schritt von ${topic}. A oder B in die Kommentare.`, `You decide the next step for ${topic}. A or B in the comments.`), emotion: tr('Mitbestimmung', 'Having a say'), mechanic: 'Voting' }),
-  P10: ({ topic, platform }) => ({ hook: tr(`Kein Spot, kein Cutdown: ${topic}, gebaut für ${platform}.`, `No ad, no cutdown: ${topic}, built for ${platform}.`), emotion: tr('Überraschung', 'Surprise'), mechanic: 'Share' }),
+  P10: ({ topic, platform }) => ({ hook: tr(`Keine Werbung, kein gekürzter Spot: ${topic}, gemacht für ${platform}.`, `No ad, no cut-down spot: ${topic}, made for ${platform}.`), emotion: tr('Überraschung', 'Surprise'), mechanic: 'Share' }),
   P11: ({ topic }) => ({ hook: tr(`Wir lesen die härtesten Kommentare zu ${topic} vor.`, `We read out the harshest comments about ${topic}.`), emotion: tr('Schadenfreude', 'Schadenfreude'), mechanic: tr('Kommentar / Reply-Video', 'Comment / reply video') }),
   P12: ({ audience }) => ({ hook: tr(`Für ${audience}. Und nur für die.`, `For ${audience}. And only for them.`), emotion: tr('Zugehörigkeit', 'Belonging'), mechanic: 'Save' }),
   P13: ({ topic }) => ({ hook: tr(`Jeden Dienstag, 30 Sekunden: ${topic}.`, `Every Tuesday, 30 seconds: ${topic}.`), emotion: tr('Gewohnheit', 'Habit'), mechanic: tr('Folgen', 'Follow') }),
   P14: ({ topic }) => ({ hook: tr(`Ton an. So klingt ${topic}.`, `Sound on. This is what ${topic} sounds like.`), emotion: tr('Neugier', 'Curiosity'), mechanic: 'Sound-Remix' }),
   P15: ({ topic }) => ({ hook: tr(`Stopp. Das ist nicht, was du bei ${topic} erwartest.`, `Stop. This is not what you expect from ${topic}.`), emotion: tr('Überraschung', 'Surprise'), mechanic: 'Rewatch / Share' }),
-  P16: ({ audience }) => ({ hook: tr(`Ein Zeichen, das nur ${audience} lesen können.`, `A sign only ${audience} can read.`), emotion: tr('Stolz', 'Pride'), mechanic: tr('Group-Chat-Share', 'Group chat share') }),
+  P16: ({ audience }) => ({ hook: tr(`Ein Zeichen, das nur ${audience} lesen können.`, `A sign only ${audience} can read.`), emotion: tr('Stolz', 'Pride'), mechanic: tr('Weiterleiten in den Gruppenchat', 'Forward to the group chat') }),
   P17: ({ topic }) => ({ hook: tr(`Näher kommst du nicht ran: ${topic}.`, `You will not get closer than this: ${topic}.`), emotion: tr('Nähe', 'Closeness'), mechanic: 'Share' }),
-  P18: ({ topic }) => ({ hook: tr(`Takeover: Jemand aus der Zielgruppe zeigt ${topic}. Wir halten nur die Kamera.`, `Takeover: someone from the audience shows ${topic}. We just hold the camera.`), emotion: tr('Neugier', 'Curiosity'), mechanic: 'Creator-Duet' }),
+  P18: ({ topic }) => ({ hook: tr(`Übergabe: Jemand aus der Zielgruppe zeigt ${topic}. Wir halten nur die Kamera.`, `Hand-over: someone from the audience shows ${topic}. We just hold the camera.`), emotion: tr('Neugier', 'Curiosity'), mechanic: 'Creator-Duet' }),
   P19: ({ topic }) => ({ hook: tr(`Nimm die Vorlage und zeig deine Version von ${topic}.`, `Take the template and show your version of ${topic}.`), emotion: tr('Spieltrieb', 'Playfulness'), mechanic: 'Remix / Template' }),
   P20: ({ topic }) => ({ hook: tr(`Teil 1 von 5: ${topic}. Wie es ausgeht, wissen wir selbst noch nicht.`, `Part 1 of 5: ${topic}. We do not know how it ends either.`), emotion: tr('Spannung', 'Suspense'), mechanic: tr('Folgen / Save', 'Follow / save') }),
   P21: ({ topic }) => ({ hook: tr(`Kein Trend-Sound, kein Schnitt. 30 Sekunden ${topic}.`, `No trending sound, no cuts. 30 seconds of ${topic}.`), emotion: tr('Irritation', 'Irritation'), mechanic: tr('Kommentar', 'Comment') }),
@@ -307,14 +307,14 @@ const FORMATS: TinyFormat[] = [
       name: 'Challenge / Remix-Vorlage',
       mechanic: 'Ihr setzt die Vorlage, die Community liefert die Varianten. Die besten werden reposted.',
       cadence: 'Start-Post plus 2 Repost-Runden in 14 Tagen',
-      reasonToReturn: 'Man will sehen, ob die eigene Version gefeatured wird.',
+      reasonToReturn: 'Man will sehen, ob die eigene Version gezeigt wird.',
       principles: ['P19', 'P09', 'P18', 'P02'],
     },
     {
       name: 'Challenge / remix template',
       mechanic: 'You set the template, the community delivers the variants. The best ones get reposted.',
       cadence: 'Launch post plus 2 repost rounds within 14 days',
-      reasonToReturn: 'People want to see if their version gets featured.',
+      reasonToReturn: 'People want to see if their version gets shown.',
     },
   ),
   localized(
@@ -352,17 +352,17 @@ const FORMATS: TinyFormat[] = [
   localized(
     {
       key: 'receipts',
-      name: 'Receipts-Format',
+      name: 'Beleg-Format',
       mechanic: 'Eine Behauptung, dann der Beleg: Screenshot, Zahl, Rohmaterial.',
       cadence: '1 Beleg pro Woche',
-      reasonToReturn: 'Man sammelt die Belege — Saves statt Likes.',
+      reasonToReturn: 'Man sammelt die Belege. Saves statt Likes.',
       principles: ['P23', 'P24', 'P16'],
     },
     {
-      name: 'Receipts format',
+      name: 'Proof format',
       mechanic: 'A claim, then the proof: screenshot, number, raw material.',
-      cadence: '1 receipt a week',
-      reasonToReturn: 'People collect the receipts: saves instead of likes.',
+      cadence: '1 piece of proof a week',
+      reasonToReturn: 'People collect the proof: saves instead of likes.',
     },
   ),
   localized(
@@ -467,18 +467,9 @@ export function crispDrafts(t: TinyState, projectName = ''): Record<CrispKey, st
       .filter(Boolean)
       .join(' '),
     s: [
-      tr(
-        `1. Hook-Test: „${hooks[0]?.hook ?? 'Hook 1'}“ in 3 Varianten als Rohschnitt — Owner: offen — bis ${addDays(2)}`,
-        `1. Hook test: “${hooks[0]?.hook ?? 'Hook 1'}” in 3 variants as a rough cut. Owner: open. By ${addDays(2)}`,
-      ),
-      tr(
-        `2. Pilot: erste Folge „${f1?.name ?? 'Format'}“ drehen und posten — Owner: offen — bis ${addDays(7)}`,
-        `2. Pilot: shoot and post the first episode of “${f1?.name ?? 'Format'}”. Owner: open. By ${addDays(7)}`,
-      ),
-      tr(
-        `3. Post-Post auswerten: Kommentare und DMs sortieren, Folge 2 daraus bauen — Owner: offen — bis ${addDays(14)}`,
-        `3. Review the post-post: sort comments and DMs, build episode 2 from them. Owner: open. By ${addDays(14)}`,
-      ),
+      tr(`1. Hook-Test: „${hooks[0]?.hook ?? 'Hook 1'}“ in 3 Varianten als Rohschnitt. Wer: offen. Bis ${addDays(2)}`, `1. Hook test: “${hooks[0]?.hook ?? 'Hook 1'}” in 3 variants as a rough cut. Who: open. By ${addDays(2)}`),
+      tr(`2. Pilot: erste Folge „${f1?.name ?? 'Format'}“ drehen und posten. Wer: offen. Bis ${addDays(7)}`, `2. Pilot: shoot and post the first episode of “${f1?.name ?? 'Format'}”. Who: open. By ${addDays(7)}`),
+      tr(`3. Reaktionen auswerten: Kommentare und DMs sortieren, Folge 2 daraus bauen. Wer: offen. Bis ${addDays(14)}`, `3. Go through the reactions: sort comments and DMs, build episode 2 from them. Who: open. By ${addDays(14)}`),
     ].join('\n'),
     p: '',
   };
@@ -514,7 +505,7 @@ export function tinyChecks(t: TinyState): LeoCommentItem[] {
   const aud = t.audience.trim();
 
   if (aud && (hasWord(aud, BROAD_AUDIENCE) || aud.split(/\s+/).length < 3)) {
-    out.push({ tone: 'flag', principleId: 'P12', text: tr('Das ist eine Persona, keine Person. Wen genau siehst du vor dir — Alter, Alltag, eine Gewohnheit?', 'That is a persona, not a person. Who exactly do you see? Age, daily life, one habit?') });
+    out.push({ tone: 'flag', principleId: 'P12', text: tr('Das ist eine Zielgruppe, keine Person. Wen genau siehst du vor dir? Alter, Alltag, eine Gewohnheit.', 'That is a target group, not a person. Who exactly do you see? Age, daily life, one habit.') });
   }
   if (t.problemIssue.trim() && !t.problemBecause.trim()) {
     out.push({ tone: 'flag', text: tr('Ohne BECAUSE ist das ein Symptom. Warum passiert das?', 'Without a BECAUSE this is a symptom. Why does it happen?') });
@@ -524,13 +515,13 @@ export function tinyChecks(t: TinyState): LeoCommentItem[] {
     out.push({ tone: 'flag', text: tr('Dein BECAUSE beschreibt das Problem noch mal, statt es zu erklären. Frag eine Ebene tiefer.', 'Your BECAUSE describes the problem again instead of explaining it. Ask one level deeper.') });
   }
   if (!t.constraint.trim() && (t.goal || aud)) {
-    out.push({ tone: 'idea', text: tr('Keine Grenze angegeben. Ohne Grenze wird alles möglich — und nichts fertig. Zeit, Budget, No-Go?', 'No constraint given. Without one, everything is possible and nothing gets finished. Time, budget, no-go?') });
+    out.push({ tone: 'idea', text: tr('Keine Grenze angegeben. Ohne Grenze ist alles möglich und nichts wird fertig. Zeit, Budget, No-Go?', 'No constraint given. Without one, everything is possible and nothing gets finished. Time, budget, no-go?') });
   }
   if (t.platforms.length > 2) {
     out.push({ tone: 'idea', principleId: 'P10', text: tr(`${t.platforms.length} Plattformen sind ${t.platforms.length} Formate. Starte auf einer, die anderen kommen später.`, `${t.platforms.length} platforms are ${t.platforms.length} formats. Start on one, the others come later.`) });
   }
   if (t.goal === 'conversion' && t.platforms.includes('TikTok') && !t.principles.includes('P23')) {
-    out.push({ tone: 'idea', principleId: 'P23', text: tr('Conversion auf TikTok läuft über Beweise, nicht über Claims. P23 mitnehmen.', 'Conversion on TikTok runs on proof, not claims. Take P23 along.') });
+    out.push({ tone: 'idea', principleId: 'P23', text: tr('Wer auf TikTok verkaufen will, braucht Beweise, keine Versprechen. P23 mitnehmen.', 'If you want to sell on TikTok, you need proof, not promises. Take P23 along.') });
   }
   const issue = t.problemIssue.trim().toLowerCase();
   if (issue && (/^(warum|wieso|why)\b/.test(issue) || /schon wieder|immer noch|schuld|again|still not|fault/.test(issue))) {

@@ -20,10 +20,7 @@ export default function About() {
 
         <div className="font-serif text-xl md:text-2xl leading-relaxed space-y-6 max-w-prose">
           <p>
-            {tr(
-              'Ich bin Marcel — Creative Athlete in Storytelling. Vor jedem guten Foto, jeder guten Kampagne, jedem guten Format steht eine harte Frage:',
-              'I am Marcel, Creative Athlete in storytelling. Every good photo, every good campaign, every good format starts with one hard question:',
-            )}{' '}
+            {tr('Ich bin Marcel, Fotograf und Creative Director aus Wuppertal. Vor jedem guten Foto, jeder Kampagne, jedem Format steht dieselbe Frage:', 'I am Marcel, photographer and creative director from Wuppertal. Every good photo, every campaign, every format starts with the same question:')}{' '}
             <em>{tr('Was willst du wirklich sagen?', 'What do you really want to say?')}</em>
           </p>
         </div>
@@ -46,10 +43,7 @@ export default function About() {
                 <span className="font-mono text-tag text-primary">P05</span>
               </div>
               <p className="font-serif text-lg leading-snug">
-                {tr(
-                  'Ich höre zuerst in deine Community, deine Kultur, deine unhinged Comments. Kein Ego, keine Annahmen.',
-                  'First I listen to your community, your culture, your unhinged comments. No ego, no assumptions.',
-                )}
+                {tr('Erst zuhören. Was deine Leute in die Kommentare schreiben, was sie in den DMs fragen, worüber sie sich aufregen. Bevor ich eine Idee habe.', 'Listen first. What your people write in the comments, what they ask in the DMs, what annoys them. Before I have an idea.')}
               </p>
               <p className="font-mono text-tag text-muted-foreground border-t border-border pt-3">
                 P05 — LISTEN FIRST
@@ -62,13 +56,10 @@ export default function About() {
                 </span>
               </div>
               <p className="font-serif text-lg leading-snug">
-                {tr(
-                  'Dann hebe ich das Beste raus. Plattform-nativ. Emotional explosiv. Nichts wird produziert, was nicht verdient gepostet zu werden.',
-                  'Then I lift out the best of it. Platform native. Emotionally explosive. Nothing gets produced that does not deserve to be posted.',
-                )}
+                {tr('Dann das Beste rausholen. Für die Plattform gemacht, nicht von einer Kampagne runtergeschnitten. Was es nicht wert ist, gepostet zu werden, drehen wir nicht.', 'Then bring out the best. Made for the platform, not cut down from a campaign. If it is not worth posting, we do not shoot it.')}
               </p>
               <p className="font-mono text-tag text-muted-foreground border-t border-border pt-3">
-                {tr('PLATTFORM-NATIV', 'PLATFORM NATIVE')}
+                {tr('FÜR DIE PLATTFORM', 'MADE FOR THE PLATFORM')}
               </p>
             </div>
             <div className="bg-card p-6 space-y-4">
@@ -76,28 +67,22 @@ export default function About() {
                 <span className="font-mono text-tag text-foreground">OWN</span>
               </div>
               <p className="font-serif text-lg leading-snug">
-                {tr(
-                  'Wir ownen das Ergebnis. Dein Format. Deine Story. Dein Moment. Volle Accountability.',
-                  'We own the result. Your format. Your story. Your moment. Full accountability.',
-                )}
+                {tr('Dann stehen wir dafür ein. Für das Format, für die Geschichte, für das Ergebnis. Auch wenn es mal nicht läuft.', 'Then we stand by it. The format, the story, the result. Even when it does not work out.')}
               </p>
               <p className="font-mono text-tag text-muted-foreground border-t border-border pt-3">
-                ACCOUNTABILITY
+                {tr('VERANTWORTUNG', 'ACCOUNTABILITY')}
               </p>
             </div>
           </div>
 
           <p className="font-serif italic text-xl md:text-2xl leading-relaxed text-foreground/90 max-w-2xl">
-            {tr('Dein Social-Sparringspartner, der deine Storys stark macht.', 'Your social sparring partner who makes your stories strong.')}
+            {tr('Ich bin dein Sparringspartner für Social. Ich stelle die unbequemen Fragen, damit deine Geschichte trägt.', 'I am your sparring partner for social. I ask the uncomfortable questions so your story holds up.')}
           </p>
         </section>
 
         <div className="font-serif text-xl md:text-2xl leading-relaxed space-y-6 max-w-prose border-t border-border pt-12">
           <p>
-            {tr(
-              'Dieses Lab ist der Werkzeugkasten, mit dem ich seit Jahren arbeite — sieben Frameworks aus der Welt der besten Texter und Strategen, gefiltert durch das, was auf Social heute wirklich funktioniert.',
-              'This lab is the toolbox I have worked with for years: seven frameworks from the best copywriters and strategists, filtered through what actually works on social today.',
-            )}
+            {tr('Dieses Lab ist mein Werkzeugkasten: acht Module mit Fragen, wie gute Texter und Strateginnen sie stellen, sortiert nach dem, was auf Social heute funktioniert.', 'This lab is my toolbox: eight modules with the questions good copywriters and strategists ask, sorted by what works on social today.')}
           </p>
           <p>
             {tr(
@@ -106,10 +91,7 @@ export default function About() {
             )}
           </p>
           <p>
-            {tr(
-              'Es dauert 30 bis 60 Minuten. Antworte schnell. Du kannst jederzeit zurückkommen. Am Ende exportierst du deinen Report — der Rest passiert zwischen uns.',
-              'It takes 30 to 60 minutes. Answer fast. You can come back any time. At the end you export your report. The rest happens between us.',
-            )}
+            {tr('Es dauert 30 bis 60 Minuten. Antworte schnell. Du kannst jederzeit zurückkommen. Am Ende exportierst du deinen Report. Der Rest passiert zwischen uns.', 'It takes 30 to 60 minutes. Answer fast. You can come back any time. At the end you export your report. The rest happens between us.')}
           </p>
         </div>
 

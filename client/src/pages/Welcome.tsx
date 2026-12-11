@@ -51,10 +51,7 @@ export default function Welcome() {
           </div>
 
           <p className="font-sans text-lg leading-relaxed max-w-2xl text-foreground/90">
-            {tr(
-              'Sieben Frameworks. Achtundzwanzig Prinzipien. Ein Strategie-Report. Beantworte die Fragen so, wie du sie deinem besten Freund beantworten würdest — schnell, ehrlich, ohne Marketing-Sprech. Am Ende stehen Hooks, Formate und eine Persona, mit denen wir wirklich arbeiten können.',
-              'Seven frameworks. Twenty-eight principles. One strategy report. Answer the questions the way you would answer your best friend: fast, honest, no marketing speak. At the end you get hooks, formats and a persona we can actually work with.',
-            )}
+            {tr('Acht Module. 28 Prinzipien. Ein Strategie-Report. Beantworte die Fragen so, wie du sie deinem besten Freund beantworten würdest: schnell, ehrlich, ohne Marketing-Sprech. Am Ende stehen Hooks, Formate und eine Persona, mit denen wir wirklich arbeiten können.', 'Eight modules. 28 principles. One strategy report. Answer the questions the way you would answer your best friend: fast, honest, no marketing speak. At the end you get hooks, formats and a persona we can actually work with.')}
           </p>
 
           <div className="pt-2">

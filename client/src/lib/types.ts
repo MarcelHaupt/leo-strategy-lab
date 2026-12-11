@@ -174,7 +174,7 @@ const TRACKS_DE: Record<TrackId, {
     code: '02 / PL',
     name: 'Product Launch',
     subtitle: 'App, Tool, physisches Produkt, SaaS',
-    description: 'Etwas Neues kommt auf den Markt. Hartes Was, klare Zielgruppe, klarer Use-Case.',
+    description: 'Etwas Neues kommt auf den Markt. Ein klares Was, eine klare Zielgruppe, ein klarer Einsatzzweck.',
     questionCount: 49,
   },
   agency: {
@@ -182,15 +182,15 @@ const TRACKS_DE: Record<TrackId, {
     code: '03 / AS',
     name: 'Agency / Studio',
     subtitle: 'Dienstleister, Kreativbüro, Beratung',
-    description: 'Du verkaufst Expertise, nicht Stückgut. Case Studies, Pitch-Logik, Nischen-Autorität.',
+    description: 'Du verkaufst Können, keine Ware. Was zählt: Fallbeispiele, gute Pitches und eine Nische, in der man dich kennt.',
     questionCount: 42,
   },
   refresh: {
     id: 'refresh',
     code: '04 / BR',
     name: 'Brand Refresh',
-    subtitle: 'Etablierte Marke, Repositioning, Audit',
-    description: 'Existiert schon, will sich neu sortieren. Hat Daten, hat Geschichte, hat Altlasten.',
+    subtitle: 'Etablierte Marke, Neuausrichtung, Bestandsaufnahme',
+    description: 'Gibt es schon, will sich neu sortieren. Hat Zahlen, hat Geschichte, hat Altlasten.',
     questionCount: 52,
   },
 };
@@ -202,15 +202,15 @@ const TRACKS_EN: Record<TrackId, { subtitle: string; description: string }> = {
   },
   product: {
     subtitle: 'App, tool, physical product, SaaS',
-    description: 'Something new comes to market. A hard what, a clear audience, a clear use case.',
+    description: 'Something new comes to market. A clear what, a clear audience, a clear use.',
   },
   agency: {
     subtitle: 'Service provider, creative studio, consultancy',
-    description: 'You sell expertise, not units. Case studies, pitch logic, niche authority.',
+    description: 'You sell skill, not goods. What counts: case studies, good pitches and a niche where people know you.',
   },
   refresh: {
-    subtitle: 'Established brand, repositioning, audit',
-    description: 'Already exists and wants to reorder itself. Has data, has history, has baggage.',
+    subtitle: 'Established brand, new direction, stocktake',
+    description: 'Already exists and wants to sort itself out. Has numbers, has history, has baggage.',
   },
 };
 
