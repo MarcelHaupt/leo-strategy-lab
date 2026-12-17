@@ -12,6 +12,7 @@ import {
 import { ScoreRing } from '@/components/ScoreRing';
 import { LeoComment } from '@/components/LeoComment';
 import { ExportPanel } from '@/components/ExportPanel';
+import { ReportPrint } from '@/components/ReportPrint';
 import { MODULE_ORDER, MODULE_META, TRACKS } from '@/lib/types';
 import { QUESTIONS, optionLabel, styleLabel } from '@/lib/questions';
 import { tr } from '@/lib/i18n';
@@ -52,6 +53,8 @@ export default function Report() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-12">
+      <ReportPrint s={state} />
+      <div className="print:hidden">
       {/* Hero */}
       <div className="border-b border-border pb-10 mb-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
         <div className="lg:col-span-8">
@@ -394,6 +397,7 @@ export default function Report() {
           <BriefingCta onGo={() => navigate('/briefing')} />
         </div>
       )}
+      </div>
     </div>
   );
 }
