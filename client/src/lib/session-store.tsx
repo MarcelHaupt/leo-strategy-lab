@@ -1,5 +1,5 @@
 import { createContext, useContext, useReducer, useMemo, type ReactNode } from 'react';
-import type { SessionState, ModuleId, ModuleState, CaseStudyEntry, TrackId, TinyState } from './types';
+import type { SessionState, ModuleId, ModuleState, CaseStudyEntry, TrackId, TinyState, BriefingAnswers } from './types';
 import { MODULE_ORDER } from './types';
 
 const emptyModule = (id: ModuleId): ModuleState => ({
@@ -29,6 +29,18 @@ export const emptyTiny = (): TinyState => ({
   next72: '',
 });
 
+export const emptyBriefing = (): BriefingAnswers => ({
+  proof: '',
+  deliverables: '',
+  must: '',
+  nogo: '',
+  budget: '',
+  deadline: '',
+  success: '',
+  approver: '',
+  approverNeeds: '',
+});
+
 const initialSession = (): SessionState => ({
   clientName: '',
   projectName: '',
@@ -39,6 +51,7 @@ const initialSession = (): SessionState => ({
   ) as Record<ModuleId, ModuleState>,
   currentModule: null,
   tiny: emptyTiny(),
+  briefing: emptyBriefing(),
 });
 
 type Action =
@@ -53,7 +66,8 @@ type Action =
   | { type: 'setCurrentModule'; moduleId: ModuleId | null }
   | { type: 'setMeta'; clientName?: string; projectName?: string }
   | { type: 'setTiny'; patch: Partial<TinyState> }
-  | { type: 'resetTiny' };
+  | { type: 'resetTiny' }
+  | { type: 'setBriefing'; patch: Partial<BriefingAnswers> };
 
 function reducer(state: SessionState, action: Action): SessionState {
   switch (action.type) {
@@ -136,6 +150,8 @@ function reducer(state: SessionState, action: Action): SessionState {
       return { ...state, tiny: { ...state.tiny, ...action.patch } };
     case 'resetTiny':
       return { ...state, tiny: emptyTiny() };
+    case 'setBriefing':
+      return { ...state, briefing: { ...(state.briefing ?? emptyBriefing()), ...action.patch } };
     default:
       return state;
   }

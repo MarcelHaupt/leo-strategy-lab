@@ -270,3 +270,21 @@
     border-radius: inherit;
   }
 }
+
+/* Druck: Kreativ-Briefing (und Report) ohne Kopf- und Fußzeile */
+@media print {
+  header,
+  footer {
+    display: none !important;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  /* auch im Dark Mode schwarz auf weiß drucken */
+  .print-plain,
+  .print-plain * {
+    color: #000 !important;
+    background: transparent !important;
+  }
+}

@@ -247,6 +247,19 @@ export type TinyState = {
   next72: string;
 };
 
+/** Optionaler Schritt nach der Strategie: was das Kreativ-Briefing zusätzlich braucht */
+export type BriefingAnswers = {
+  proof: string;
+  deliverables: string;
+  must: string;
+  nogo: string;
+  budget: string;
+  deadline: string;
+  success: string;
+  approver: string;
+  approverNeeds: string;
+};
+
 export type SessionState = {
   clientName: string;
   projectName: string;
@@ -255,6 +268,7 @@ export type SessionState = {
   modules: Record<ModuleId, ModuleState>;
   currentModule: ModuleId | null;
   tiny: TinyState;
+  briefing: BriefingAnswers;
 };
 
 export type Principle = {

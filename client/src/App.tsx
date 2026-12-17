@@ -17,6 +17,7 @@ import Report from '@/pages/Report';
 import About from '@/pages/About';
 import Tiny from '@/pages/Tiny';
 import Trends from '@/pages/Trends';
+import Briefing from '@/pages/Briefing';
 
 function AppRouter() {
   const [location] = useLocation();
@@ -31,6 +32,7 @@ function AppRouter() {
           <Route path="/modules" component={Modules} />
           <Route path="/module/:id" component={Module} />
           <Route path="/report" component={Report} />
+          <Route path="/briefing" component={Briefing} />
           <Route path="/about" component={About} />
           <Route path="/tiny" component={Tiny} />
           <Route path="/trends" component={Trends} />

@@ -78,6 +78,9 @@ export default function Report() {
         </div>
       </div>
 
+      {/* Optionaler nächster Schritt */}
+      <BriefingCta onGo={() => navigate('/briefing')} compact />
+
       {/* Tabs */}
       <div className="border-b border-border mb-10 -mx-4 sm:mx-0 overflow-x-auto">
         <div className="flex gap-px min-w-max sm:min-w-0">
@@ -386,8 +389,9 @@ export default function Report() {
       )}
 
       {tab === 'export' && (
-        <div className="max-w-2xl">
+        <div className="max-w-2xl space-y-6">
           <ExportPanel />
+          <BriefingCta onGo={() => navigate('/briefing')} />
         </div>
       )}
     </div>
@@ -399,6 +403,36 @@ function Block({ label, value }: { label: string; value: string }) {
     <div>
       <div className="text-tag text-muted-foreground">{label}</div>
       <p className="font-serif text-xl leading-snug mt-2">{value}</p>
+    </div>
+  );
+}
+
+function BriefingCta({ onGo, compact = false }: { onGo: () => void; compact?: boolean }) {
+  if (compact) {
+    return (
+      <div className="border border-border bg-card px-5 py-4 mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3" data-testid="cta-briefing-compact">
+        <p className="text-sm leading-relaxed">
+          <span className="text-tag text-muted-foreground mr-2">{tr('OPTIONAL', 'OPTIONAL')}</span>
+          {tr('Aus der Strategie ein Kreativ-Briefing machen: eine Seite für Fotografin, Texter oder Agentur.', 'Turn the strategy into a creative brief: one page for a photographer, a copywriter or an agency.')}
+        </p>
+        <button type="button" onClick={onGo} className="font-mono text-tag text-primary whitespace-nowrap hover:underline" data-testid="link-briefing">
+          {tr('Weiter zum Kreativ-Briefing →', 'Continue to the creative brief →')}
+        </button>
+      </div>
+    );
+  }
+  return (
+    <div className="border border-border bg-card p-6 space-y-4" data-testid="cta-briefing">
+      <div>
+        <div className="text-tag text-muted-foreground">{tr('OPTIONAL', 'OPTIONAL')}</div>
+        <h3 className="font-serif text-2xl mt-2 leading-tight">{tr('Weiter zum Kreativ-Briefing', 'Continue to the creative brief')}</h3>
+        <p className="text-sm text-muted-foreground mt-2 leading-relaxed">
+          {tr('Wenn die Strategie an Fotografin, Texter oder Agentur geht: sechs Fragen, dann eine Seite zum Weitergeben. Der Rest kommt aus der Strategie.', 'When the strategy goes to a photographer, a copywriter or an agency: six questions, then one page to pass on. The rest comes from the strategy.')}
+        </p>
+      </div>
+      <button type="button" onClick={onGo} className="font-mono text-tag text-primary hover:underline" data-testid="button-briefing-start">
+        {tr('Briefing erstellen →', 'Create the brief →')}
+      </button>
     </div>
   );
 }
