@@ -1,5 +1,5 @@
 // LEO Trend-Radar — kuratierte Trend-Signale mit Quelle und Ablaufdatum.
-// Recherche-Stand: Dezember 2026 (Monats-Update 01.12.2026: The Trend File 2027 mit BoF–McKinsey State of Fashion 2027, SEEN Studios Peak Man, Dieline Trend Report 2027). Jedes Signal stützt sich auf eine veröffentlichte Quelle.
+// Recherche-Stand: 17.12.2026 (Monats-Update 01.12.2026: BoF–McKinsey State of Fashion 2027, SEEN Studios Peak Man, Dieline Trend Report 2027. Nachtrag 17.12.2026 aus den Dezember-Zugängen in The Trend File 2027: TikTok Next 2027, Pinterest Predicts 2027, Tinder Year in Swipe 2026, Kantar Marketing Trends 2027, Dentsu Creative Trends 2027, Horizon Futures Top Trends 2027, IMG Digital Trends 2027, Deloitte Future of Sport 2027, Fandom Trends 2027, AMV BBDO Unscripted). Jedes Signal stützt sich auf eine veröffentlichte Quelle.
 // Pflege: monatlich per geplanter Aufgabe (1. des Monats) – abgelaufene Signale raus, neue Signale rein, Quellen prüfen.
 // Abgelaufene Signale (expires < heute) werden automatisch ignoriert.
 // Jedes Signal trägt ein Feld `en` (Titel, Insight, Move, Skip, zusätzliche englische Stichworte) für den Sprach-Switch.
@@ -682,19 +682,23 @@ export const TREND_SIGNALS: TrendSignal[] = [
     domain: 'marketing',
     title: 'Creator-Budgets steigen, Markenbezug fehlt',
     insight:
-      'WARC Marketer’s Toolkit 2026: 61 % erhöhen ihr Creator-Budget. Laut Kantar verknüpfen nur 27 % der Creator-Inhalte die Marke wirksam, laut CreativeX verpuffen 45 % des Creator-Spends auf Meta durch schwache Umsetzung.',
+      'WARC Marketer’s Toolkit 2026: 61 % erhöhen ihr Creator-Budget. Laut Kantar verknüpfen nur 27 % der Creator-Inhalte die Marke wirksam, laut CreativeX verpuffen 45 % des Creator-Spends auf Meta durch schwache Umsetzung. Kantar Marketing Trends 2027: Unterm Strich 66 % der Marketer wollen 2027 mehr in Creator-Content stecken, aber nur 6 % davon wirken zugleich auf der Plattform und für die Marke.',
     move: 'In jedes Creator-Briefing ein Erkennungszeichen der Marke (Farbe, Sound, Satz, Gegenstand), das in den ersten Sekunden zu sehen ist.',
     skip: 'Wenn der Creator nicht zur Szene gehört. Dann hilft auch kein Logo.',
     principles: ['P18', 'P16', 'P03'],
     platforms: SHORT,
     goals: ['reach', 'conversion'],
     keywords: ['creator', 'influencer', 'kooperation', 'kollab', 'partner', 'ambassador', 'botschafter'],
-    sources: [{ label: 'WARC Marketer’s Toolkit 2026 (Advanced Television)', url: 'https://www.advanced-television.com/2025/11/11/report-61-marketers-plan-to-increase-creator-marketing-in-2026/', date: '2025-11-11' }],
-    expires: '2027-03-31',
+    sources: [
+      { label: 'WARC Marketer’s Toolkit 2026 (Advanced Television)', url: 'https://www.advanced-television.com/2025/11/11/report-61-marketers-plan-to-increase-creator-marketing-in-2026/', date: '2025-11-11' },
+      viaTF('Kantar Marketing Trends 2027', '12XmebEvhM5jJZTv7HR2QMcIvQP9Y-nJC', '2026'),
+    ],
+    expires: '2027-12-31',
+    strength: 2,
     en: {
       title: 'Creator budgets rise, brand link is missing',
       insight:
-        'WARC Marketer\'s Toolkit 2026: 61% are increasing their creator budget. According to Kantar, only 27% of creator content links the brand effectively, according to CreativeX 45% of creator spend on Meta fizzles out through weak execution.',
+        'WARC Marketer\'s Toolkit 2026: 61% are increasing their creator budget. According to Kantar, only 27% of creator content links the brand effectively, according to CreativeX 45% of creator spend on Meta fizzles out through weak execution. Kantar Marketing Trends 2027: on balance, 66% of marketers plan to put more into creator content in 2027, but only 6% of it works both on the platform and for the brand.',
       move: 'Put one unmistakable brand cue (colour, sound, sentence, object) into every creator briefing, visible in the first seconds.',
       skip: 'When the creator does not belong to the scene. Then no logo will help.',
       keywords: ['partnership', 'collab'],
@@ -3343,6 +3347,514 @@ export const TREND_SIGNALS: TrendSignal[] = [
       keywords: ['price', 'entry offer', 'jewellery', 'second-hand', 'little luxuries', 'affordable'],
     },
   },
+  // ───────────── Nachtrag 17.12.2026 (The Trend File 2027, Dezember-Zugänge) ─────────────
+  {
+    id: 'k-serial',
+    domain: 'kommunikation',
+    title: 'Fortsetzung folgt: Serie statt Einzelpost',
+    insight:
+      'TikTok Next 2027: Menschen sammeln Kontext, nicht nur Clips. Vorgeschichte, wiederkehrende Figuren und Insider-Bezüge machen aus einem Post eine Beziehung. Die Serie „Screen Time“ von Issa Raes Hoorae Digital lief 57 Folgen im Hochformat, jede mit einem Cliffhanger, über 430 Mio. Views. Fandom Trends 2027: Spiele mit regelmäßigen Drops und neuen Kapiteln bleiben dauerhaft oben. Dentsu Creative Trends 2027 rät, Komplexität in der eigenen Geschichte nicht zu scheuen.',
+    move: 'Ein Format mit festem Namen, fester Nummer, festem Termin. Teil 1 endet mit einer offenen Frage, Teil 2 beantwortet sie. Dazu ein angepinnter „Hier einsteigen“-Post, der die Vorgeschichte in 30 Sekunden erklärt.',
+    skip: 'Wenn niemand die Serie über Monate durchziehen kann. Eine abgebrochene Serie wirkt schlechter als keine.',
+    principles: ['P20', 'P08', 'P16'],
+    platforms: ['TikTok', 'Instagram Reels', 'YouTube Shorts', 'YouTube'],
+    goals: ['community', 'reach'],
+    keywords: ['serie', 'fortsetzung', 'staffel', 'episode', 'teil 2', 'nächste folge', 'wiederkehrend', 'regelmäßig', 'cliffhanger', 'lore', 'geschichte erzählen'],
+    sources: [
+      viaTF('TikTok Next 2027 Trend Report', '1RsMvrYWiU6bgM836wLol8x-wvVWk1YsE', '2026'),
+      viaTF('Fandom 2027 Trends Report', '1BuUFelhJSLQB-M5iSQmDViLpXWsw2N8Q', '2026'),
+      viaTF('Dentsu Creative Trends 2027: Uncharted Futures', '1j2upIYD9WO8FYxOYZD84HEbP8S_zWhsR', '2026'),
+    ],
+    expires: '2027-12-31',
+    strength: 3,
+    en: {
+      title: 'To be continued: a series, not a single post',
+      insight:
+        'TikTok Next 2027: people collect context, not just clips. Backstory, recurring characters and inside references turn a post into a relationship. “Screen Time”, the series by Issa Rae’s Hoorae Digital, ran 57 vertical episodes, each ending on a cliffhanger, with more than 430 million views. Fandom Trends 2027: games with regular drops and new chapters stay at the top all year. Dentsu Creative Trends 2027 advises brands not to shy away from complexity in their own story.',
+      move: 'One format with a fixed name, a number and a fixed slot. Part 1 ends on an open question, part 2 answers it. Add a pinned “start here” post that explains the backstory in 30 seconds.',
+      skip: 'When nobody can keep the series going for months. A series that stops looks worse than none.',
+      keywords: ['series', 'sequel', 'season', 'part 2', 'recurring', 'storyline'],
+    },
+  },
+  {
+    id: 'k-doubt',
+    domain: 'kommunikation',
+    title: 'Zweifel ist Standard: zeigen, wie es gemacht ist',
+    insight:
+      'IMG Digital Trends 2027: Nicht nur Fakes sehen echt aus, inzwischen wirkt Echtes verdächtig. Ein wackliges Handyvideo von Fans ist oft glaubwürdiger als der polierte Schnitt. 49 % der US-Konsument:innen sagen, generative KI habe die Qualität von Inhalten verschlechtert (Incogni, zitiert von IMG). Dentsu Creative Trends 2027 (7.500 Befragte, 13 Märkte): 63 % zieht Handgemachtes stärker an als je zuvor, 69 % sehen gern, wie etwas entsteht, 48 % stört offensichtlicher KI-Content.',
+    move: 'Das Making-of so ernst nehmen wie das Ergebnis: Rohmaterial, Kontaktbogen, Zwischenstände, Hände bei der Arbeit. Offen sagen, wo KI im Spiel war und wo nicht.',
+    skip: 'Wenn das Making-of gestellt ist. Und: 42 % ist egal, wie Inhalte entstehen, solange sie gut aussehen, in China 74 % (Dentsu).',
+    principles: ['P25', 'P06', 'P35'],
+    platforms: ['Instagram', 'TikTok', 'YouTube', 'LinkedIn'],
+    goals: ['positioning', 'community'],
+    keywords: ['making-of', 'hinter den kulissen', 'handgemacht', 'echtheit', 'authentisch', 'glaubwürdig', 'ki-bild', 'ki-content', 'ki-generiert', 'transparenz', 'rohmaterial', 'entstehung'],
+    sources: [
+      viaTF('IMG Digital Trends Report 2027', '1gHL6-OOvFeqngxfajCUKbiM6LyoiGKO1', '2026'),
+      viaTF('Dentsu Creative Trends 2027: Uncharted Futures', '1j2upIYD9WO8FYxOYZD84HEbP8S_zWhsR', '2026'),
+    ],
+    expires: '2027-12-31',
+    strength: 2,
+    en: {
+      title: 'Doubt is the default: show how it was made',
+      insight:
+        'IMG Digital Trends 2027: it is no longer just that fakes look real, real things now look suspicious. Shaky phone footage from fans is often more credible than the polished edit. 49% of US consumers say generative AI has made content quality worse (Incogni, quoted by IMG). Dentsu Creative Trends 2027 (7,500 respondents, 13 markets): 63% are more drawn to handmade things than ever, 69% like seeing how things are made, 48% are bothered by obviously AI-generated content.',
+      move: 'Treat the making-of as seriously as the result: raw footage, contact sheets, work in progress, hands at work. Say openly where AI was involved and where it was not.',
+      skip: 'When the making-of is staged. Also: 42% do not care how content is made as long as it looks good, 74% in China (Dentsu).',
+      keywords: ['making of', 'behind the scenes', 'handmade', 'authentic', 'credible', 'ai content', 'ai-generated', 'transparency', 'raw footage'],
+    },
+  },
+  {
+    id: 'k-group-chat',
+    domain: 'kommunikation',
+    title: 'Erst der Gruppenchat, dann die Entscheidung',
+    insight:
+      'Horizon Futures Top Trends 2027 (2.001 Befragte, USA): 76 % sagen, Menschen, die sie kennen, beeinflussen am stärksten, wie sie neue Marken und Inhalte finden. Die wichtigen Gespräche wandern in Gruppenchats und geschlossene Kanäle, die keine Statistik sieht. Tinder Year in Swipe 2026 (4.000 Singles in USA, UK, Kanada, Australien): 76 % zeigen Screenshots oder Sprachnachrichten eines Matches zuerst den Freund:innen, 48 % hatten beim ersten Date jemanden dabei.',
+    move: 'Inhalte so bauen, dass man sie weiterleiten will: ein Bild, das ohne Kontext funktioniert, eine Frage, über die die Gruppe abstimmt. Im Brief fragen: Was schickt jemand davon seiner besten Freundin?',
+    skip: 'Wenn Erfolg nur an öffentlichen Likes gemessen wird. Weitergeleitet wird unsichtbar.',
+    principles: ['P33', 'P19', 'P07'],
+    platforms: ['WhatsApp', 'Instagram', 'TikTok'],
+    goals: ['community', 'reach'],
+    keywords: ['gruppenchat', 'whatsapp', 'weiterleiten', 'freunde', 'freundeskreis', 'empfehlung', 'mundpropaganda', 'dark social', 'dms', 'screenshot'],
+    sources: [
+      viaTF('Horizon Futures Top Trends 2027', '1cHDL2W-Bl-FcXd-61HeE-6C8-wfaywEc', '2026-11'),
+      viaTF('Tinder Year in Swipe 2026', '1RKhJLkPjQDLUGD_oSySkMV82UiGEmeCo', '2026-12-01'),
+    ],
+    expires: '2027-12-31',
+    strength: 2,
+    en: {
+      title: 'The group chat first, then the decision',
+      insight:
+        'Horizon Futures Top Trends 2027 (2,001 respondents, US): 76% say people they know most influence how they find new brands and content. The important conversations move into group chats and closed channels that no analytics can see. Tinder Year in Swipe 2026 (4,000 singles in the US, UK, Canada, Australia): 76% show their friends screenshots or voice notes from a match first, 48% brought someone along on a first date.',
+      move: 'Build content people want to forward: an image that works without context, a question the group can vote on. Ask in the brief: what from this would someone send to their best friend?',
+      skip: 'When success is measured only in public likes. Forwarding happens out of sight.',
+      keywords: ['group chat', 'forward', 'friends', 'word of mouth', 'recommendation', 'dm'],
+    },
+  },
+  {
+    id: 'k-builders',
+    domain: 'kommunikation',
+    title: 'Creator bauen jetzt Werkzeuge, nicht nur Posts',
+    insight:
+      'IMG Digital Trends 2027: Mit Vibe-Coding-Tools wie Lovable, Replit oder Google AI Studio bauen Creator:innen eigene Apps, etwa Sportergebnisse ohne Spoiler oder einen Rechner für die Kosten eines Abstiegs. Was früher Tage dauerte, geht in Minuten. IMG erwartet, dass diese Gruppe 2027 im Mainstream ankommt.',
+    move: 'Statt des nächsten Posts ein kleines Werkzeug bauen, das ein echtes Problem der Zielgruppe löst: Rechner, Checkliste, Planer. Das wird gespeichert und weitergegeben, nicht nur gescrollt.',
+    skip: 'Wenn niemand das Werkzeug pflegt. Ein kaputter Rechner schadet mehr als ein fehlender Post. Und bei fremden Daten vorher klären, was man nutzen darf.',
+    principles: ['P02', 'P12', 'P23'],
+    platforms: ['LinkedIn', 'Instagram'],
+    goals: ['positioning', 'community'],
+    keywords: ['tool', 'app', 'rechner', 'kalkulator', 'vibe coding', 'ki-tool', 'werkzeug', 'website', 'interaktiv', 'planer', 'checkliste'],
+    sources: [viaTF('IMG Digital Trends Report 2027', '1gHL6-OOvFeqngxfajCUKbiM6LyoiGKO1', '2026')],
+    expires: '2027-12-31',
+    strength: 1,
+    en: {
+      title: 'Creators now build tools, not just posts',
+      insight:
+        'IMG Digital Trends 2027: with vibe-coding tools such as Lovable, Replit or Google AI Studio, creators build their own apps, for example sports results without spoilers or a calculator for the cost of relegation. What used to take days now takes minutes. IMG expects this group to reach the mainstream in 2027.',
+      move: 'Instead of the next post, build a small tool that solves a real problem for the audience: a calculator, a checklist, a planner. It gets saved and passed on, not just scrolled past.',
+      skip: 'When nobody maintains the tool. A broken calculator does more harm than a missing post. And with other people’s data, check first what you are allowed to use.',
+      keywords: ['calculator', 'ai tool', 'interactive', 'planner', 'checklist'],
+    },
+  },
+  {
+    id: 'd-physical',
+    domain: 'design',
+    title: 'Zum Anfassen: Platten, Hefte, Wegwerfkameras',
+    insight:
+      'Pinterest Predicts 2027: Suchen nach „retro tech aesthetic“ +190 %, „physical media aesthetic“ +65 %, „dvd collection“ +50 %. Sammlungen bekommen eine eigene Ecke im Zuhause, ausgestellt wie im Museum. Dentsu Creative Trends 2027: 63 % der Gen Z weltweit wünschen sich, in einfacheren Zeiten aufgewachsen zu sein. Wegwerfkameras, Camcorder und Digitalkameras ohne Display sind zurück.',
+    move: 'Analoges als Beweisstück nutzen: der Abzug, das Heft, das Poster zum Projekt. Etwas, das man ins Regal stellen kann, überlebt den Feed.',
+    skip: 'Wenn Retro nur ein Filter ist. Ein Polaroid-Rahmen um ein KI-Bild ist das Gegenteil.',
+    principles: ['P25', 'P34', 'P01'],
+    platforms: ['Instagram', 'Pinterest'],
+    goals: ['positioning', 'conversion'],
+    keywords: ['analog', 'print', 'gedruckt', 'abzug', 'vinyl', 'schallplatte', 'kassette', 'magazin', 'zine', 'polaroid', 'einwegkamera', 'sammlung', 'retro', 'nostalgie'],
+    sources: [
+      viaTF('Pinterest Predicts 2027', '1iNqHKdNC1gSCIiuOIpwEua9Yd1waHlVV', '2026'),
+      viaTF('Dentsu Creative Trends 2027: Uncharted Futures', '1j2upIYD9WO8FYxOYZD84HEbP8S_zWhsR', '2026'),
+    ],
+    expires: '2027-12-31',
+    strength: 2,
+    en: {
+      title: 'Something to hold: records, magazines, disposable cameras',
+      insight:
+        'Pinterest Predicts 2027: searches for “retro tech aesthetic” +190%, “physical media aesthetic” +65%, “dvd collection” +50%. Collections get their own corner at home, displayed like in a museum. Dentsu Creative Trends 2027: 63% of Gen Z worldwide wish they had grown up in simpler times. Disposable cameras, camcorders and screenless digital cameras are back.',
+      move: 'Use analogue things as evidence: the print, the magazine, the poster for the project. Something you can put on a shelf outlives the feed.',
+      skip: 'When retro is just a filter. A Polaroid frame around an AI image is the opposite.',
+      keywords: ['analogue', 'cassette', 'magazine', 'disposable camera', 'collection', 'nostalgia', 'physical media'],
+    },
+  },
+  {
+    id: 'd-colors-2027',
+    domain: 'design',
+    title: 'Farben 2027: Royalberry, Moosgrün, lautes Karo',
+    insight:
+      'Pinterest Predicts 2027 (weltweite Suchen, September 2025 bis August 2026): „Royalberry“, Lila mit Tiefrot, „royal purple outfit“ +245 %. Moorgrün, „mossy green hair“ +235 %. Karo in laut, „plaid hair“ +220 %. Im Wohnen Patina und Rost, „rust patina“ +320 %.',
+    move: 'Eine dieser Farben gezielt in Set, Requisite oder Styling setzen, nicht das ganze Erscheinungsbild umbauen. Ein Akzent reicht, damit es nach 2027 aussieht.',
+    skip: 'Für Markenfarben, die Jahre halten sollen. Trendfarben altern schnell.',
+    principles: ['P15', 'P03'],
+    platforms: ['Pinterest', 'Instagram'],
+    goals: ['reach', 'positioning'],
+    keywords: ['farbe', 'farben', 'farbpalette', 'farbwelt', 'styling', 'moodboard', 'set design', 'interior', 'lookbook', 'kampagnenlook'],
+    sources: [viaTF('Pinterest Predicts 2027', '1iNqHKdNC1gSCIiuOIpwEua9Yd1waHlVV', '2026')],
+    expires: '2027-09-30',
+    strength: 1,
+    en: {
+      title: 'Colours 2027: Royalberry, moss green, loud plaid',
+      insight:
+        'Pinterest Predicts 2027 (global searches, September 2025 to August 2026): “Royalberry”, purple with deep red, “royal purple outfit” +245%. Swamp green, “mossy green hair” +235%. Loud plaid, “plaid hair” +220%. At home, patina and rust, “rust patina” +320%.',
+      move: 'Place one of these colours deliberately in the set, props or styling, do not rebuild the whole identity. One accent is enough to look like 2027.',
+      skip: 'For brand colours that need to last for years. Trend colours age quickly.',
+      keywords: ['colour', 'color', 'palette', 'purple', 'plaid'],
+    },
+  },
+  {
+    id: 'c-effort',
+    domain: 'kultur',
+    title: 'Mühe ist attraktiv: Beweis statt Versprechen',
+    insight:
+      'Tinder Year in Swipe 2026 (4.000 Singles in USA, UK, Kanada, Australien): 66 % fühlen sich eher von Menschen angezogen, die Interesse klar zeigen, nur 18 % von denen, die sich zurückhalten. 74 % finden jemanden interessanter, der das Date plant. 64 % testen ein Match vorher mit kleinen Aufgaben. In Tinder-Bios stieg „chalant“, das Gegenteil von nonchalant, um 158 %.',
+    move: 'Kleine Belege statt großer Sätze: die Zusage, die eingehalten wurde, die Antwort am selben Tag, das Detail, an das man sich erinnert. Zeigen, was erledigt ist, nicht was versprochen wird.',
+    skip: 'Wenn Mühe nur behauptet wird. Wer „wir geben alles“ schreibt und dann drei Tage nicht antwortet, verliert doppelt.',
+    principles: ['P23', 'P07', 'P22'],
+    platforms: ['Instagram', 'TikTok', 'LinkedIn'],
+    goals: ['positioning', 'community'],
+    keywords: ['zuverlässig', 'verlässlich', 'mühe', 'einsatz', 'versprechen', 'beweis', 'kundenservice', 'antwortzeit', 'dating'],
+    sources: [viaTF('Tinder Year in Swipe 2026', '1RKhJLkPjQDLUGD_oSySkMV82UiGEmeCo', '2026-12-01')],
+    expires: '2027-12-31',
+    strength: 1,
+    en: {
+      title: 'Effort is attractive: proof over promises',
+      insight:
+        'Tinder Year in Swipe 2026 (4,000 singles in the US, UK, Canada, Australia): 66% are more attracted to people who clearly show interest, only 18% to those who hold back. 74% find someone more interesting who plans the date. 64% test a match first with small tasks. Mentions of “chalant”, the opposite of nonchalant, rose 158% in Tinder bios.',
+      move: 'Small proof instead of big sentences: the commitment that was kept, the reply on the same day, the detail someone remembered. Show what is done, not what is promised.',
+      skip: 'When effort is only claimed. Writing “we give everything” and then not replying for three days loses twice.',
+      keywords: ['reliable', 'effort', 'promise', 'proof', 'follow through', 'customer service', 'relationship'],
+    },
+  },
+  {
+    id: 'c-sport-show',
+    domain: 'kultur',
+    title: 'Sport wird Unterhaltung: Drama, Romcom, Roblox',
+    insight:
+      'IMG Digital Trends 2027: Mehr Clubs und Ligen lassen eigene, gescriptete Serien produzieren. Die Chicago Bears drehten mit Hallmark und der NFL einen Weihnachtsfilm, Arsenal hat eine Dating-Show. Amazon meldete für die Eishockey-Romanze „Off Campus“ 36 Mio. Zuschauer:innen in 12 Tagen. Fandom Trends 2027: Bei Jüngeren läuft Sport-Fandom über Anime und Roblox-Spiele wie Volleyball Legends oder Blue Lock Rivals. Deloitte Future of Sport 2027: Clubs werden zu Content-Studios, um Gen Z und Alpha dort zu erreichen, wo sie sind.',
+    move: 'Den Verein als Schauplatz denken, nicht nur als Absender von Ergebnissen. Figuren aus dem Kader, Rivalitäten, Rituale vor dem Wettkampf, in Folgen erzählt. Für Jüngere dort auftauchen, wo sie Sport spielen, auch digital.',
+    skip: 'Wenn am Ende nur Highlights mit Musik herauskommen. Und bei kleinen Vereinen ohne Leute, die regelmäßig drehen und schneiden.',
+    principles: ['P08', 'P16', 'P04'],
+    platforms: ['YouTube', 'TikTok', 'Instagram Reels', 'Roblox'],
+    goals: ['reach', 'community'],
+    keywords: ['sport', 'verein', 'club', 'liga', 'mannschaft', 'fans', 'fußball', 'judo', 'athlet', 'wettkampf', 'spieltag', 'esport'],
+    sources: [
+      viaTF('IMG Digital Trends Report 2027', '1gHL6-OOvFeqngxfajCUKbiM6LyoiGKO1', '2026'),
+      viaTF('Fandom 2027 Trends Report', '1BuUFelhJSLQB-M5iSQmDViLpXWsw2N8Q', '2026'),
+      viaTF('Deloitte The Future of Sport 2027 and Beyond', '1fjrjldYmiPK9RcReF1uIEZaq8k0aR0-n', '2026-11'),
+    ],
+    expires: '2027-12-31',
+    strength: 3,
+    en: {
+      title: 'Sport becomes entertainment: drama, rom-com, Roblox',
+      insight:
+        'IMG Digital Trends 2027: more clubs and leagues commission their own scripted series. The Chicago Bears made a Christmas film with Hallmark and the NFL, Arsenal has a dating show. Amazon reported 36 million viewers in 12 days for the ice hockey romance “Off Campus”. Fandom Trends 2027: for younger fans, sport fandom runs through anime and Roblox games such as Volleyball Legends or Blue Lock Rivals. Deloitte Future of Sport 2027: clubs are turning into content studios to reach Gen Z and Alpha where they are.',
+      move: 'Think of the club as a setting, not just a sender of results. Characters from the squad, rivalries, rituals before competition, told in episodes. For younger fans, show up where they play sport, digital included.',
+      skip: 'When all that comes out is highlights with music. And for small clubs without people who can film and edit regularly.',
+      keywords: ['league', 'football', 'athlete', 'competition', 'matchday', 'esports'],
+    },
+  },
+  {
+    id: 'c-judgment',
+    domain: 'kultur',
+    title: 'Auswahl ist die Leistung: kuratieren statt produzieren',
+    insight:
+      'Horizon Futures Top Trends 2027 (2.001 Befragte, USA): 71 % sagen, zu wissen, was wirklich gut ist, werde wertvoller, je leichter jede:r etwas erstellen kann, bei 18- bis 34-Jährigen 75 %. Nur 5 % kaufen direkt nach einer KI-Empfehlung, 53 % prüfen danach noch bei Google oder Bing. Dentsu Creative Trends 2027: Gefragt sind Marken, die auswählen und neue Stimmen, Orte und Dinge zugänglich machen.',
+    move: 'Weniger zeigen und begründen, warum. Eine Auswahl mit Haltung, zum Beispiel: drei Bilder, die es nicht in die Serie geschafft haben, und warum. Das eigene Urteil sichtbar machen, nicht nur den Output.',
+    skip: 'Wenn hinter der Auswahl keine Erfahrung steht. Dann ist es nur eine Liste.',
+    principles: ['P05', 'P12', 'P23'],
+    platforms: ['Instagram', 'LinkedIn', 'Substack'],
+    goals: ['positioning'],
+    keywords: ['kuratieren', 'kuratiert', 'auswahl', 'empfehlung', 'geschmack', 'expertise', 'experte', 'expertin', 'editorial', 'creative director', 'urteil'],
+    sources: [
+      viaTF('Horizon Futures Top Trends 2027', '1cHDL2W-Bl-FcXd-61HeE-6C8-wfaywEc', '2026-11'),
+      viaTF('Dentsu Creative Trends 2027: Uncharted Futures', '1j2upIYD9WO8FYxOYZD84HEbP8S_zWhsR', '2026'),
+    ],
+    expires: '2027-12-31',
+    strength: 2,
+    en: {
+      title: 'Choosing is the work: curate rather than produce',
+      insight:
+        'Horizon Futures Top Trends 2027 (2,001 respondents, US): 71% say knowing what is actually good becomes more valuable the easier it gets for anyone to make things, 75% among 18 to 34-year-olds. Only 5% buy straight after an AI recommendation, 53% check again on Google or Bing. Dentsu Creative Trends 2027: people want brands that choose and open up new voices, places and things.',
+      move: 'Show less and explain why. A selection with a point of view, for example: three images that did not make it into the series, and why. Make your own judgement visible, not just the output.',
+      skip: 'When there is no experience behind the selection. Then it is just a list.',
+      keywords: ['curate', 'curation', 'selection', 'recommendation', 'taste', 'expert', 'judgement', 'judgment'],
+    },
+  },
+  {
+    id: 'c-givers',
+    domain: 'kultur',
+    title: 'Für andere: Geben ist das Motiv',
+    insight:
+      'AMV BBDO Unscripted (12 Tiefeninterviews mit Müttern in Mittelengland): Die Frauen entscheiden danach, was sie für andere tun können, nicht danach, was es ihnen bringt. Der Pudding fürs Gemeindezentrum, Geschäftsideen, bei denen man etwas weitergibt. Werbung nach dem Muster „Was springt für dich raus?“ geht an ihnen vorbei. Optimismus ist für sie eine tägliche Entscheidung, keine Laune, und aufgesetzt fröhliche Werbung erkennen sie sofort.',
+    move: 'Die Frage drehen: Wobei hilft das Angebot jemandem, etwas für andere zu tun? Ton: warm, trocken, ehrlich über die Mühe, ohne sie zu dramatisieren.',
+    skip: 'Wenn die Marke sich selbst als die Gute zeigt („wir geben zurück“). Es geht um die Großzügigkeit der Kundin, nicht der Marke. Und: kleine qualitative Stichprobe aus England.',
+    principles: ['P07', 'P05', 'P25'],
+    platforms: ['Instagram', 'Facebook', 'YouTube'],
+    goals: ['positioning', 'community'],
+    keywords: ['familie', 'mütter', 'mutter', 'eltern', 'ehrenamt', 'nachbarschaft', 'helfen', 'gemeinschaft', 'soziales engagement', 'spenden', 'zuversicht'],
+    sources: [viaTF('AMV BBDO Unscripted, Edition 1: Mothers', '1xI74QJzDukEO1sCT-iE-3F9hX2XyPvmt', '2027-01')],
+    expires: '2027-12-31',
+    strength: 1,
+    en: {
+      title: 'For others: giving is the motive',
+      insight:
+        'AMV BBDO Unscripted (12 in-depth interviews with mothers in the English Midlands): these women decide by what they can do for others, not by what is in it for them. The pudding for the community centre, business ideas built around passing something on. Advertising built on “what’s in it for you?” misses them. Optimism is a daily decision for them, not a mood, and they spot forced cheerful advertising immediately.',
+      move: 'Turn the question around: what does the offer help someone do for others? Tone: warm, dry, honest about the effort without dramatising it.',
+      skip: 'When the brand casts itself as the good one (“we give back”). It is about the customer’s generosity, not the brand’s. Also: a small qualitative sample from England.',
+      keywords: ['family', 'mothers', 'mums', 'moms', 'parents', 'volunteering', 'neighbourhood', 'helping', 'community', 'giving', 'charity', 'optimism'],
+    },
+  },
+  {
+    id: 'c-rare-together',
+    domain: 'kultur',
+    title: 'Selten und gemeinsam: der Moment, bei dem alle dabei sind',
+    insight:
+      'Horizon Futures Top Trends 2027 (2.001 Befragte, USA): Für 56 % ist der Kontakt mit Freund:innen in Echtzeit ein größerer Grund für Live-Events als das Event selbst, bei 18- bis 34-Jährigen 67 %. Eventbrite meldet 567 % mehr handyfreie Veranstaltungen (2025 zu 2024, zitiert von Horizon). IMG Digital Trends 2027: Netflix baut sein Live-Sport-Angebot auf ein großes Ereignis pro Monat. Tinder: Über 1 Mio. Mitglieder sahen sich 2026 ein Tinder-Event vor Ort an.',
+    move: 'Wenige feste Momente im Jahr planen, auf die alle hinarbeiten: das Turnier, die Ausstellung, der Abend zum Launch. Davor und danach für Gruppen gestalten: gemeinsam hingehen, gemeinsam schauen.',
+    skip: 'Wenn aus jedem Post ein Event gemacht wird. Selten heißt selten.',
+    principles: ['P34', 'P08', 'P20'],
+    platforms: ['Instagram', 'YouTube', 'WhatsApp'],
+    goals: ['community', 'reach'],
+    keywords: ['events', 'live', 'veranstaltung', 'turnier', 'ausstellung', 'vernissage', 'launch', 'premiere', 'festival', 'vor ort', 'public viewing', 'eröffnung', 'handyfrei'],
+    sources: [
+      viaTF('Horizon Futures Top Trends 2027', '1cHDL2W-Bl-FcXd-61HeE-6C8-wfaywEc', '2026-11'),
+      viaTF('IMG Digital Trends Report 2027', '1gHL6-OOvFeqngxfajCUKbiM6LyoiGKO1', '2026'),
+      viaTF('Tinder Year in Swipe 2026', '1RKhJLkPjQDLUGD_oSySkMV82UiGEmeCo', '2026-12-01'),
+    ],
+    expires: '2027-12-31',
+    strength: 3,
+    en: {
+      title: 'Rare and together: the moment everyone is part of',
+      insight:
+        'Horizon Futures Top Trends 2027 (2,001 respondents, US): for 56%, connecting with friends in real time is a bigger reason to watch live events than the event itself, 67% among 18 to 34-year-olds. Eventbrite reports 567% more phone-free event listings (2025 vs 2024, quoted by Horizon). IMG Digital Trends 2027: Netflix builds its live sport offer around one big event a month. Tinder: more than 1 million members viewed an in-person Tinder event in 2026.',
+      move: 'Plan a few fixed moments a year that everyone works towards: the tournament, the exhibition, the launch night. Design the before and after for groups: going together, watching together.',
+      skip: 'When every post is turned into an event. Rare means rare.',
+      keywords: ['live stream', 'live event', 'tournament', 'exhibition', 'in person', 'watch party', 'opening', 'phone-free'],
+    },
+  },
+  {
+    id: 'm-two-minds',
+    domain: 'marketing',
+    title: 'Zwei Leser: Mensch und KI müssen die Marke verstehen',
+    insight:
+      'Kantar Marketing Trends 2027: 82 % der Menschen weltweit nutzen einen KI-Assistenten, 37 % würden einem KI-Agenten den Warenkorb überlassen. Unterm Strich 75 % der Marketer wollen 2027 mehr für Sichtbarkeit in KI-Antworten ausgeben. Kantars Punkt: Auftauchen reicht nicht, die Marke muss in der Antwort unterscheidbar sein. Horizon Futures Top Trends 2027: 77 % der US-Erwachsenen stoßen überall auf Neues, es gibt keinen festen Ort mehr dafür. Dentsu Creative Trends 2027: entscheidend ist, wo Menschen abgeben wollen und wo sie selbst entscheiden.',
+    move: 'Fragen, was ChatGPT, Gemini und Perplexity heute über die Marke sagen. Dann die Belege liefern, die dort fehlen: klare Angaben zu Leistung, Preisrahmen, Referenzen, echte Bewertungen. Für Menschen zählt das Bild, für die Maschine der Text dahinter.',
+    skip: 'Wenn das Geschäft fast nur über persönliche Empfehlung läuft. Dann zuerst dort investieren.',
+    principles: ['P23', 'P11', 'P12'],
+    platforms: [],
+    goals: ['conversion', 'positioning'],
+    keywords: ['ki-suche', 'chatgpt', 'perplexity', 'gemini', 'ki-assistent', 'ki-agent', 'sichtbarkeit', 'auffindbar', 'seo', 'google', 'bewertungen', 'rezensionen', 'website'],
+    sources: [
+      viaTF('Kantar Marketing Trends 2027', '12XmebEvhM5jJZTv7HR2QMcIvQP9Y-nJC', '2026'),
+      viaTF('Horizon Futures Top Trends 2027', '1cHDL2W-Bl-FcXd-61HeE-6C8-wfaywEc', '2026-11'),
+      viaTF('Dentsu Creative Trends 2027: Uncharted Futures', '1j2upIYD9WO8FYxOYZD84HEbP8S_zWhsR', '2026'),
+    ],
+    expires: '2027-12-31',
+    strength: 3,
+    en: {
+      title: 'Two readers: people and AI both need to understand the brand',
+      insight:
+        'Kantar Marketing Trends 2027: 82% of people worldwide use an AI assistant, 37% would let an AI agent pick their shopping basket. On balance, 75% of marketers plan to spend more on visibility in AI answers in 2027. Kantar’s point: showing up is not enough, the brand has to stand out within the answer. Horizon Futures Top Trends 2027: 77% of US adults come across new things everywhere, there is no single place for it any more. Dentsu Creative Trends 2027: what matters is where people want to delegate and where they want to decide themselves.',
+      move: 'Ask what ChatGPT, Gemini and Perplexity say about the brand today. Then supply the evidence that is missing there: clear facts on services, price range, references, real reviews. For people the image counts, for the machine the text behind it.',
+      skip: 'When the business runs almost entirely on personal recommendation. Invest there first.',
+      keywords: ['ai search', 'ai assistant', 'ai agent', 'visibility', 'findable', 'reviews'],
+    },
+  },
+  {
+    id: 'm-worth-it',
+    domain: 'marketing',
+    title: 'Es muss sich lohnen: Sparen als Können',
+    insight:
+      'Kantar Marketing Trends 2027 (Befragung in 20 Märkten): 72 % haben wegen steigender Preise ihre Ausgaben geändert oder planen es, 36 % würden sich kurzfristig verschulden für Dinge, die ihnen Freude machen. AMV BBDO Unscripted (Mütter in England): Sparen ist Können, kein Verzicht. Peinlich ist, zu viel zu zahlen, nicht das Angebot zu finden. Tinder Year in Swipe 2026: 63 % finden ein günstiges, lockeres Date attraktiver.',
+    move: 'Den klugen Kauf feiern, nicht die knappe Kasse. Zeigen, was das Geld konkret bringt, und kleine Belohnungen nicht kleinreden. Mit Rabatten sparsam sein, sonst fehlt später der Spielraum beim Preis.',
+    skip: 'Bei Mitleids-Ton („in diesen schweren Zeiten“). Der wirkt von oben herab.',
+    principles: ['P07', 'P05', 'P23'],
+    platforms: ['Instagram', 'TikTok', 'WhatsApp'],
+    goals: ['conversion', 'positioning'],
+    keywords: ['preis', 'rabatt', 'sparen', 'günstig', 'budget', 'inflation', 'lohnt', 'schnäppchen', 'preis-leistung', 'teuer', 'kosten'],
+    sources: [
+      viaTF('Kantar Marketing Trends 2027', '12XmebEvhM5jJZTv7HR2QMcIvQP9Y-nJC', '2026'),
+      viaTF('AMV BBDO Unscripted, Edition 1: Mothers', '1xI74QJzDukEO1sCT-iE-3F9hX2XyPvmt', '2027-01'),
+      viaTF('Tinder Year in Swipe 2026', '1RKhJLkPjQDLUGD_oSySkMV82UiGEmeCo', '2026-12-01'),
+    ],
+    expires: '2027-12-31',
+    strength: 3,
+    en: {
+      title: 'It has to be worth it: saving as a skill',
+      insight:
+        'Kantar Marketing Trends 2027 (survey in 20 markets): 72% have changed or plan to change their spending because of rising prices, 36% would take on short-term debt for things they enjoy. AMV BBDO Unscripted (mothers in England): saving is a skill, not going without. The embarrassing thing is paying too much, not finding the deal. Tinder Year in Swipe 2026: 63% find a low-cost, casual date more appealing.',
+      move: 'Celebrate the smart purchase, not the tight budget. Show what the money actually gets you, and do not belittle small rewards. Go easy on discounts, or there is no room left on price later.',
+      skip: 'With a tone of pity (“in these difficult times”). It sounds condescending.',
+      keywords: ['price', 'discount', 'deal', 'saving', 'cost of living', 'worth it', 'bargain', 'expensive'],
+    },
+  },
+  {
+    id: 'm-own-creators',
+    domain: 'marketing',
+    title: 'Die eigenen Leute vor die Kamera',
+    insight:
+      'IMG Digital Trends 2027: Geliehene Reichweite von Athlet:innen und Creator:innen endet mit dem Vertrag. Deshalb bauen mehr Organisationen eigene Gesichter auf. Gap öffnete sein Creator-Programm für Mitarbeitende, vorher fast 30.000 Posts und 154 Mio. erreichte Menschen. Bei Starbucks drehen Baristas für die Kanäle der Marke. Dentsu Creative Trends 2027: Reichweite entsteht zunehmend über viele kleine Partner statt über wenige große.',
+    move: 'Im Team suchen, wer erzählen kann: Trainerin, Azubi, Hausmeister. Klare Leitplanken, eigene Stimme, fester Sendeplatz. Lieber drei echte Gesichter regelmäßig als ein großer Name einmal.',
+    skip: 'Wenn Mitarbeitende dazu gedrängt werden. Und ohne Regeln für Freigaben und Kommentare.',
+    principles: ['P07', 'P22', 'P18'],
+    platforms: ['Instagram', 'TikTok', 'LinkedIn'],
+    goals: ['community', 'positioning'],
+    keywords: ['mitarbeiter', 'mitarbeitende', 'employer branding', 'azubi', 'corporate influencer', 'eigene leute', 'markenbotschafter', 'gesicht der marke', 'trainer'],
+    sources: [
+      viaTF('IMG Digital Trends Report 2027', '1gHL6-OOvFeqngxfajCUKbiM6LyoiGKO1', '2026'),
+      viaTF('Dentsu Creative Trends 2027: Uncharted Futures', '1j2upIYD9WO8FYxOYZD84HEbP8S_zWhsR', '2026'),
+    ],
+    expires: '2027-12-31',
+    strength: 2,
+    en: {
+      title: 'Put your own people in front of the camera',
+      insight:
+        'IMG Digital Trends 2027: borrowed reach from athletes and creators ends with the contract. So more organisations are building their own faces. Gap opened its creator programme to employees, after almost 30,000 posts and 154 million people reached. At Starbucks, baristas make content for the brand’s channels. Dentsu Creative Trends 2027: reach increasingly comes from many small partners rather than a few big ones.',
+      move: 'Look in the team for people who can tell a story: the coach, the apprentice, the caretaker. Clear guardrails, their own voice, a fixed slot. Three real faces regularly beat one big name once.',
+      skip: 'When employees are pushed into it. And without rules for approvals and comments.',
+      keywords: ['employees', 'staff', 'apprentice', 'ambassador', 'face of the brand', 'in-house', 'coach'],
+    },
+  },
+  {
+    id: 'm-fan-value',
+    domain: 'marketing',
+    title: 'Fans zählen mehr als Tickets: mitreden lassen',
+    insight:
+      'Deloitte Future of Sport 2027: Der Wert eines Fans hat vier Seiten, nicht nur Ausgaben: was er kauft, wie er mit Inhalten umgeht, wen er mitbringt und überzeugt, wie nah er den Partnermarken ist. Ein digital aktiver Fan mit Einfluss kann mehr wert sein als jemand, der nur zahlt. Horizon Futures Top Trends 2027 (2.001 Befragte, USA): Jede:r Zweite würde ein Unternehmen oder Team eher unterstützen, wenn er oder sie einen kleinen Anteil daran hätte. Die Oakland Ballers sammelten so 3,2 Mio. US-Dollar von 3.800 Fans in neun Tagen, mit Stimmrecht.',
+    move: 'Mitglieder und Fans echte Entscheidungen treffen lassen: Trikotfarbe, Name des neuen Formats, welches Event als Nächstes kommt. Und zählen, wer andere mitbringt, nicht nur wer zahlt. Das ist auch das bessere Argument für Sponsoren.',
+    skip: 'Wenn die Abstimmung Deko ist und das Ergebnis schon feststeht. Das merken Fans sofort.',
+    principles: ['P09', 'P33', 'P05'],
+    platforms: ['Instagram', 'WhatsApp'],
+    goals: ['community', 'conversion'],
+    keywords: ['fans', 'mitglieder', 'verein', 'community', 'sponsor', 'sponsoring', 'abstimmung', 'mitbestimmung', 'ehrenamt', 'crowdfunding', 'loyalität', 'treue'],
+    sources: [
+      viaTF('Deloitte The Future of Sport 2027 and Beyond', '1fjrjldYmiPK9RcReF1uIEZaq8k0aR0-n', '2026-11'),
+      viaTF('Horizon Futures Top Trends 2027', '1cHDL2W-Bl-FcXd-61HeE-6C8-wfaywEc', '2026-11'),
+    ],
+    expires: '2027-12-31',
+    strength: 2,
+    en: {
+      title: 'Fans count for more than tickets: let them have a say',
+      insight:
+        'Deloitte Future of Sport 2027: a fan’s value has four sides, not just spending: what they buy, how they engage with content, whom they bring along and convince, how close they are to partner brands. A digitally active fan with influence can be worth more than someone who only pays. Horizon Futures Top Trends 2027 (2,001 respondents, US): one in two would rather support a company or team if they could own a small stake in it. The Oakland Ballers raised 3.2 million US dollars from 3,800 fans in nine days this way, with voting rights.',
+      move: 'Let members and fans make real decisions: the kit colour, the name of the new format, which event comes next. And count who brings others along, not just who pays. That is also the better argument for sponsors.',
+      skip: 'When the vote is decoration and the result is already fixed. Fans notice immediately.',
+      keywords: ['members', 'club', 'sponsorship', 'vote', 'volunteer', 'loyalty', 'ownership'],
+    },
+  },
+  {
+    id: 'h-slow',
+    domain: 'gesundheit',
+    title: 'Langsam ist schick: draußen, mit Ritual',
+    insight:
+      'TikTok Next 2027: Ruhigere Urlaube, Routinen und Hobbys sind die Antwort auf die Müdigkeit vom Optimieren, etwa #alpinesummer statt vollgepackter Städtereise. Gemeint ist nicht Nichtstun, sondern Platz für Mühe mit Sinn. Dentsu Creative Trends 2027 (7.500 Befragte, 13 Märkte): 70 % zieht es mehr in die Natur, 58 % interessieren sich dafür, eigenes Obst und Gemüse anzubauen. In Denver verleiht eine öffentliche Natur-Bibliothek Ausrüstung.',
+    move: 'Tempo rausnehmen und das zeigen: lange Einstellungen, der Weg statt nur das Ziel, das Ritual statt der Bestzeit. Angebote als Atempause formulieren, nicht als Leistungssteigerung.',
+    skip: 'Wenn „slow“ nur Ästhetik ist und das Angebot dahinter Stress macht.',
+    principles: ['P15', 'P25', 'P34'],
+    platforms: ['Instagram', 'TikTok', 'YouTube'],
+    goals: ['positioning', 'community'],
+    keywords: ['in der natur', 'draußen', 'outdoor', 'wandern', 'gärtnern', 'eigener garten', 'entschleunigung', 'achtsamkeit', 'ruhe', 'auszeit', 'slow', 'urlaub', 'berge', 'routine'],
+    sources: [
+      viaTF('TikTok Next 2027 Trend Report', '1RsMvrYWiU6bgM836wLol8x-wvVWk1YsE', '2026'),
+      viaTF('Dentsu Creative Trends 2027: Uncharted Futures', '1j2upIYD9WO8FYxOYZD84HEbP8S_zWhsR', '2026'),
+    ],
+    expires: '2027-12-31',
+    strength: 2,
+    en: {
+      title: 'Slow is chic: outdoors, with a ritual',
+      insight:
+        'TikTok Next 2027: calmer holidays, routines and hobbies are the answer to optimisation fatigue, for example #alpinesummer instead of a packed city trip. Not doing nothing, but room for effort that means something. Dentsu Creative Trends 2027 (7,500 respondents, 13 markets): 70% are drawn to spending more time in nature, 58% are interested in growing their own fruit and vegetables. In Denver, a public nature library lends out equipment.',
+      move: 'Slow the pace down and show it: long takes, the way rather than just the destination, the ritual rather than the personal best. Frame offers as a breather, not as a performance boost.',
+      skip: 'When “slow” is only an aesthetic and the offer behind it causes stress.',
+      keywords: ['nature', 'outdoors', 'hiking', 'garden', 'slow living', 'mindfulness', 'calm', 'holiday', 'mountains'],
+    },
+  },
+  {
+    id: 'l-hobby',
+    domain: 'lifestyle',
+    title: 'Hobby-Maxxing: schlecht sein dürfen',
+    insight:
+      'TikTok Next 2027: Posts mit #hobbies in den USA 2026 rund 15 % über Vorjahr, #grandmahobbies über 400 %. Gewählt wird nach Bedürfnis: etwas machen, den Kopf freibekommen, in etwas schlecht sein dürfen, Leute treffen. Dentsu Creative Trends 2027: 79 % der Gen Z machen gern etwas mit den Händen oder würden es gern, 78 % spielen Brettspiele wie Schach oder würden es gern. Pinterest Predicts 2027: „cosy hobbies aesthetic“ +130 %, „craft night aesthetic“ +70 %.',
+    move: 'Den Anfang zeigen, nicht die Meisterschaft: Einsteigerkurs, erster Versuch, schiefes Ergebnis. Menschen helfen, für sich selbst interessanter zu werden, nicht nur etwas zu kaufen.',
+    skip: 'Wenn aus dem Hobby gleich ein Leistungsprogramm wird. Genau davor fliehen die Leute.',
+    principles: ['P07', 'P09', 'P12'],
+    platforms: ['TikTok', 'Instagram', 'Pinterest'],
+    goals: ['community', 'reach'],
+    keywords: ['hobby', 'hobbys', 'basteln', 'handarbeit', 'stricken', 'töpfern', 'keramik', 'nähen', 'brettspiel', 'workshop', 'anfänger', 'einsteiger', 'probetraining', 'verein'],
+    sources: [
+      viaTF('TikTok Next 2027 Trend Report', '1RsMvrYWiU6bgM836wLol8x-wvVWk1YsE', '2026'),
+      viaTF('Dentsu Creative Trends 2027: Uncharted Futures', '1j2upIYD9WO8FYxOYZD84HEbP8S_zWhsR', '2026'),
+      viaTF('Pinterest Predicts 2027', '1iNqHKdNC1gSCIiuOIpwEua9Yd1waHlVV', '2026'),
+    ],
+    expires: '2027-12-31',
+    strength: 3,
+    en: {
+      title: 'Hobby-maxxing: allowed to be bad at it',
+      insight:
+        'TikTok Next 2027: #hobbies posts in the US were up around 15% on the previous year in 2026, #grandmahobbies more than 400%. People choose by need: make something, clear their head, be allowed to be bad at something, meet people. Dentsu Creative Trends 2027: 79% of Gen Z make things with their hands or would like to, 78% play board games like chess or would like to. Pinterest Predicts 2027: “cosy hobbies aesthetic” +130%, “craft night aesthetic” +70%.',
+      move: 'Show the beginning, not the mastery: the beginners’ class, the first attempt, the wonky result. Help people become more interesting to themselves, not just buy something.',
+      skip: 'When the hobby immediately turns into a performance programme. That is exactly what people are running from.',
+      keywords: ['hobbies', 'crafts', 'knitting', 'pottery', 'ceramics', 'sewing', 'board games', 'beginner', 'trial session', 'club'],
+    },
+  },
+  {
+    id: 'l-learn-travel',
+    domain: 'lifestyle',
+    title: 'Urlaub mit Lehrplan',
+    insight:
+      'Pinterest Predicts 2027: Reisen bekommen einen Stundenplan. „blacksmithing“ +265 %, „agritourism farms“ +110 %, „vocational education“ +100 %. Vorne dabei Gen X und Boomer, oft mit Kindern. Dentsu Creative Trends 2027: Kurse bei Großmüttern, etwa Pasta in Italien oder Gebäck in Wien, werden laut GetYourGuide seit 2023 über 50 % öfter gesucht (zitiert von Dentsu).',
+    move: 'Wissen als Ausflug anbieten: ein Tag in der Werkstatt, ein Wochenende auf dem Hof, ein Workshop vor Ort. Mitnehmen soll man eine Fähigkeit, nicht nur Fotos.',
+    skip: 'Wenn niemand da ist, der das Handwerk wirklich kann und erklären mag.',
+    principles: ['P06', 'P22', 'P07'],
+    platforms: ['Instagram', 'Pinterest', 'YouTube'],
+    goals: ['conversion', 'positioning'],
+    keywords: ['urlaub', 'reiseziel', 'tourismus', 'ausflug', 'workshop', 'handwerk', 'bauernhof', 'manufaktur', 'werkstatt', 'familienurlaub', 'kurs vor ort'],
+    sources: [
+      viaTF('Pinterest Predicts 2027', '1iNqHKdNC1gSCIiuOIpwEua9Yd1waHlVV', '2026'),
+      viaTF('Dentsu Creative Trends 2027: Uncharted Futures', '1j2upIYD9WO8FYxOYZD84HEbP8S_zWhsR', '2026'),
+    ],
+    expires: '2027-12-31',
+    strength: 2,
+    en: {
+      title: 'Holidays with a syllabus',
+      insight:
+        'Pinterest Predicts 2027: trips come with a timetable. “blacksmithing” +265%, “agritourism farms” +110%, “vocational education” +100%. Gen X and Boomers lead, often with kids. Dentsu Creative Trends 2027: according to GetYourGuide, searches for classes with grandmothers, such as pasta in Italy or pastry in Vienna, have risen more than 50% since 2023 (quoted by Dentsu).',
+      move: 'Offer knowledge as an outing: a day in the workshop, a weekend on the farm, a workshop on site. People should take home a skill, not just photos.',
+      skip: 'When there is nobody who really knows the craft and enjoys explaining it.',
+      keywords: ['travel', 'holiday', 'vacation', 'tourism', 'day trip', 'craft', 'farm', 'manufactory', 'family trip'],
+    },
+  },
+  {
+    id: 'l-home-occasion',
+    domain: 'lifestyle',
+    title: 'Zuhause wird der Anlass',
+    insight:
+      'Pinterest Predicts 2027: Gen Z und Millennials feiern zu Hause. „matching pjs for friends“ +340 %, „funny presentation night ideas“ +140 %, „group hangout aesthetic“ +105 %. AMV BBDO Unscripted (Mütter in England): Aus kleinen Anlässen werden Rituale, der Kinoabend am Freitag mit Popcorn-Tablett, das Nordpol-Frühstück am 1. Dezember. Zu Hause bestimmen sie selbst, wie es sich anfühlt.',
+    move: 'Angebote und Inhalte als Zutat für den Abend zu Hause denken: die Anleitung, das Set, die Playlist, die Idee für Freitag. Den Anlass größer machen, nicht nur bequemer.',
+    skip: 'Wenn das Versprechen „schnell und einfach“ lautet. Diese Abende sollen gerade nicht nebenbei laufen.',
+    principles: ['P07', 'P09', 'P20'],
+    platforms: ['Pinterest', 'Instagram', 'TikTok'],
+    goals: ['conversion', 'community'],
+    keywords: ['zuhause', 'zu hause', 'party', 'gastgeber', 'feiern', 'spieleabend', 'filmabend', 'ritual', 'freunde einladen', 'geburtstag', 'abendessen', 'weihnachten'],
+    sources: [
+      viaTF('Pinterest Predicts 2027', '1iNqHKdNC1gSCIiuOIpwEua9Yd1waHlVV', '2026'),
+      viaTF('AMV BBDO Unscripted, Edition 1: Mothers', '1xI74QJzDukEO1sCT-iE-3F9hX2XyPvmt', '2027-01'),
+    ],
+    expires: '2027-12-31',
+    strength: 2,
+    en: {
+      title: 'Home becomes the occasion',
+      insight:
+        'Pinterest Predicts 2027: Gen Z and Millennials celebrate at home. “matching pjs for friends” +340%, “funny presentation night ideas” +140%, “group hangout aesthetic” +105%. AMV BBDO Unscripted (mothers in England): small occasions become rituals, the Friday movie night with a popcorn tray, the North Pole breakfast on 1 December. At home they decide how it feels.',
+      move: 'Think of offers and content as an ingredient for the evening at home: the how-to, the set, the playlist, the idea for Friday. Make the occasion bigger, not just more convenient.',
+      skip: 'When the promise is “quick and easy”. These evenings are exactly not meant to happen on the side.',
+      keywords: ['at home', 'hosting', 'celebration', 'game night', 'movie night', 'birthday', 'dinner', 'sleepover', 'christmas'],
+    },
+  },
 ];
 
 // ───────────── RADAR-QUELLEN zum Nachlegen ─────────────
@@ -3404,6 +3916,13 @@ const RADAR_SOURCES_DE: RadarSource[] = [
   // Nachtrag 01.12.2026
   { name: 'BoF–McKinsey The State of Fashion', url: 'https://www.businessoffashion.com', domains: ['lifestyle', 'marketing', 'design'], cadence: 'jährlich (November/Dezember)', use: 'Mode als Frühsignal für Konsum: Körperbild, Gen Z, KI im Marketing, mit Befragungen in USA, UK und China.' },
   { name: 'Dieline Trend Report', url: 'https://thedieline.com', domains: ['design', 'marketing'], cadence: 'jährlich (Herbst)', use: 'Verpackungs- und Markendesign-Trends mit vielen Beispielen aus dem Regal.' },
+  // Nachtrag 17.12.2026
+  { name: 'Kantar Marketing Trends', url: 'https://www.kantar.com', domains: ['marketing'], cadence: 'jährlich (November/Dezember)', use: 'Drei Trends für Marketingleitungen mit Kantar-Zahlen: KI als Einkaufsberater, Preisdruck, Creator.' },
+  { name: 'Dentsu Creative Trends', url: 'https://www.dentsu.com', domains: ['kultur', 'marketing', 'design'], cadence: 'jährlich (Dezember)', use: 'Fünf große Verschiebungen mit Befragung von 7.500 Menschen in 13 Märkten.' },
+  { name: 'Horizon Futures Top Trends', url: 'https://www.horizonmedia.com', domains: ['kultur', 'marketing'], cadence: 'jährlich (November)', use: 'Acht US-Trends mit Einschätzung, wie groß und wie dauerhaft sie sind.' },
+  { name: 'IMG Digital Trends Report', url: 'https://www.img.com', domains: ['kommunikation', 'gesundheit'], cadence: 'jährlich (Dezember)', use: 'Digitale Trends im Sport: Content, Apps, Creator, KI, mit Beispielen aus Ligen und Clubs.' },
+  { name: 'Deloitte Future of Sport', url: 'https://www.deloitte.com', domains: ['marketing', 'gesundheit'], cadence: 'jährlich (November)', use: 'Wohin sich das Sportgeschäft bewegt: Fans, Investoren, KI, Sportainment.' },
+  { name: 'Tinder Year in Swipe', url: 'https://www.tinderpressroom.com', domains: ['kultur', 'lifestyle'], cadence: 'jährlich (Dezember)', use: 'Dating-Verhalten als Spiegel für Vertrauen und Nähe, mit Befragung von 4.000 Singles.' },
 ];
 
 const RADAR_EN: Record<string, { use: string; name?: string }> = {
@@ -3451,6 +3970,12 @@ const RADAR_EN: Record<string, { use: string; name?: string }> = {
   'McKinsey Future of Wellness': { use: 'Wellness behaviour in four markets, with separate numbers for Germany.' },
   'BoF–McKinsey The State of Fashion': { use: 'Fashion as an early signal for consumption: body image, Gen Z, AI in marketing, with surveys in the US, UK and China.' },
   'Dieline Trend Report': { use: 'Packaging and brand design trends with many examples from the shelf.' },
+  'Kantar Marketing Trends': { use: 'Three trends for marketing leaders with Kantar data: AI as shopping adviser, price pressure, creators.' },
+  'Dentsu Creative Trends': { use: 'Five big shifts with a survey of 7,500 people in 13 markets.' },
+  'Horizon Futures Top Trends': { use: 'Eight US trends with an estimate of how big and how lasting they are.' },
+  'IMG Digital Trends Report': { use: 'Digital trends in sport: content, apps, creators, AI, with examples from leagues and clubs.' },
+  'Deloitte Future of Sport': { use: 'Where the sports business is heading: fans, investors, AI, sportainment.' },
+  'Tinder Year in Swipe': { use: 'Dating behaviour as a mirror for trust and closeness, with a survey of 4,000 singles.' },
 };
 
 const CADENCE_EN: [RegExp, string][] = [
