@@ -1,5 +1,5 @@
 // LEO Trend-Radar — kuratierte Trend-Signale mit Quelle und Ablaufdatum.
-// Recherche-Stand: 17.12.2026 (Monats-Update 01.12.2026: BoF–McKinsey State of Fashion 2027, SEEN Studios Peak Man, Dieline Trend Report 2027. Nachtrag 17.12.2026 aus den Dezember-Zugängen in The Trend File 2027: TikTok Next 2027, Pinterest Predicts 2027, Tinder Year in Swipe 2026, Kantar Marketing Trends 2027, Dentsu Creative Trends 2027, Horizon Futures Top Trends 2027, IMG Digital Trends 2027, Deloitte Future of Sport 2027, Fandom Trends 2027, AMV BBDO Unscripted). Jedes Signal stützt sich auf eine veröffentlichte Quelle.
+// Recherche-Stand: 17.12.2026 (Monats-Update 01.12.2026: BoF–McKinsey State of Fashion 2027, SEEN Studios Peak Man, Dieline Trend Report 2027. Nachtrag 17.12.2026 aus den Dezember-Zugängen in The Trend File 2027: TikTok Next 2027, Pinterest Predicts 2027, Tinder Year in Swipe 2026, Kantar Marketing Trends 2027, Dentsu Creative Trends 2027, Horizon Futures Top Trends 2027, IMG Digital Trends 2027, Deloitte Future of Sport 2027, Fandom Trends 2027, AMV BBDO Unscripted, Netflix Still Watching 2026, Metricool State of Social Media 2027, IAA Singapore Creativity Under Pressure, Missouri Creative). Jedes Signal stützt sich auf eine veröffentlichte Quelle.
 // Pflege: monatlich per geplanter Aufgabe (1. des Monats) – abgelaufene Signale raus, neue Signale rein, Quellen prüfen.
 // Abgelaufene Signale (expires < heute) werden automatisch ignoriert.
 // Jedes Signal trägt ein Feld `en` (Titel, Insight, Move, Skip, zusätzliche englische Stichworte) für den Sprach-Switch.
@@ -1833,21 +1833,25 @@ export const TREND_SIGNALS: TrendSignal[] = [
     domain: 'gesundheit',
     title: 'Weniger Alkohol, mehr Funktion',
     insight:
-      'Datassential 2026 (USA): Knapp die Hälfte der Gen Z will weniger trinken. Funktionale Sodas kennen 66 %, 58 % sind interessiert. Tee wird zur neuen Happy Hour. Ein Grund ist auch der Preis: Über zwei Drittel finden Alkohol spürbar teurer.',
+      'Datassential 2026 (USA): Knapp die Hälfte der Gen Z will weniger trinken. Funktionale Sodas kennen 66 %, 58 % sind interessiert. Tee wird zur neuen Happy Hour. Ein Grund ist auch der Preis: Über zwei Drittel finden Alkohol spürbar teurer. Missouri Creative, Beyond Booze (UK): 54 % der 18- bis 25-Jährigen wählen je nach Stimmung und Anlass, mal mit, mal ohne Alkohol. Nicht trocken, sondern „damp“. Alkoholfreies wuchs im ersten Halbjahr 2025 um 35 % (Waitrose, zitiert von Missouri).',
     move: 'Abende und Events ohne Alkohol als Hauptsache inszenieren, nicht als Ausnahme. Das alkoholfreie Getränk bekommt die Bühne.',
-    skip: 'Achtung: US-Daten. Für Deutschland als Frühsignal lesen.',
+    skip: 'Achtung: US- und UK-Daten, die UK-Umfrage mit nur 200 Befragten. Für Deutschland als Frühsignal lesen.',
     principles: ['P07', 'P24'],
     platforms: [],
     goals: ['positioning', 'conversion'],
-    keywords: ['alkohol', 'alkoholfrei', 'bier', 'getränk', 'drink', 'bar', 'party', 'feier', 'gastro', 'event'],
-    sources: [{ label: 'Datassential: Non-Alcoholic Beverage Trends 2026', url: 'https://datassential.com/resource/non-alcoholic-beverage-trends/', date: '2026' }],
-    expires: '2027-06-30',
+    keywords: ['alkohol', 'alkoholfrei', 'bier', 'getränk', 'drink', 'bar', 'party', 'feier', 'gastro', 'event', 'nolo', 'damp'],
+    sources: [
+      { label: 'Datassential: Non-Alcoholic Beverage Trends 2026', url: 'https://datassential.com/resource/non-alcoholic-beverage-trends/', date: '2026' },
+      viaTF('Missouri Creative: Beyond Booze', '1RZ5dvCukNCi76nqc3iEleEQ91O3oAGon', '2026'),
+    ],
+    expires: '2027-12-31',
+    strength: 2,
     en: {
       title: 'Less alcohol, more function',
       insight:
-        'Datassential 2026 (USA): almost half of Gen Z want to drink less. 66% know functional sodas, 58% are interested. Tea becomes the new happy hour. Price is also a reason: more than two thirds find alcohol noticeably more expensive.',
+        'Datassential 2026 (USA): almost half of Gen Z want to drink less. 66% know functional sodas, 58% are interested. Tea becomes the new happy hour. Price is also a reason: more than two thirds find alcohol noticeably more expensive. Missouri Creative, Beyond Booze (UK): 54% of 18 to 25-year-olds choose by mood and occasion, sometimes with alcohol, sometimes without. Not dry but “damp”. No and low drinks grew 35% in the first half of 2025 (Waitrose, quoted by Missouri).',
       move: 'Stage evenings and events without alcohol as the main thing, not as an exception. The alcohol-free drink gets the stage.',
-      skip: 'Caution: US data. For Germany, read it as an early signal.',
+      skip: 'Caution: US and UK data, the UK survey with only 200 respondents. For Germany, read it as an early signal.',
       keywords: ['alcohol', 'alcohol-free', 'non-alcoholic', 'beer', 'celebration', 'restaurant'],
     },
   },
@@ -3408,7 +3412,7 @@ export const TREND_SIGNALS: TrendSignal[] = [
     domain: 'kommunikation',
     title: 'Erst der Gruppenchat, dann die Entscheidung',
     insight:
-      'Horizon Futures Top Trends 2027 (2.001 Befragte, USA): 76 % sagen, Menschen, die sie kennen, beeinflussen am stärksten, wie sie neue Marken und Inhalte finden. Die wichtigen Gespräche wandern in Gruppenchats und geschlossene Kanäle, die keine Statistik sieht. Tinder Year in Swipe 2026 (4.000 Singles in USA, UK, Kanada, Australien): 76 % zeigen Screenshots oder Sprachnachrichten eines Matches zuerst den Freund:innen, 48 % hatten beim ersten Date jemanden dabei.',
+      'Horizon Futures Top Trends 2027 (2.001 Befragte, USA): 76 % sagen, Menschen, die sie kennen, beeinflussen am stärksten, wie sie neue Marken und Inhalte finden. Die wichtigen Gespräche wandern in Gruppenchats und geschlossene Kanäle, die keine Statistik sieht. Tinder Year in Swipe 2026 (4.000 Singles in USA, UK, Kanada, Australien): 76 % zeigen Screenshots oder Sprachnachrichten eines Matches zuerst den Freund:innen, 48 % hatten beim ersten Date jemanden dabei. Netflix Still Watching 2026: Etwa ein Drittel redet über Serien vor allem privat per Nachricht.',
     move: 'Inhalte so bauen, dass man sie weiterleiten will: ein Bild, das ohne Kontext funktioniert, eine Frage, über die die Gruppe abstimmt. Im Brief fragen: Was schickt jemand davon seiner besten Freundin?',
     skip: 'Wenn Erfolg nur an öffentlichen Likes gemessen wird. Weitergeleitet wird unsichtbar.',
     principles: ['P33', 'P19', 'P07'],
@@ -3418,13 +3422,14 @@ export const TREND_SIGNALS: TrendSignal[] = [
     sources: [
       viaTF('Horizon Futures Top Trends 2027', '1cHDL2W-Bl-FcXd-61HeE-6C8-wfaywEc', '2026-11'),
       viaTF('Tinder Year in Swipe 2026', '1RKhJLkPjQDLUGD_oSySkMV82UiGEmeCo', '2026-12-01'),
+      viaTF('Netflix Ads Still Watching 2026', '1Q5mzHSn-u4t-Nek2mv7cQNpohm0lT5s8', '2026'),
     ],
     expires: '2027-12-31',
-    strength: 2,
+    strength: 3,
     en: {
       title: 'The group chat first, then the decision',
       insight:
-        'Horizon Futures Top Trends 2027 (2,001 respondents, US): 76% say people they know most influence how they find new brands and content. The important conversations move into group chats and closed channels that no analytics can see. Tinder Year in Swipe 2026 (4,000 singles in the US, UK, Canada, Australia): 76% show their friends screenshots or voice notes from a match first, 48% brought someone along on a first date.',
+        'Horizon Futures Top Trends 2027 (2,001 respondents, US): 76% say people they know most influence how they find new brands and content. The important conversations move into group chats and closed channels that no analytics can see. Tinder Year in Swipe 2026 (4,000 singles in the US, UK, Canada, Australia): 76% show their friends screenshots or voice notes from a match first, 48% brought someone along on a first date. Netflix Still Watching 2026: about a third talk about shows mainly in private messages.',
       move: 'Build content people want to forward: an image that works without context, a question the group can vote on. Ask in the brief: what from this would someone send to their best friend?',
       skip: 'When success is measured only in public likes. Forwarding happens out of sight.',
       keywords: ['group chat', 'forward', 'friends', 'word of mouth', 'recommendation', 'dm'],
@@ -3562,7 +3567,7 @@ export const TREND_SIGNALS: TrendSignal[] = [
     domain: 'kultur',
     title: 'Auswahl ist die Leistung: kuratieren statt produzieren',
     insight:
-      'Horizon Futures Top Trends 2027 (2.001 Befragte, USA): 71 % sagen, zu wissen, was wirklich gut ist, werde wertvoller, je leichter jede:r etwas erstellen kann, bei 18- bis 34-Jährigen 75 %. Nur 5 % kaufen direkt nach einer KI-Empfehlung, 53 % prüfen danach noch bei Google oder Bing. Dentsu Creative Trends 2027: Gefragt sind Marken, die auswählen und neue Stimmen, Orte und Dinge zugänglich machen.',
+      'Horizon Futures Top Trends 2027 (2.001 Befragte, USA): 71 % sagen, zu wissen, was wirklich gut ist, werde wertvoller, je leichter jede:r etwas erstellen kann, bei 18- bis 34-Jährigen 75 %. Nur 5 % kaufen direkt nach einer KI-Empfehlung, 53 % prüfen danach noch bei Google oder Bing. Dentsu Creative Trends 2027: Gefragt sind Marken, die auswählen und neue Stimmen, Orte und Dinge zugänglich machen. IAA Singapore / TAGR (51 Interviews in der Werbebranche): KI macht das Herstellen billig und das Urteilen teuer. Zu entscheiden, was raus darf, ist der wertvolle Teil der Arbeit.',
     move: 'Weniger zeigen und begründen, warum. Eine Auswahl mit Haltung, zum Beispiel: drei Bilder, die es nicht in die Serie geschafft haben, und warum. Das eigene Urteil sichtbar machen, nicht nur den Output.',
     skip: 'Wenn hinter der Auswahl keine Erfahrung steht. Dann ist es nur eine Liste.',
     principles: ['P05', 'P12', 'P23'],
@@ -3572,13 +3577,14 @@ export const TREND_SIGNALS: TrendSignal[] = [
     sources: [
       viaTF('Horizon Futures Top Trends 2027', '1cHDL2W-Bl-FcXd-61HeE-6C8-wfaywEc', '2026-11'),
       viaTF('Dentsu Creative Trends 2027: Uncharted Futures', '1j2upIYD9WO8FYxOYZD84HEbP8S_zWhsR', '2026'),
+      viaTF('IAA Singapore / TAGR Creativity Under Pressure', '1n1cnB00h70bi9_YE9i0rX4RHz9CGr_nH', '2026-12'),
     ],
     expires: '2027-12-31',
-    strength: 2,
+    strength: 3,
     en: {
       title: 'Choosing is the work: curate rather than produce',
       insight:
-        'Horizon Futures Top Trends 2027 (2,001 respondents, US): 71% say knowing what is actually good becomes more valuable the easier it gets for anyone to make things, 75% among 18 to 34-year-olds. Only 5% buy straight after an AI recommendation, 53% check again on Google or Bing. Dentsu Creative Trends 2027: people want brands that choose and open up new voices, places and things.',
+        'Horizon Futures Top Trends 2027 (2,001 respondents, US): 71% say knowing what is actually good becomes more valuable the easier it gets for anyone to make things, 75% among 18 to 34-year-olds. Only 5% buy straight after an AI recommendation, 53% check again on Google or Bing. Dentsu Creative Trends 2027: people want brands that choose and open up new voices, places and things. IAA Singapore / TAGR (51 interviews in advertising): AI makes making cheap and judging expensive. Deciding what gets to ship is the valuable part of the work.',
       move: 'Show less and explain why. A selection with a point of view, for example: three images that did not make it into the series, and why. Make your own judgement visible, not just the output.',
       skip: 'When there is no experience behind the selection. Then it is just a list.',
       keywords: ['curate', 'curation', 'selection', 'recommendation', 'taste', 'expert', 'judgement', 'judgment'],
@@ -3624,13 +3630,14 @@ export const TREND_SIGNALS: TrendSignal[] = [
       viaTF('Horizon Futures Top Trends 2027', '1cHDL2W-Bl-FcXd-61HeE-6C8-wfaywEc', '2026-11'),
       viaTF('IMG Digital Trends Report 2027', '1gHL6-OOvFeqngxfajCUKbiM6LyoiGKO1', '2026'),
       viaTF('Tinder Year in Swipe 2026', '1RKhJLkPjQDLUGD_oSySkMV82UiGEmeCo', '2026-12-01'),
+      viaTF('Netflix Ads Still Watching 2026', '1Q5mzHSn-u4t-Nek2mv7cQNpohm0lT5s8', '2026'),
     ],
     expires: '2027-12-31',
-    strength: 3,
+    strength: 4,
     en: {
       title: 'Rare and together: the moment everyone is part of',
       insight:
-        'Horizon Futures Top Trends 2027 (2,001 respondents, US): for 56%, connecting with friends in real time is a bigger reason to watch live events than the event itself, 67% among 18 to 34-year-olds. Eventbrite reports 567% more phone-free event listings (2025 vs 2024, quoted by Horizon). IMG Digital Trends 2027: Netflix builds its live sport offer around one big event a month. Tinder: more than 1 million members viewed an in-person Tinder event in 2026.',
+        'Horizon Futures Top Trends 2027 (2,001 respondents, US): for 56%, connecting with friends in real time is a bigger reason to watch live events than the event itself, 67% among 18 to 34-year-olds. Eventbrite reports 567% more phone-free event listings (2025 vs 2024, quoted by Horizon). IMG Digital Trends 2027: Netflix builds its live sport offer around one big event a month. Tinder: more than 1 million members viewed an in-person Tinder event in 2026. Netflix Still Watching 2026: 72% feel a sense of belonging from watching the same shows as others, and around two thirds want to have seen a big hit within a few days.',
       move: 'Plan a few fixed moments a year that everyone works towards: the tournament, the exhibition, the launch night. Design the before and after for groups: going together, watching together.',
       skip: 'When every post is turned into an event. Rare means rare.',
       keywords: ['live stream', 'live event', 'tournament', 'exhibition', 'in person', 'watch party', 'opening', 'phone-free'],
@@ -3855,6 +3862,209 @@ export const TREND_SIGNALS: TrendSignal[] = [
       keywords: ['at home', 'hosting', 'celebration', 'game night', 'movie night', 'birthday', 'dinner', 'sleepover', 'christmas'],
     },
   },
+  // ───────────── Nachtrag 17.12.2026, zweiter Teil (Netflix, Metricool, IAA, Missouri Creative) ─────────────
+  {
+    id: 'k-intention',
+    domain: 'kommunikation',
+    title: 'Aufmerksamkeit ist nicht weg, sie wird vergeben',
+    insight:
+      'Netflix Still Watching 2026 (13.500 Befragte zwischen 18 und 42, 12 Märkte, darunter Deutschland): 82 % sind im letzten Jahr wählerischer geworden, was sie schauen. Fast 9 von 10 fühlen sich erfüllter, wenn sie bewusst auswählen. 73 % sagen, sie haben zuletzt etwas ohne Nebenbei-Handy geschaut oder gehört. IMG Digital Trends 2027: Reichweite gibt es weiter für Präsenz, aber jeder Post muss die Aufmerksamkeit rechtfertigen, die er verlangt.',
+    move: 'Nicht für die ersten drei Sekunden bauen, sondern für die letzten. Spannung, Wendung, ein Grund dranzubleiben. Lieber ein Stück, das man sich vornimmt, als fünf, die man wegwischt.',
+    skip: 'Wenn das Ziel reine Frequenz ist, etwa bei tagesaktuellen Infos. Dann zählt Tempo mehr als Tiefe.',
+    principles: ['P20', 'P15', 'P13'],
+    platforms: ['YouTube', 'Instagram', 'Podcast'],
+    goals: ['positioning', 'community'],
+    keywords: ['aufmerksamkeit', 'aufmerksamkeitsspanne', 'langform', 'long-form', 'dranbleiben', 'tiefe', 'hook', 'erste sekunden', 'film', 'dokumentation', 'storytelling'],
+    sources: [
+      viaTF('Netflix Ads Still Watching 2026', '1Q5mzHSn-u4t-Nek2mv7cQNpohm0lT5s8', '2026'),
+      viaTF('IMG Digital Trends Report 2027', '1gHL6-OOvFeqngxfajCUKbiM6LyoiGKO1', '2026'),
+    ],
+    expires: '2027-12-31',
+    strength: 2,
+    en: {
+      title: 'Attention is not gone, it is given',
+      insight:
+        'Netflix Still Watching 2026 (13,500 respondents aged 18 to 42 in 12 markets, Germany included): 82% have become more selective about what they watch over the past year. Nearly 9 in 10 feel more fulfilled when they choose deliberately. 73% say they recently watched or listened to something without a second screen. IMG Digital Trends 2027: presence still earns reach, but every post has to justify the attention it asks for.',
+      move: 'Do not build for the first three seconds, build for the last. Tension, a twist, a reason to stay. Better one piece people plan to watch than five they swipe away.',
+      skip: 'When the goal is pure frequency, for example daily updates. Then speed matters more than depth.',
+      keywords: ['attention', 'attention span', 'long form', 'depth', 'first seconds', 'documentary'],
+    },
+  },
+  {
+    id: 'k-format-fit',
+    domain: 'kommunikation',
+    title: 'Das passende Format schlägt mehr Posts',
+    insight:
+      'Metricool State of Social Media 2027 (317 Mio. Posts von 2,2 Mio. Accounts, Januar bis September 2026): Marken auf TikTok posteten 37 % mehr und hatten trotzdem in jeder Größe weniger Views. Auf Instagram, Facebook und X posteten Marken weniger und bekamen mehr Interaktionen pro Post. Ein Instagram-Karussell holt 3,4-mal so viele Interaktionen wie ein Einzelbild. Auf LinkedIn waren Karussells und Mehrbild-Posts als einzige Formate überall unter den ersten drei, während Marken dort vor allem Video nachlegten.',
+    move: 'Vor dem nächsten Redaktionsplan pro Plattform prüfen, welches Format wirklich trägt, und danach den Mix bauen. Auf Instagram und LinkedIn das Karussell ernst nehmen, auf TikTok die Kamera.',
+    skip: 'Wenn die eigenen Zahlen etwas anderes sagen. Durchschnittswerte aus 2,2 Mio. Accounts schlagen nicht die eigene Statistik.',
+    principles: ['P10', 'P17', 'P12'],
+    platforms: ['Instagram', 'LinkedIn', 'TikTok', 'Facebook'],
+    goals: ['reach', 'community'],
+    keywords: ['karussell', 'carousel', 'redaktionsplan', 'content-plan', 'posting', 'frequenz', 'wie oft posten', 'mehrbild'],
+    sources: [viaTF('Metricool State of Social Media 2027', '1J4OzeBEtcHtNOle2_LVanD5DdITnZcen', '2026')],
+    expires: '2027-12-31',
+    strength: 1,
+    en: {
+      title: 'The right format beats more posts',
+      insight:
+        'Metricool State of Social Media 2027 (317 million posts from 2.2 million accounts, January to September 2026): brands on TikTok posted 37% more and still got fewer views at every account size. On Instagram, Facebook and X, brands posted less and got more interactions per post. An Instagram carousel gets 3.4 times the interactions of a single image. On LinkedIn, carousels and multi-image posts were the only formats in the top three on every measure, while brands mostly added video there.',
+      move: 'Before the next content calendar, check per platform which format actually works and build the mix from that. Take the carousel seriously on Instagram and LinkedIn, the camera on TikTok.',
+      skip: 'When your own numbers say something else. Averages from 2.2 million accounts do not beat your own analytics.',
+      keywords: ['content calendar', 'posting frequency', 'how often to post', 'multi-image', 'reach'],
+    },
+  },
+  {
+    id: 'k-small-accounts',
+    domain: 'kommunikation',
+    title: 'Klein anfangen lohnt sich wieder',
+    insight:
+      'Metricool State of Social Media 2027 (317 Mio. Posts): Accounts unter 2.000 Followern bekamen 2026 auf sechs von neun Plattformen mehr Interaktionen pro Post, Accounts mit 100.000 bis 1 Mio. Followern verloren auf sieben. Auf Pinterest erreicht ein Account mit ein paar tausend Followern mehr Menschen als einer mit über 100.000. Auf TikTok kommen 77 % der Views aus dem For-You-Feed, nur 2 % aus dem Following-Feed. LinkedIn ist die Ausnahme: Dort hatten die großen Accounts das bessere Jahr.',
+    move: 'Nicht warten, bis die Followerzahl „reicht“. Jeder Post muss für Fremde funktionieren, nicht nur für die eigene Gemeinde. Auf LinkedIn dagegen lohnt sich der lange Aufbau.',
+    skip: 'Wenn Follower als Verkaufsargument gebraucht werden, etwa bei Sponsoren. Die schauen weiter auf Größe.',
+    principles: ['P12', 'P04', 'P03'],
+    platforms: ['TikTok', 'Pinterest', 'Instagram'],
+    goals: ['reach'],
+    keywords: ['follower', 'kleiner account', 'wenig follower', 'neuer account', 'wachstum', 'algorithmus', 'for you', 'reichweite'],
+    sources: [viaTF('Metricool State of Social Media 2027', '1J4OzeBEtcHtNOle2_LVanD5DdITnZcen', '2026')],
+    expires: '2027-12-31',
+    strength: 1,
+    en: {
+      title: 'Starting small pays off again',
+      insight:
+        'Metricool State of Social Media 2027 (317 million posts): in 2026, accounts with fewer than 2,000 followers gained interactions per post on six of nine platforms, accounts with 100,000 to 1 million followers lost them on seven. On Pinterest, an account with a few thousand followers reaches more people than one with over 100,000. On TikTok, 77% of views come from the For You feed and only 2% from the Following feed. LinkedIn is the exception: big accounts had the better year there.',
+      move: 'Do not wait until the follower count is “enough”. Every post has to work for strangers, not just for your own crowd. On LinkedIn, on the other hand, the long build-up pays off.',
+      skip: 'When followers are needed as a sales argument, for example with sponsors. They still look at size.',
+      keywords: ['followers', 'small account', 'new account', 'starting out', 'growth', 'algorithm', 'for you page'],
+    },
+  },
+  {
+    id: 'm-new-ruler',
+    domain: 'marketing',
+    title: 'Views sind 2027 nicht mehr vergleichbar',
+    insight:
+      'Metricool State of Social Media 2027: YouTube zählt einen View seit März 2025 bei Shorts und seit August 2026 bei allen Videos, sobald das Video startet. Ein zweimal geschautes Instagram-Reel zählt doppelt, Facebook hat Impressionen durch Views ersetzt. Zahlen für 2027 sehen deshalb allein wegen der neuen Zählweise besser aus. Metricool rät, Jahre über Interaktionen pro Post zu vergleichen, nicht über Views oder Engagement-Rate.',
+    move: 'Im Reporting und im Angebot die Messlatte offenlegen: Interaktionen pro Post, Speicherungen, Anfragen. Kein Jubel über gestiegene Views, ohne zu sagen, dass die Plattform anders zählt.',
+    skip: 'Wenn nur innerhalb von 2027 verglichen wird. Dann passt die Zählweise wieder zusammen.',
+    principles: ['P23', 'P35'],
+    platforms: ['YouTube', 'Instagram', 'Facebook'],
+    goals: ['positioning', 'conversion'],
+    keywords: ['kpi', 'views', 'reporting', 'auswertung', 'statistik', 'engagement-rate', 'erfolg messen', 'analytics'],
+    sources: [viaTF('Metricool State of Social Media 2027', '1J4OzeBEtcHtNOle2_LVanD5DdITnZcen', '2026')],
+    expires: '2027-12-31',
+    strength: 1,
+    en: {
+      title: 'Views in 2027 are no longer comparable',
+      insight:
+        'Metricool State of Social Media 2027: YouTube has counted a view as soon as a video starts, for Shorts since March 2025 and for all videos since August 2026. An Instagram Reel watched twice counts twice, and Facebook replaced impressions with views. Figures for 2027 will look better for that reason alone. Metricool advises comparing years by interactions per post, not by views or engagement rate.',
+      move: 'Make the yardstick explicit in reports and proposals: interactions per post, saves, enquiries. No celebrating higher views without saying the platform counts differently now.',
+      skip: 'When you only compare within 2027. Then the counting method lines up again.',
+      keywords: ['metrics', 'measuring', 'engagement rate', 'numbers', 'measure success'],
+    },
+  },
+  {
+    id: 'm-local-profile',
+    domain: 'marketing',
+    title: 'Das Google-Profil ist die Ladentür',
+    insight:
+      'Metricool State of Social Media 2027: Google brachte 2026 ein durchschnittliches Business-Profil vor 22 % mehr Menschen, Routenanfragen stiegen um 23 %, im zweiten Jahr in Folge. Anrufe und Website-Klicks blieben fast gleich, der Zuwachs kam also direkt an der Tür an. Trotzdem posten Unternehmen dort im Schnitt nur einmal alle drei Monate.',
+    move: 'Für alles mit Adresse, ob Laden, Studio oder Verein: Öffnungszeiten, Telefonnummer, Buchungslink und aktuelle Fotos pflegen. Ein Post im Monat reicht schon, um vor dem Durchschnitt zu liegen.',
+    skip: 'Wenn es keinen Ort gibt, den Leute besuchen können.',
+    principles: ['P23', 'P25'],
+    platforms: [],
+    goals: ['conversion'],
+    keywords: ['google maps', 'google business', 'unternehmensprofil', 'lokal', 'vor ort', 'ladengeschäft', 'studio', 'öffnungszeiten', 'standort', 'filiale', 'buchung'],
+    sources: [viaTF('Metricool State of Social Media 2027', '1J4OzeBEtcHtNOle2_LVanD5DdITnZcen', '2026')],
+    expires: '2027-12-31',
+    strength: 1,
+    en: {
+      title: 'The Google profile is the shop door',
+      insight:
+        'Metricool State of Social Media 2027: in 2026, Google showed the average business profile to 22% more people, and direction requests rose 23%, for the second year in a row. Calls and website clicks barely moved, so the growth arrived right at the door. Yet businesses post there only once every three months on average.',
+      move: 'For anything with an address, a shop, a studio or a club: keep opening hours, phone number, booking link and current photos up to date. One post a month already puts you ahead of the average.',
+      skip: 'When there is no place people can visit.',
+      keywords: ['google business profile', 'local', 'shop', 'store', 'opening hours', 'location', 'booking'],
+    },
+  },
+  {
+    id: 'm-shared-risk',
+    domain: 'marketing',
+    title: 'Mutige Ideen sterben im Meeting ohne ihre Macher',
+    insight:
+      'IAA Singapore / TAGR Creativity Under Pressure (51 Tiefeninterviews mit Agenturen, Marketing, Produktion, Juni bis Oktober 2026): Die meisten Ideen sterben bei den Vorgesetzten der Auftraggeber, in Meetings, bei denen die Agentur nicht dabei ist. Ein Fünftel stirbt schon im Kopf oder im eigenen Haus, bevor ein Kunde sie sieht. Mut wird bezahlbar, wenn jemand das Risiko mitträgt. Die Arbeit, auf die die Befragten am stolzesten sind, kam am häufigsten aus ungeliebten Briefings mit wenig Budget.',
+    move: 'Im Briefing fragen: Wer entscheidet über meinem Gegenüber, und was braucht diese Person, um Ja zu sagen? Dafür ein kurzes Argument mitliefern, das ohne uns im Raum funktioniert. Und das Budget für die letzten zehn Prozent der Produktion schützen.',
+    skip: 'Wenn die Person im Briefing selbst die letzte Entscheidung trifft. Dann reicht das Gespräch.',
+    principles: ['P05', 'P24', 'P23'],
+    platforms: [],
+    goals: ['positioning'],
+    keywords: ['freigabe', 'entscheider', 'geschäftsführung', 'vorgesetzte', 'mutig', 'mutige', 'pitch', 'abstimmung intern', 'briefing'],
+    sources: [viaTF('IAA Singapore / TAGR Creativity Under Pressure', '1n1cnB00h70bi9_YE9i0rX4RHz9CGr_nH', '2026-12')],
+    expires: '2027-12-31',
+    strength: 1,
+    en: {
+      title: 'Brave ideas die in meetings without the people who made them',
+      insight:
+        'IAA Singapore / TAGR Creativity Under Pressure (51 in-depth interviews across agencies, marketing and production, June to October 2026): most ideas die with the client’s own bosses, in meetings the agency never attends. A fifth die in the maker’s own head or organisation before any client sees them. Courage becomes affordable when someone shares the risk. The work participants are proudest of came most often from unloved briefs with little budget.',
+      move: 'Ask in the brief: who decides above the person in front of me, and what does that person need to say yes? Provide a short argument that works without us in the room. And protect the budget for the last ten percent of production.',
+      skip: 'When the person in the brief makes the final decision. Then the conversation is enough.',
+      keywords: ['approval', 'decision maker', 'management', 'boss', 'courage', 'brave'],
+    },
+  },
+  {
+    id: 'c-afterglow',
+    domain: 'kultur',
+    title: 'Nach dem Abspann geht es los',
+    insight:
+      'Netflix Still Watching 2026 (13.500 Befragte, 12 Märkte): 88 % reden über ihre Lieblingsserien und -filme, zu etwa gleichen Teilen öffentlich, privat per Nachricht und still mitlesend. 4 von 5 sehen eine Marke positiver, wenn sie mit einer Serie verbunden ist, die sie lieben. Netflix rät, kleine Fangemeinden nicht zu unterschätzen und zwischen den Staffeln präsent zu bleiben. Fandom Trends 2027: Creator-IP wie The Amazing Digital Circus bietet einen frühen Einstieg, bevor sie Mainstream wird.',
+    move: 'Kleine, leidenschaftliche Szenen suchen statt der größten Bühne, und dann bleiben: nach dem Event, nach dem Launch, zwischen den Saisons. Die stillen Mitleser mitdenken, die nie kommentieren.',
+    skip: 'Wenn die Marke in der Szene nichts beizutragen hat außer dem Logo. Kleine Gemeinden merken das schneller.',
+    principles: ['P04', 'P16', 'P33'],
+    platforms: ['Reddit', 'Instagram', 'TikTok'],
+    goals: ['community', 'positioning'],
+    keywords: ['fandom', 'fans', 'serie', 'nische', 'szene', 'community', 'nach dem event', 'saison', 'kooperation'],
+    sources: [
+      viaTF('Netflix Ads Still Watching 2026', '1Q5mzHSn-u4t-Nek2mv7cQNpohm0lT5s8', '2026'),
+      viaTF('Fandom 2027 Trends Report', '1BuUFelhJSLQB-M5iSQmDViLpXWsw2N8Q', '2026'),
+    ],
+    expires: '2027-12-31',
+    strength: 2,
+    en: {
+      title: 'It starts after the credits roll',
+      insight:
+        'Netflix Still Watching 2026 (13,500 respondents, 12 markets): 88% talk about their favourite shows and films, split roughly evenly between public posts, private messages and quietly following along. 4 in 5 feel more positive about a brand linked to a show they love. Netflix advises not to underestimate small fan communities and to stay present between seasons. Fandom Trends 2027: creator-born IP such as The Amazing Digital Circus offers an early way in before it goes mainstream.',
+      move: 'Look for small, passionate scenes instead of the biggest stage, and then stay: after the event, after the launch, between seasons. Keep in mind the quiet followers who never comment.',
+      skip: 'When the brand has nothing to add to the scene except its logo. Small communities notice faster.',
+      keywords: ['tv show', 'niche', 'scene', 'season', 'partnership', 'after the event'],
+    },
+  },
+  {
+    id: 'l-ritual-treat',
+    domain: 'lifestyle',
+    title: 'Genuss braucht ein Ritual',
+    insight:
+      'Missouri Creative, The Paradox of Pleasure: Seit Großbritannien im Januar 2026 die Werbung für ungesunde Lebensmittel stark eingeschränkt hat, verschwindet der schnelle Genuss nicht, er wandert. Ein Ritual macht aus Naschen Selbstfürsorge: die Schale, die Playlist, die drei Handgriffe. Kleiner, aber besser: Zufriedenheit zählt mehr als Sattsein. Missouri Creative, Future Feasting: Kleinere Portionen machen jeden Bissen wichtiger. Kantar Marketing Trends 2027: Trotz Sparens schützen Menschen kleine Belohnungen, die sich lohnen.',
+    move: 'Nicht das Produkt zeigen, sondern den Moment drumherum: wann, wie, mit was. Ein Ritual zum Nachmachen ist stärker als jedes Rabattschild.',
+    skip: 'Wenn das Ritual nur Verpackung für etwas ist, das man eigentlich verstecken will. Und: die Regulierung betrifft Großbritannien, nicht Deutschland.',
+    principles: ['P07', 'P25', 'P22'],
+    platforms: ['Instagram', 'TikTok', 'Pinterest'],
+    goals: ['conversion', 'positioning'],
+    keywords: ['genuss', 'snack', 'süßigkeit', 'schokolade', 'kaffee', 'belohnung', 'gönnen', 'ritual', 'food', 'lebensmittel', 'getränk', 'portion'],
+    sources: [
+      viaTF('Missouri Creative: The Paradox of Pleasure', '14kr5Mym8ylG-qRjOCX_DRtSK99qEqGQt', '2026'),
+      viaTF('Missouri Creative × Ruder Finn: Future Feasting', '1nOX6SyxMwcNgIcb019HvfvLhGnBAJaXH', '2026'),
+      viaTF('Kantar Marketing Trends 2027', '12XmebEvhM5jJZTv7HR2QMcIvQP9Y-nJC', '2026'),
+    ],
+    expires: '2027-12-31',
+    strength: 2,
+    en: {
+      title: 'Pleasure needs a ritual',
+      insight:
+        'Missouri Creative, The Paradox of Pleasure: since the UK sharply restricted advertising for less healthy food in January 2026, the quick treat has not disappeared, it has moved. A ritual turns snacking into self-care: the bowl, the playlist, the three steps. Smaller but better: satisfaction counts more than feeling full. Missouri Creative, Future Feasting: smaller portions make every bite matter more. Kantar Marketing Trends 2027: even while saving, people protect small rewards that feel worth it.',
+      move: 'Do not show the product, show the moment around it: when, how, with what. A ritual people can copy is stronger than any discount sign.',
+      skip: 'When the ritual is just packaging for something you would rather hide. Also: the regulation applies to the UK, not Germany.',
+      keywords: ['treat', 'sweets', 'chocolate', 'coffee', 'reward', 'indulgence', 'drink'],
+    },
+  },
 ];
 
 // ───────────── RADAR-QUELLEN zum Nachlegen ─────────────
@@ -3923,6 +4133,8 @@ const RADAR_SOURCES_DE: RadarSource[] = [
   { name: 'IMG Digital Trends Report', url: 'https://www.img.com', domains: ['kommunikation', 'gesundheit'], cadence: 'jährlich (Dezember)', use: 'Digitale Trends im Sport: Content, Apps, Creator, KI, mit Beispielen aus Ligen und Clubs.' },
   { name: 'Deloitte Future of Sport', url: 'https://www.deloitte.com', domains: ['marketing', 'gesundheit'], cadence: 'jährlich (November)', use: 'Wohin sich das Sportgeschäft bewegt: Fans, Investoren, KI, Sportainment.' },
   { name: 'Tinder Year in Swipe', url: 'https://www.tinderpressroom.com', domains: ['kultur', 'lifestyle'], cadence: 'jährlich (Dezember)', use: 'Dating-Verhalten als Spiegel für Vertrauen und Nähe, mit Befragung von 4.000 Singles.' },
+  { name: 'Metricool State of Social Media', url: 'https://metricool.com', domains: ['kommunikation', 'marketing'], cadence: 'jährlich (Dezember)', use: 'Was auf zehn Plattformen funktioniert, nach Accountgröße und Format, aus über 300 Mio. Posts.' },
+  { name: 'Netflix Ads Still Watching', url: 'https://www.netflix.com/tudum', domains: ['kultur', 'kommunikation'], cadence: 'jährlich', use: 'Wie Gen Z und Millennials Aufmerksamkeit vergeben, Befragung in 12 Märkten inklusive Deutschland.' },
 ];
 
 const RADAR_EN: Record<string, { use: string; name?: string }> = {
@@ -3976,6 +4188,8 @@ const RADAR_EN: Record<string, { use: string; name?: string }> = {
   'IMG Digital Trends Report': { use: 'Digital trends in sport: content, apps, creators, AI, with examples from leagues and clubs.' },
   'Deloitte Future of Sport': { use: 'Where the sports business is heading: fans, investors, AI, sportainment.' },
   'Tinder Year in Swipe': { use: 'Dating behaviour as a mirror for trust and closeness, with a survey of 4,000 singles.' },
+  'Metricool State of Social Media': { use: 'What works on ten platforms, by account size and format, from more than 300 million posts.' },
+  'Netflix Ads Still Watching': { use: 'How Gen Z and Millennials give their attention, a survey in 12 markets including Germany.' },
 };
 
 const CADENCE_EN: [RegExp, string][] = [
